@@ -557,6 +557,54 @@ main {
 }
 .ergebnis-kopf .anzahl { margin: 0; }
 .knopf.klein { padding: 6px 12px; font-size: .88rem; }
+.knopf.wartet { background: var(--flaeche-2); color: var(--text-2); }
+
+/* Karte mit „+“-Knopf */
+.karte-rahmen { position: relative; }
+.karte-rahmen .karte { height: 100%; }
+.karte h2 { padding-right: 40px; }
+.plus {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--akzent);
+    background: var(--flaeche);
+    color: var(--akzent);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+.plus:hover { background: var(--akzent-weich); }
+.plus[aria-pressed="true"] {
+    background: var(--akzent);
+    color: var(--akzent-text);
+    font-size: 1.05rem;
+}
+
+.knopfzeile.oben { margin: -4px 0 16px; }
+
+.toast {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    z-index: 20;
+    width: fit-content;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: .92rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+}
 .knopfzeile { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .fuss {

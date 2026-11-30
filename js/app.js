@@ -202,9 +202,18 @@
   }
 
   // ───────── Liste ─────────
+  function plusKnopf(u, klasse) {
+    var drin = zustand.einheit.indexOf(u.id) !== -1;
+    return '<button type="button" class="' + klasse + '" data-einheit="' + esc(u.id) + '" aria-pressed="' + drin + '"' +
+      ' aria-label="' + (drin ? 'Aus meiner Einheit entfernen' : 'Zu meiner Einheit hinzufügen') + ': ' + esc(u.titel) + '"' +
+      ' title="' + (drin ? 'In meiner Einheit – tippen zum Entfernen' : 'Zu meiner Einheit hinzufügen') + '">' +
+      (drin ? '✓' : '+') + '</button>';
+  }
+
   function karte(u) {
     var technik = alsListe(u.technik)[0];
-    return '<a class="karte" href="#/uebung/' + encodeURIComponent(u.id) + '">' +
+    return '<div class="karte-rahmen">' + plusKnopf(u, 'plus') +
+      '<a class="karte" href="#/uebung/' + encodeURIComponent(u.id) + '">' +
       '<div class="bild">' + skizzeHtml(u, true) + '</div>' +
       '<div><h2>' + esc(u.titel) + '</h2><p>' + esc(u.kurz) + '</p>' +
       '<div class="meta">' +
@@ -213,8 +222,49 @@
       '<span class="pill niveau-' + esc(u.niveau) + '">' + esc(u.niveau) + '</span>' +
       '<span class="pill">' + esc(u.form) + '</span>' +
       '<span class="pill">' + u.dauer + ' min</span>' +
-      '</div></div></a>';
+      '</div></div></a></div>';
   }
+
+  // ───────── Einheit umschalten (Karten-„+“ und Detail-Knöpfe) ─────────
+  var toastTimer;
+  function toast(text) {
+    var el = $('toast');
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2200);
+  }
+
+  function einheitUmschalten(id) {
+    var i = zustand.einheit.indexOf(id);
+    if (i === -1) {
+      zurEinheit(id);
+      toast('Zu „Meine Einheit“ hinzugefügt');
+    } else {
+      zustand.einheit.splice(i, 1);
+      toast('Aus „Meine Einheit“ entfernt');
+    }
+    speichereEinheit();
+    // Alle Knöpfe dieser Übung auf der Seite aktualisieren
+    document.querySelectorAll('[data-einheit="' + id + '"]').forEach(function (b) {
+      var neu = document.createElement('div');
+      neu.innerHTML = b.classList.contains('plus') ? plusKnopf(NACH_ID[id], 'plus') : detailKnopf(NACH_ID[id], b.dataset.ort);
+      b.replaceWith(neu.firstChild);
+    });
+  }
+
+  function detailKnopf(u, ort) {
+    var drin = zustand.einheit.indexOf(u.id) !== -1;
+    return '<button type="button" class="knopf' + (drin ? ' zweit' : '') + '" data-einheit="' + esc(u.id) + '" data-ort="' + ort + '" aria-pressed="' + drin + '">' +
+      (drin ? '✓ In meiner Einheit · entfernen' : '+ Zur Einheit hinzufügen') + '</button>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-einheit]');
+    if (!b) return;
+    e.preventDefault();
+    einheitUmschalten(b.dataset.einheit);
+  });
 
   function zeigeListe() {
     $('sucheLeeren').hidden = !zustand.suche;
@@ -258,12 +308,18 @@
 
     // „Stunde planen“ nur, wenn gesucht/gefiltert wurde und Trainingsübungen dabei sind
     zustand.kandidaten = kandidaten.filter(function (u) { return phase(u) === 'haupt'; });
-    $('stundePlanen').hidden = zustand.kandidaten.length === 0;
+    $('stundePlanen').classList.toggle('wartet', zustand.kandidaten.length === 0);
   }
 
   function baueStundePlanen() {
     $('stundePlanen').addEventListener('click', function () {
-      var plan = stundePlanen(zustand.kandidaten || []);
+      if (!zustand.kandidaten || !zustand.kandidaten.length) {
+        toast('Gib zuerst ein, was du trainieren willst – z. B. „Rückhand Topspin“ – oder wähle einen Filter.');
+        window.scrollTo(0, 0);
+        $('suchfeld').focus();
+        return;
+      }
+      var plan = stundePlanen(zustand.kandidaten);
       if (zustand.einheit.length &&
           !window.confirm('Deine aktuelle Einheit (' + zustand.einheit.length + ' Übungen) wird durch den Vorschlag ersetzt. Fortfahren?')) {
         return;
@@ -303,7 +359,6 @@
       el.innerHTML = '<a class="zurueck" href="#/">← Zur Übersicht</a><div class="leer">Diese Übung gibt es nicht.</div>';
       return;
     }
-    var inEinheit = zustand.einheit.indexOf(u.id) !== -1;
     var worte = [].concat(alsListe(u.technik), alsListe(u.seite), alsListe(u.ziel), [u.niveau, u.form], u.schluesselwoerter || []);
     var einzigartig = worte.filter(function (w, i) { return worte.indexOf(w) === i; });
 
@@ -313,6 +368,7 @@
       '<h1>' + esc(u.titel) + '</h1>' +
       '<div class="meta">' + alsListe(u.technik).map(function (t) { return '<span class="pill technik">' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<p class="einleitung">' + esc(u.kurz) + '</p>' +
+      '<div class="knopfzeile oben">' + detailKnopf(u, 'oben') + '</div>' +
       '<div class="detail-raster">' +
       '<div class="detail-skizze">' + skizzeHtml(u, false) + legende(u) + '</div>' +
       '<div>' +
@@ -332,17 +388,11 @@
       einzigartig.map(function (w) { return '<button type="button" class="chip" data-suche="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') +
       '</div></div>' +
       '<div class="knopfzeile">' +
-      '<button type="button" class="knopf" id="zurEinheit"' + (inEinheit ? ' disabled' : '') + '>' +
-      (inEinheit ? '✓ In meiner Einheit' : '+ Zur Einheit hinzufügen') + '</button>' +
+      detailKnopf(u, 'unten') +
       '<button type="button" class="knopf zweit" onclick="window.print()">Drucken</button>' +
       '</div>' +
       '</div></div></article>';
 
-    $('zurEinheit').addEventListener('click', function () {
-      zurEinheit(u.id);
-      speichereEinheit();
-      zeigeDetail(id);
-    });
     el.querySelector('.schlagworte').addEventListener('click', function (e) {
       var b = e.target.closest('[data-suche]');
       if (!b) return;
