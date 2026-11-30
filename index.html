@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tischtennis-Übungen finden: nach Schlag, Seite, Ziel und Niveau.">
+    <title>TT-Training</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='11' fill='%23d9480f'/%3E%3Crect x='19' y='19' width='5' height='12' rx='2' transform='rotate(-45 21 25)' fill='%23843c0c'/%3E%3Ccircle cx='26' cy='7' r='4' fill='%23ffd43b'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="kopf">
+        <a class="marke" href="#/" aria-label="Zur Übersicht">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="currentColor"/><rect x="19" y="19" width="5" height="12" rx="2" transform="rotate(-45 21 25)" fill="currentColor" opacity=".6"/><circle cx="26" cy="7" r="4" fill="#ffd43b"/></svg>
+            <span>TT-Training</span>
+        </a>
+        <a class="einheit-knopf" href="#/einheit" id="einheitKnopf">
+            Meine Einheit <span class="zahl" id="einheitZahl">0</span>
+        </a>
+    </header>
+
+    <main>
+        <!-- Übersicht -->
+        <section id="ansichtListe">
+            <div class="suche">
+                <label for="suchfeld" class="suche-label">Was möchtest du trainieren?</label>
+                <div class="suchzeile">
+                    <input id="suchfeld" type="search" autocomplete="off"
+                           placeholder="z. B. „Angriff mit der Rückhand“ oder „Aufschlag“">
+                    <button type="button" id="sucheLeeren" class="leeren" aria-label="Suche leeren" hidden>×</button>
+                </div>
+                <div class="beispiele" id="beispiele" aria-label="Beispielsuchen"></div>
+                <div class="erkannt" id="erkannt" aria-live="polite"></div>
+            </div>
+
+            <div class="layout">
+                <details class="filter" id="filter">
+                    <summary>Filter <span id="filterZahl" class="filter-zahl" hidden></span></summary>
+                    <div id="filterGruppen"></div>
+                    <button type="button" class="link" id="filterLeeren" hidden>Alle Filter zurücksetzen</button>
+                </details>
+
+                <div class="ergebnisse">
+                    <p class="anzahl" id="anzahl"></p>
+                    <div id="liste" class="liste"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detail -->
+        <section id="ansichtDetail" hidden></section>
+
+        <!-- Einheit -->
+        <section id="ansichtEinheit" hidden></section>
+    </main>
+
+    <footer class="fuss">
+        Testversion · Übungen nach gängigen Trainingsformen zusammengestellt · Skizzen: A = du, B = Partner/Trainer (Rechtshänder)
+    </footer>
+
+    <script src="js/uebungen.js"></script>
+    <script src="js/skizze.js"></script>
+    <script src="js/suche.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

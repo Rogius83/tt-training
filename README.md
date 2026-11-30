@@ -1,0 +1,29 @@
+# TT-Training
+
+Testseite zum Finden von Tischtennis-Übungen. Statische Seite ohne Build-Schritt: Sie lässt sich später direkt auf jedem Webspace hosten (z. B. Azure Static Web Apps oder GitHub Pages).
+
+## Starten
+
+```powershell
+python -m http.server 8090 --directory Tischtennis/TT_Training
+```
+
+Danach im Browser `http://localhost:8090` öffnen.
+
+## Aufbau
+
+| Datei | Inhalt |
+|---|---|
+| `js/uebungen.js` | Übungskatalog (Daten). Neue Übungen hier eintragen. |
+| `js/suche.js` | Freitext-Suche: erkennt Begriffe wie „Angriff“, „Rückhand“, „Aufschlag“ |
+| `js/skizze.js` | Zeichnet die Tischskizzen als SVG aus den Daten |
+| `js/app.js` | Oberfläche: Liste, Filter, Detailansicht, „Meine Einheit“ |
+
+## Eine Übung anlegen
+
+Pflichtfelder: `id`, `titel`, `kurz`, `technik`, `seite`, `ziel`, `niveau`, `form`, `dauer`, `ablauf`.
+Die **erste** Technik und das **erste** Ziel sind der Schwerpunkt und zählen bei der Suche stärker.
+
+Skizze: `wege` ist eine Liste von `[Weg, Beschriftung]`. Ein Weg `"A:rh>B:vh:l"` heißt: A schlägt aus seiner Rückhandseite
+in die Vorhandseite von B, der Ball landet lang. Bahnen: `wrh`, `rh`, `mi`, `vh`, `wvh`; Länge: `k`, `h`, `l`;
+`*` = frei, `rh|vh` = wahlweise. `lauf` zeigt die Laufwege von A, z. B. `"rh>vh"`.
