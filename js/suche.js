@@ -11,7 +11,8 @@
 
   var STOPPWOERTER = ('ich moechte will wuerde gern gerne trainieren training trainiere ueben uebe uebung uebungen ' +
     'mit der die das den dem des ein eine einen einer und oder fuer mein meine meinen meiner verbessern besser ' +
-    'lernen auf im in zu von wie mal bitte etwas mehr spielen spiele bei beim am an was wir uns mir mich').split(' ');
+    'lernen auf im in zu von wie mal bitte etwas mehr spielen spiele bei beim am an was wir uns mir mich ' +
+    'nach vor vorher danach dann').split(' ');
 
   // Mehrwort-Ausdrücke, die vor dem Zerlegen ersetzt werden.
   var PHRASEN = [
@@ -28,6 +29,9 @@
 
   // Reihenfolge ist wichtig: spezifische Stämme (Aufschlagannahme) vor allgemeinen (Aufschlag).
   var KONZEPTE = [
+    { name: 'Aufwärmen', staemme: ['aufwaerm', 'warm', 'einlauf', 'mobilis', 'einspielen'], tags: [t('technik', 'Aufwärmen')] },
+    { name: 'Abwärmen', staemme: ['abwaerm', 'auslauf', 'cooldown', 'cool', 'regeneration'], tags: [t('technik', 'Abwärmen')] },
+    { name: 'Dehnen', staemme: ['dehn', 'stretch', 'beweglich'], tags: [t('technik', 'Dehnen')] },
     { name: 'Rückschlag', staemme: ['aufschlagannahme', 'annahme', 'rueckschlag', 'return', 'receive'], tags: [t('technik', 'Rückschlag')] },
     { name: 'Aufschlag', staemme: ['aufschla', 'service', 'aufgabe'], tags: [t('technik', 'Aufschlag')] },
     { name: 'Rückhand', staemme: ['rueckhand', 'rh', 'backhand', 'bh'], tags: [t('seite', 'Rückhand')] },
@@ -49,6 +53,11 @@
     {
       name: 'Verteidigung', staemme: ['verteidig', 'defensiv', 'defens'],
       tags: [t('ziel', 'Verteidigung')].concat(ABWEHR_TECHNIKEN.map(function (w) { return t('technik', w, 0.6); }))
+    },
+    // „laufen“ kann Aufwärmen (Joggen) oder Beinarbeit am Tisch meinen: beides finden
+    {
+      name: 'Laufen', staemme: ['laufen', 'joggen', 'traben', 'rennen'],
+      tags: [t('technik', 'Aufwärmen', 0.8), t('ziel', 'Beinarbeit', 0.8), t('ziel', 'Kondition', 0.6)]
     },
     { name: 'Beinarbeit', staemme: ['beinarbeit', 'lauf', 'footwork', 'bewegung', 'beine'], tags: [t('ziel', 'Beinarbeit'), t('technik', 'Beinarbeit')] },
     { name: 'Konstanz', staemme: ['konstan', 'sicherheit', 'fehlerfrei', 'stabil', 'gleichmaessig'], tags: [t('ziel', 'Konstanz')] },

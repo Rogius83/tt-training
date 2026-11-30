@@ -265,6 +265,11 @@ main {
     color: var(--chip-aktiv-text);
 }
 .chip .n { opacity: .6; font-size: .8em; margin-left: 2px; }
+.chip.ohne-treffer {
+    opacity: .4;
+    cursor: default;
+}
+.chip.ohne-treffer:hover { border-color: transparent; }
 
 .link {
     margin-top: 12px;
@@ -473,6 +478,85 @@ main {
     cursor: pointer;
 }
 .summe { font-weight: 700; margin: 14px 0; }
+
+.einheit-liste .phase-kopf {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    grid-template-columns: none;
+    padding: 14px 0 4px;
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-2);
+}
+
+.zeit { margin: 6px 0 14px; }
+.zeit-kopf {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+    font-size: .92rem;
+}
+.zeit-kopf span { color: var(--text-2); }
+.balken {
+    position: relative;
+    display: flex;
+    height: 14px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--flaeche-2);
+}
+.balken .seg { height: 100%; }
+.balken .seg + .seg { border-left: 2px solid var(--flaeche); }
+.marke-60 {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--text);
+}
+.zeit-legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 6px;
+    font-size: .82rem;
+    color: var(--text-2);
+}
+.punkt {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: -1px;
+}
+.seg-auf { background: #20c997; }
+.seg-haupt { background: var(--akzent); }
+.seg-ab { background: #4c8ee6; }
+
+.hinweis {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--flaeche-2);
+    font-size: .9rem;
+}
+.vorschlaege { margin-bottom: 6px; }
+
+.ergebnis-kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.ergebnis-kopf .anzahl { margin: 0; }
+.knopf.klein { padding: 6px 12px; font-size: .88rem; }
 .knopfzeile { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .fuss {

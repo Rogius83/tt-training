@@ -1213,5 +1213,270 @@ window.TT_UEBUNGEN = [
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:rh:l', 'Schupf'], ['A:rh>B:*:l', 'Schupf oder Eröffnung']]
     }
+  },
+
+  // ───────────────────────────── Aufwärmen & Abwärmen ─────────────────────────────
+  // Standard-Aufwärmprogramm (15 min): Einlaufen, Lauf-ABC, Mobilisation, Einspielen.
+  {
+    id: 'aufwaermen-einlaufen',
+    titel: 'Einlaufen: locker durch die Halle',
+    kurz: 'Ruhiges Traben, um Puls und Körpertemperatur langsam zu erhöhen. Der Start jeder Trainingsstunde.',
+    technik: ['Aufwärmen'],
+    seite: [],
+    ziel: ['Kondition'],
+    niveau: 'Anfänger',
+    form: 'Solo',
+    dauer: 3,
+    material: 'Freie Laufbahn um die Tische',
+    schluesselwoerter: ['laufen', 'joggen', 'traben', 'warmup', 'puls', 'stundenbeginn'],
+    ablauf: [
+      '1 Minute locker vorwärts um die Tische traben.',
+      '30 Sekunden rückwärts laufen (Blick über die Schulter).',
+      '30 Sekunden seitlich im Nachstellschritt, je Richtung einmal.',
+      '1 Minute wieder vorwärts, dabei die Arme locker vor- und rückwärts kreisen.'
+    ],
+    achten: [
+      'Tempo so wählen, dass man sich noch unterhalten kann.',
+      'Auf dem Vorfuß laufen, nicht schwer auf die Ferse aufsetzen.',
+      'Genug Abstand zu Tischen und Netzen halten.'
+    ],
+    fehler: [
+      'Zu schnell starten: Das Aufwärmen soll vorbereiten, nicht ermüden.'
+    ],
+    varianten: [
+      'In der Gruppe: Wer vorn läuft, gibt die Laufart vor (rückwärts, seitlich, Hopserlauf).',
+      'Kinder: als Fangspiel gestalten.'
+    ],
+    skizze: null
+  },
+  {
+    id: 'aufwaermen-lauf-abc',
+    titel: 'Lauf-ABC: Kniehebelauf, Anfersen, Seitgalopp',
+    kurz: 'Klassische Lauf-Übungen, die Beine, Fußgelenke und Koordination auf schnelle Schritte am Tisch vorbereiten.',
+    technik: ['Aufwärmen'],
+    seite: [],
+    ziel: ['Beinarbeit', 'Kondition'],
+    niveau: 'Anfänger',
+    form: 'Solo',
+    dauer: 4,
+    material: 'Strecke von ca. 15 m',
+    schluesselwoerter: ['laufen', 'lauf abc', 'kniehebelauf', 'anfersen', 'seitgalopp', 'koordination', 'warmup'],
+    ablauf: [
+      'Jede Übung eine Bahn (ca. 15 m) hin, locker zurückgehen.',
+      'Fußgelenksarbeit: kleine, schnelle Schritte, nur aus dem Fußgelenk abrollen.',
+      'Kniehebelauf: Knie bis etwa Hüfthöhe anheben, Arme schwingen mit.',
+      'Anfersen: Fersen Richtung Gesäß führen.',
+      'Seitgalopp: seitlich springen, einmal links-, einmal rechtsherum.',
+      'Überkreuzlauf: seitwärts, das hintere Bein kreuzt abwechselnd vor und hinter dem vorderen.',
+      'Zum Schluss: 2 kurze Steigerungsläufe bis ca. 80 % Tempo.'
+    ],
+    achten: [
+      'Aufrechter Oberkörper, Blick nach vorn.',
+      'Kurzer, aktiver Bodenkontakt auf dem Vorfuß.',
+      'Lieber sauber als schnell.'
+    ],
+    fehler: [
+      'Beim Kniehebelauf nach hinten lehnen.',
+      'Seitgalopp mit Blick nach unten, die Schritte werden unrund.'
+    ],
+    varianten: [
+      'Hopserlauf (Skipping) mit Armeinsatz.',
+      'Seitgalopp mit TT-Grundstellung und Schläger in der Hand.'
+    ],
+    skizze: null
+  },
+  {
+    id: 'aufwaermen-mobilisation',
+    titel: 'Mobilisation von Kopf bis Fuß',
+    kurz: 'Gelenke von oben nach unten durchbewegen. Schulter, Rumpf, Hüfte und Handgelenk werden im Tischtennis besonders beansprucht.',
+    technik: ['Aufwärmen'],
+    seite: [],
+    ziel: ['Technik'],
+    niveau: 'Anfänger',
+    form: 'Solo',
+    dauer: 3,
+    material: '–',
+    schluesselwoerter: ['gelenke', 'kreisen', 'beweglichkeit', 'schulter', 'handgelenk', 'warmup'],
+    ablauf: [
+      'Kopf: langsam nach links und rechts drehen, je 5-mal.',
+      'Schultern: 10-mal vorwärts und 10-mal rückwärts kreisen.',
+      'Arme: große Armkreise, 10-mal vorwärts, 10-mal rückwärts.',
+      'Rumpf: im hüftbreiten Stand den Oberkörper 10-mal nach links und rechts drehen (wie beim Ausholen).',
+      'Hüfte: 10-mal in jede Richtung kreisen.',
+      'Knie und Fußgelenke: je 10-mal kreisen.',
+      'Handgelenke: Hände falten und 20 Sekunden locker kreisen.'
+    ],
+    achten: [
+      'Bewegungen fließend und kontrolliert, ohne Schwung zu reißen.',
+      'Bewegungsumfang langsam steigern.'
+    ],
+    fehler: [
+      'Hektisch kreisen: Die Gelenke werden nicht richtig mobilisiert.'
+    ],
+    varianten: [
+      'Mit Schläger: Schlagbewegungen langsam und groß ausführen (Vorhand, Rückhand).'
+    ],
+    skizze: null
+  },
+  {
+    id: 'aufwaermen-dynamisch-dehnen',
+    titel: 'Dynamisches Dehnen vor dem Training',
+    kurz: 'Dehnen in Bewegung statt langes Halten. Das macht Beine, Hüfte und Schultern beweglich, ohne die Spannung für schnelle Schläge zu verlieren.',
+    technik: ['Aufwärmen', 'Dehnen'],
+    seite: [],
+    ziel: ['Technik'],
+    niveau: 'Anfänger',
+    form: 'Solo',
+    dauer: 4,
+    material: '–',
+    schluesselwoerter: ['dehnen', 'stretching', 'ausfallschritt', 'beinschwingen', 'beweglichkeit', 'warmup'],
+    ablauf: [
+      'Ausfallschritt mit Rumpfdrehung: großer Schritt nach vorn, Oberkörper zum vorderen Bein drehen. 5-mal pro Seite.',
+      'Beinschwingen vor und zurück: an Wand oder Tisch festhalten, Bein locker schwingen. 10-mal pro Bein.',
+      'Beinschwingen seitlich: vor dem Körper hin und her, 10-mal pro Bein.',
+      'Tiefe Hocke: Füße schulterbreit, langsam tief gehen, Arme nach vorn strecken. 5-mal.',
+      'Arme öffnen und schließen: wie eine große Umarmung, 10-mal.'
+    ],
+    achten: [
+      'Jede Position nur kurz (1–2 Sekunden) erreichen, dann zurück.',
+      'Langes, statisches Halten erst nach dem Training (siehe „Abwärmen“).',
+      'Nicht in den Schmerz dehnen.'
+    ],
+    fehler: [
+      'Ruckartig wippen: Das erhöht die Verletzungsgefahr.'
+    ],
+    varianten: [
+      'Ausfallschritt seitlich (Seitausfall) für die Innenseite der Oberschenkel.'
+    ],
+    skizze: null
+  },
+  {
+    id: 'aufwaermen-seilspringen',
+    titel: 'Seilspringen',
+    kurz: 'Kurze Intervalle Seilspringen. Das trainiert schnelle, leichte Füße und bringt den Kreislauf in Schwung.',
+    technik: ['Aufwärmen'],
+    seite: [],
+    ziel: ['Kondition', 'Beinarbeit'],
+    niveau: 'Anfänger',
+    form: 'Solo',
+    dauer: 3,
+    material: 'Springseil',
+    schluesselwoerter: ['springseil', 'seil', 'springen', 'fussarbeit', 'warmup'],
+    ablauf: [
+      '45 Sekunden beidbeinig springen, 15 Sekunden Pause.',
+      '45 Sekunden im Laufschritt springen, 15 Sekunden Pause.',
+      '45 Sekunden seitlich hin und her springen, 15 Sekunden Pause.'
+    ],
+    achten: [
+      'Nur wenige Zentimeter hoch springen, auf dem Vorfuß landen.',
+      'Seil aus den Handgelenken drehen, Ellbogen nah am Körper.'
+    ],
+    fehler: [
+      'Zu hoch springen: kostet Kraft und bringt nichts für die Beinarbeit.'
+    ],
+    varianten: [
+      'Ohne Seil: Hampelmann oder Skippings auf der Stelle.',
+      'Für Fortgeschrittene: Doppelsprünge.'
+    ],
+    skizze: null
+  },
+  {
+    id: 'aufwaermen-reaktion-sidesteps',
+    titel: 'Reaktions-Sidesteps in der Grundstellung',
+    kurz: 'In TT-Grundstellung auf Zeichen seitlich verschieben. Das weckt Reaktion und Beinarbeit vor dem Spiel.',
+    technik: ['Aufwärmen', 'Beinarbeit'],
+    seite: [],
+    ziel: ['Beinarbeit', 'Kondition'],
+    niveau: 'Anfänger',
+    form: 'Partner',
+    dauer: 3,
+    material: '2 Hütchen im Abstand von ca. 3 m',
+    schluesselwoerter: ['reaktion', 'sidesteps', 'nachstellschritt', 'grundstellung', 'warmup'],
+    ablauf: [
+      'A steht in Grundstellung zwischen zwei Hütchen, B steht davor.',
+      'B zeigt mit der Hand nach links oder rechts. A verschiebt mit Nachstellschritten und tippt das Hütchen an.',
+      'Sofort zurück in die Mitte. 20 Sekunden Belastung, 20 Sekunden Pause, 4 Durchgänge, dann Rollen tauschen.'
+    ],
+    achten: [
+      'Knie gebeugt, Gewicht auf den Fußballen, Füße kreuzen nicht.',
+      'Oberkörper bleibt ruhig und nach vorn gerichtet.'
+    ],
+    fehler: [
+      'Aufrichten zwischen den Schritten: Der Start wird langsamer.'
+    ],
+    varianten: [
+      'B zeigt zusätzlich nach vorn (Ausfallschritt zum Netz) oder hinten.',
+      'Mit Schläger: am Hütchen eine Vorhand oder Rückhand imitieren.'
+    ],
+    skizze: null
+  },
+  {
+    id: 'aufwaermen-einspielen',
+    titel: 'Einspielen am Tisch: 5 Minuten Grundschläge',
+    kurz: 'Ruhiges Einspielen mit Vorhand, Rückhand und Schupf. Der Übergang vom Aufwärmen zu den Trainingsübungen.',
+    technik: ['Aufwärmen', 'Konter', 'Schupf'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Konstanz', 'Technik'],
+    niveau: 'Anfänger',
+    form: 'Partner',
+    dauer: 5,
+    material: '–',
+    schluesselwoerter: ['einspielen', 'warmup', 'grundschlag', 'diagonal', 'ballgefuehl'],
+    ablauf: [
+      'Minute 1: Vorhand-Konter diagonal, ruhiges Tempo.',
+      'Minute 2: Rückhand-Konter diagonal.',
+      'Minute 3: Schupf Rückhand auf Rückhand.',
+      'Minute 4: Vorhand und Rückhand im Wechsel (B spielt abwechselnd in beide Seiten).',
+      'Minute 5: leichter Topspin gegen Block, Tempo langsam steigern.'
+    ],
+    achten: [
+      'Nicht sofort mit vollem Tempo spielen. Erst Gefühl für Ball und Belag finden.',
+      'Wenig Fehler, viele Ballkontakte.'
+    ],
+    fehler: [
+      'Das Einspielen wird zum Wettkampf: zu viel Risiko, zu wenig Ballkontakte.'
+    ],
+    varianten: [
+      'Mit Balleimer: Trainer spielt ruhig abwechselnd in Vorhand und Rückhand.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['A:vh>B:vh:l', 'VH-Konter (Minute 1)'], ['A:rh>B:rh:l', 'RH-Konter / Schupf (Minute 2–3)']]
+    }
+  },
+  {
+    id: 'abwaermen-auslaufen-dehnen',
+    titel: 'Abwärmen: Auslaufen und Dehnen nach dem Training',
+    kurz: 'Locker auslaufen und danach die beanspruchten Muskeln ruhig dehnen. Der Abschluss jeder Trainingsstunde.',
+    technik: ['Abwärmen', 'Dehnen'],
+    seite: [],
+    ziel: ['Kondition'],
+    niveau: 'Anfänger',
+    form: 'Solo',
+    dauer: 5,
+    material: 'evtl. Matte',
+    schluesselwoerter: ['cooldown', 'auslaufen', 'dehnen', 'stretching', 'regeneration', 'stundenende'],
+    ablauf: [
+      '1–2 Minuten locker gehen oder traben, Puls beruhigen.',
+      'Waden: Ausfallschritt an der Wand, hintere Ferse am Boden. 20–30 Sekunden pro Seite.',
+      'Oberschenkel vorn: im Stand Ferse zum Gesäß ziehen. 20–30 Sekunden pro Seite.',
+      'Oberschenkel hinten: Bein auf einer niedrigen Erhöhung, Oberkörper gerade nach vorn neigen.',
+      'Hüftbeuger: tiefer Ausfallschritt, hinteres Knie am Boden, Hüfte nach vorn schieben.',
+      'Schulter und Brust: Arm am Türrahmen oder Tischrand ablegen und den Oberkörper wegdrehen.',
+      'Unterarm: Arm gestreckt, Finger mit der anderen Hand sanft nach hinten ziehen, dann nach unten.'
+    ],
+    achten: [
+      'Ruhig atmen und jede Dehnung 20–30 Sekunden halten.',
+      'Spannung soll spürbar, aber nicht schmerzhaft sein.',
+      'Schlagarm und Schulter des Schlagarms nicht vergessen.'
+    ],
+    fehler: [
+      'Wippen statt Halten.',
+      'Abwärmen ganz weglassen. Gerade nach harten Einheiten hilft es der Erholung.'
+    ],
+    varianten: [
+      'Mit Faszienrolle Waden und Oberschenkel ausrollen.'
+    ],
+    skizze: null
   }
 ];
