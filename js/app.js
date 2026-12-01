@@ -6,14 +6,18 @@
   UEBUNGEN.forEach(function (u) { NACH_ID[u.id] = u; });
 
   var GRUPPEN = [
-    { dim: 'technik', titel: 'Schlag / Technik', werte: ['Aufwärmen', 'Dehnen', 'Abwärmen', 'Aufschlag', 'Rückschlag', 'Topspin', 'Eröffnung', 'Konter', 'Schupf', 'Block', 'Flip', 'Schuss', 'Abwehr', 'Ballonabwehr', 'Beinarbeit', 'Ballgefühl'] },
+    { dim: 'technik', titel: 'Schlag / Technik', werte: ['Aufwärmen', 'Dehnen', 'Abwärmen', 'Aufschlag', 'Rückschlag', 'Topspin', 'Eröffnung', 'Konter', 'Schupf', 'Block', 'Flip', 'Schuss', 'Abwehr', 'Ballonabwehr', 'Lange Noppen', 'Beinarbeit', 'Ballgefühl', 'Spielform'] },
     { dim: 'seite', titel: 'Seite', werte: ['Vorhand', 'Rückhand'] },
-    { dim: 'ziel', titel: 'Ziel', werte: ['Angriff', 'Verteidigung', 'Spieleröffnung', 'Beinarbeit', 'Konstanz', 'Platzierung', 'Technik', 'Kondition', 'Wettkampf'] },
+    { dim: 'ziel', titel: 'Ziel', werte: ['Angriff', 'Verteidigung', 'Spieleröffnung', 'Taktik', 'Beinarbeit', 'Reaktion', 'Konstanz', 'Platzierung', 'Technik', 'Kondition', 'Wettkampf'] },
     { dim: 'niveau', titel: 'Niveau', werte: ['Anfänger', 'Fortgeschritten', 'Leistung'] },
-    { dim: 'form', titel: 'Trainingsform', werte: ['Partner', 'Balleimer', 'Solo', 'Roboter'] }
+    { dim: 'form', titel: 'Trainingsform', werte: ['Partner', 'Balleimer', 'Gruppe', 'Solo', 'Roboter'] }
   ];
 
   var BEISPIELE = ['Angriff mit der Rückhand', 'Aufschlag', 'Beinarbeit für Anfänger', 'Rückschlag kurz', 'Aufwärmen', 'Allein üben', 'Verteidigung'];
+
+  var QUELLEN = {
+    myTischtennis: { name: 'myTischtennis-Übungsdatenbank', url: 'https://www.mytischtennis.de/training-service/ubungsdatenbank' }
+  };
 
   // Eine Trainingsstunde: Aufwärmen + 2–3 Übungen + Abwärmen = 60 Minuten
   var STUNDE_MIN = 60;
@@ -198,7 +202,10 @@
     if (!analyse || (!analyse.konzepte.length && !analyse.frei.length)) { el.innerHTML = ''; return; }
     el.innerHTML = '<span>Gesucht nach:</span>' +
       analyse.konzepte.map(function (k) { return '<span class="tag-erkannt">' + esc(k.name) + '</span>'; }).join('') +
-      analyse.frei.map(function (w) { return '<span class="tag-frei">„' + esc(w) + '“</span>'; }).join('');
+      analyse.frei.map(function (w) {
+        var anzeige = { kontranoppe: 'gegen Noppen' }[w] || w; // interne Kunstwörter lesbar zeigen
+        return '<span class="tag-frei">„' + esc(anzeige) + '“</span>';
+      }).join('');
   }
 
   // ───────── Liste ─────────
@@ -384,6 +391,8 @@
       abschnitt('Worauf achten', 'achten', u.achten) +
       abschnitt('Typische Fehler', 'fehler', u.fehler) +
       abschnitt('Varianten', 'varianten', u.varianten) +
+      (QUELLEN[u.quelle] ? '<p class="quelle">Idee nach <a href="' + QUELLEN[u.quelle].url + '" target="_blank" rel="noopener">' +
+        esc(QUELLEN[u.quelle].name) + '</a>; Beschreibung und Skizze eigene Fassung.</p>' : '') +
       '<div class="abschnitt"><h2>Schlagwörter</h2><div class="chips schlagworte">' +
       einzigartig.map(function (w) { return '<button type="button" class="chip" data-suche="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') +
       '</div></div>' +

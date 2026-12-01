@@ -19,7 +19,10 @@
     [/ohne (einen )?partner/g, 'solo'],
     [/zu hause|zuhause|daheim/g, 'solo'],
     [/zu zweit/g, 'partner'],
-    [/multi ball/g, 'multiball']
+    [/multi ball/g, 'multiball'],
+    [/\blangen? noppen?\b/g, 'langnoppe'],
+    [/\blong pips?\b/g, 'langnoppe'],
+    [/\bgegen (die )?(langnoppe|noppen?)\b/g, 'langnoppe kontranoppe'] // eigenes Kunstwort, damit „gegen Noppen“ die Partner-Übung findet
   ];
 
   var ANGRIFF_TECHNIKEN = ['Topspin', 'Flip', 'Schuss', 'Eröffnung'];
@@ -60,6 +63,14 @@
       tags: [t('technik', 'Aufwärmen', 0.8), t('ziel', 'Beinarbeit', 0.8), t('ziel', 'Kondition', 0.6)]
     },
     { name: 'Beinarbeit', staemme: ['beinarbeit', 'lauf', 'footwork', 'bewegung', 'beine'], tags: [t('ziel', 'Beinarbeit'), t('technik', 'Beinarbeit')] },
+    {
+      name: 'Lange Noppen', staemme: ['langnoppe', 'noppe', 'ln', 'pips', 'stoer', 'materialspieler'],
+      tags: [t('technik', 'Lange Noppen')]
+    },
+    { name: 'Taktik', staemme: ['taktik', 'spielzug', 'strategie'], tags: [t('ziel', 'Taktik')] },
+    { name: 'Reaktion', staemme: ['reaktion', 'reagier', 'wahrnehmung', 'antizip'], tags: [t('ziel', 'Reaktion')] },
+    { name: 'Gruppe', staemme: ['gruppe', 'mannschaft', 'team', 'gruppenspiel'], tags: [t('form', 'Gruppe')] },
+    { name: 'Spielform', staemme: ['spielform'], tags: [t('technik', 'Spielform')] },
     { name: 'Konstanz', staemme: ['konstan', 'sicherheit', 'fehlerfrei', 'stabil', 'gleichmaessig'], tags: [t('ziel', 'Konstanz')] },
     { name: 'Platzierung', staemme: ['platzier', 'praezis', 'ecken', 'placement', 'genauigkeit'], tags: [t('ziel', 'Platzierung')] },
     { name: 'Wettkampf', staemme: ['wettkampf', 'match', 'punktspiel', 'turnier', 'punkt'], tags: [t('ziel', 'Wettkampf')] },

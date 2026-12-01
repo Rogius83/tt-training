@@ -1215,6 +1215,965 @@ window.TT_UEBUNGEN = [
     }
   },
 
+  // ───────────────────────────── Lange Noppen ─────────────────────────────
+  // Grundregel: Lange Noppen kehren den ankommenden Schnitt weitgehend um.
+  // Topspin kommt als Unterschnitt zurück, Unterschnitt als Leerball oder leichter Oberschnitt.
+  // A ist hier der Noppenspieler (Noppe auf der Rückhand), B der Partner.
+  {
+    id: 'noppen-spin-test',
+    titel: 'Lange Noppen kennenlernen: Wie reagiert der Ball?',
+    kurz: 'Der Trainer spielt Serien mit Topspin, Unterschnitt, Leerball und Seitenschnitt. A blockt immer gleich mit der Noppe und beobachtet, wie unterschiedlich der Ball zurückkommt.',
+    technik: ['Lange Noppen', 'Block'],
+    seite: ['Rückhand'],
+    ziel: ['Technik'],
+    niveau: 'Anfänger',
+    form: 'Balleimer',
+    dauer: 10,
+    material: 'Balleimer, Schläger mit langen Noppen',
+    schluesselwoerter: ['noppen', 'langnoppe', 'schnittumkehr', 'materialspieler', 'stoerspiel', 'spin lesen', 'multiball'],
+    ablauf: [
+      'Trainer spielt je 5 Bälle in die Rückhand von A: Topspin, Unterschnitt, Leerball (ohne Schnitt), Seitenschnitt.',
+      'A hält den Schläger jedes Mal gleich, etwa senkrecht, und blockt ruhig zurück.',
+      'A und Trainer beobachten den Rückball: Höhe, Länge, Schnitt. Was passiert bei Topspin, was bei Unterschnitt?',
+      'Zum Schluss mischt der Trainer die Schnittarten. A sagt vor dem Treffen an, welcher Schnitt kommt, und passt den Schlägerwinkel an.'
+    ],
+    achten: [
+      'Topspin kommt mit Unterschnitt zurück: Der Ball fliegt flach und „sackt“ ab.',
+      'Unterschnitt kommt als Leerball oder leichter Oberschnitt zurück: Hier den Schläger eher etwas schließen, sonst wird der Ball hoch.',
+      'Je mehr Schnitt ankommt, desto stärker ist der Effekt. Gegen Leerbälle bewirkt die Noppe fast nichts.'
+    ],
+    fehler: [
+      'Mit der Noppe wie mit einem glatten Belag „ziehen“: Die Noppe greift nicht, der Ball wird unberechenbar.',
+      'Schläger zu offen gegen Unterschnitt: Der Ball steigt hoch und lädt zum Schuss ein.'
+    ],
+    varianten: [
+      'Gleiche Serie mit einem anderen Schlägerwinkel wiederholen und vergleichen.',
+      'Gleiche Serie mit aktivem Schub statt passivem Block.'
+    ],
+    skizze: {
+      rollen: { B: 'Trainer' },
+      wege: [['B:mi>A:rh:l', 'Topspin / Unterschnitt / Leer / Seite'], ['A:rh>B:mi:l', 'Noppen-Block, immer gleich']]
+    }
+  },
+  {
+    id: 'noppen-block-topspin',
+    titel: 'Noppen-Block gegen Topspin: Schnittumkehr nutzen',
+    kurz: 'Ruhiger Rückhand-Block mit langen Noppen gegen Topspin. Der Ball kommt mit Unterschnitt zurück, und der Angreifer muss jeden Ball neu anheben.',
+    technik: ['Lange Noppen', 'Block'],
+    seite: ['Rückhand'],
+    ziel: ['Verteidigung', 'Konstanz'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 10,
+    material: 'Schläger mit langen Noppen',
+    schluesselwoerter: ['noppen', 'langnoppe', 'noppenblock', 'stoerblock', 'schnittumkehr', 'unterschnitt', 'materialspieler'],
+    ablauf: [
+      'B spielt Topspin aus der Rückhandecke diagonal in die Rückhand von A.',
+      'A blockt mit der Noppe ruhig zurück, zuerst immer in die Rückhand von B.',
+      'Nach 2 Minuten platziert A abwechselnd in Rückhand und Vorhand von B.',
+      'Ziel: lange Ballwechsel. Der Topspinspieler übt nebenbei, gegen Unterschnitt aus dem Block anzuziehen.'
+    ],
+    achten: [
+      'Nah am Tisch, Ball direkt nach dem Aufsprung nehmen. Je später, desto schwächer der Noppeneffekt.',
+      'Schläger ruhig halten, kaum eigene Bewegung: Die Noppe arbeitet mit dem Schnitt des Gegners.',
+      'Schlägerblatt etwa senkrecht bis leicht geschlossen; bei starkem Topspin etwas mehr schließen.'
+    ],
+    fehler: [
+      'Aktiv nach vorn-oben „mitschlagen“: Der Ball wird hoch und lang.',
+      'Vom Tisch zurückweichen: Der Ball fällt, die Noppe hat keinen Druck mehr.'
+    ],
+    varianten: [
+      'Chop-Block: Beim Treffen den Schläger leicht nach unten ziehen, dann kommt noch mehr Unterschnitt.',
+      'B wechselt zwischen schnellem und langsamem, rotationsreichem Topspin.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['B:rh>A:rh:l', 'Topspin'], ['A:rh>B:rh|vh:l', 'Noppen-Block (kommt mit Unterschnitt)']]
+    }
+  },
+  {
+    id: 'noppen-kurz-lang',
+    titel: 'Noppen-Störspiel: kurz-lang den Angreifer bewegen',
+    kurz: 'Mit Stoppblock kurz hinter das Netz und anschließend langem, schnellem Schub treibt A den Topspinspieler vor und zurück.',
+    technik: ['Lange Noppen', 'Block'],
+    seite: ['Rückhand'],
+    ziel: ['Taktik', 'Platzierung'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 10,
+    material: 'Schläger mit langen Noppen',
+    schluesselwoerter: ['noppen', 'langnoppe', 'stoppblock', 'stoerspiel', 'kurz lang', 'materialspieler'],
+    ablauf: [
+      'B spielt Topspin in die Rückhand von A.',
+      'A spielt einen Stoppblock mit der Noppe kurz hinter das Netz.',
+      'B muss zum Tisch und spielt den kurzen Ball zurück (Schupf oder Flip).',
+      'A schiebt diesen Ball schnell und lang auf den Ellbogen oder in die weite Rückhand von B. Danach frei.'
+    ],
+    achten: [
+      'Stoppblock: Griff locker, im Treffen den Schläger leicht zurücknehmen und den Ball „auffangen“.',
+      'Der kurze Noppenball hat Unterschnitt. B muss ihn anheben und kann ihn kaum hart angreifen.',
+      'Der lange Schub muss schnell und flach kommen, solange B noch vorn am Tisch steht.'
+    ],
+    fehler: [
+      'Stoppblock zu lang: B kann direkt wieder ziehen.',
+      'Immer im gleichen Rhythmus: B stellt sich darauf ein.'
+    ],
+    varianten: [
+      'A entscheidet frei, wann kurz und wann lang kommt.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['B:mi>A:rh:l', 'Topspin'],
+        ['A:rh>B:mi:k', 'Stoppblock kurz'],
+        ['B:mi>A:rh:h', 'Kurzer Rückball'],
+        ['A:rh>B:mi|wrh:l', 'Langer, schneller Schub']
+      ]
+    }
+  },
+  {
+    id: 'noppen-aktiver-schub',
+    titel: 'Aktiver Noppen-Schub: Tempo wechseln',
+    kurz: 'Statt passiv zu blocken, schiebt A den Ball mit der Noppe aktiv nach vorn. Der Ball kommt schnell und flach mit wenig Schnitt – ein starker Tempowechsel zum ruhigen Block.',
+    technik: ['Lange Noppen', 'Block'],
+    seite: ['Rückhand'],
+    ziel: ['Taktik', 'Angriff'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 10,
+    material: 'Schläger mit langen Noppen',
+    schluesselwoerter: ['noppen', 'langnoppe', 'schub', 'anschieben', 'punch', 'tempowechsel', 'stoerspiel'],
+    ablauf: [
+      'B spielt Topspin in die Rückhand von A.',
+      'A blockt 2–3 Bälle passiv, dann folgt ein aktiver Schub: kurze, schnelle Bewegung nach vorn.',
+      'B muss sich auf einen schnellen, fast schnittlosen Ball einstellen.',
+      'Später entscheidet A frei, wann er schiebt.'
+    ],
+    achten: [
+      'Kurze, kompakte Bewegung aus dem Unterarm, Schläger etwa senkrecht.',
+      'Ball früh im aufsteigenden Ast treffen.',
+      'Gute Ziele: Ellbogen oder weite Vorhand von B.'
+    ],
+    fehler: [
+      'Zu große Ausholbewegung: Der Schub kommt zu spät und zu hoch.'
+    ],
+    varianten: [
+      'Gegen Unterschnitt: Der Schub mit der Noppe kommt dann mit leichtem Oberschnitt und springt nach vorn.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['B:rh>A:rh:l', 'Topspin'], ['A:rh>B:rh:l', 'Passiver Block (2–3×)'], ['A:rh>B:mi|wvh:l', 'Aktiver Schub']]
+    }
+  },
+  {
+    id: 'noppen-gegen-unterschnitt',
+    titel: 'Lange Noppen gegen Unterschnitt: anschieben statt schupfen',
+    kurz: 'Gegen Schupfbälle schiebt A mit der Noppe nach vorn. Der Ball kommt als Leerball oder leichter Oberschnitt zurück, und der Gegner schupft gern ins Netz.',
+    technik: ['Lange Noppen', 'Schupf'],
+    seite: ['Rückhand'],
+    ziel: ['Taktik', 'Konstanz'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 10,
+    material: 'Schläger mit langen Noppen',
+    schluesselwoerter: ['noppen', 'langnoppe', 'unterschnitt', 'schupf', 'leerball', 'anschieben', 'stoerspiel'],
+    ablauf: [
+      'B schupft mit viel Unterschnitt in die Rückhand von A.',
+      'A schiebt den Ball mit der Noppe nach vorn zurück, nicht von unten anheben.',
+      'B schupft weiter und merkt: Der Ball hat kaum noch Unterschnitt.',
+      'Nach 4–6 Bällen eröffnet B mit Topspin, A blockt mit der Noppe.'
+    ],
+    achten: [
+      'Schläger fast senkrecht, Bewegung nach vorn. Gegen Unterschnitt wirkt die Noppe wie ein Oberschnitt-Verstärker.',
+      'Ball nicht zu hoch werden lassen: lieber flach und lang schieben.',
+      'Ab und zu kurz ablegen, um B nach vorn zu holen.'
+    ],
+    fehler: [
+      'Wie mit glattem Belag schupfen (Schläger offen, unter den Ball): Der Ball fliegt hoch.'
+    ],
+    varianten: [
+      'B spielt abwechselnd viel und wenig Unterschnitt. A beobachtet, wie sich sein Rückball verändert.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['B:rh>A:rh:l', 'Schupf (Unterschnitt)'],
+        ['A:rh>B:rh:l', 'Noppen-Schub → Leerball'],
+        ['B:rh>A:rh:l', 'Topspin-Eröffnung'],
+        ['A:rh>B:*:l', 'Noppen-Block']
+      ]
+    }
+  },
+  {
+    id: 'noppen-angriff',
+    titel: 'Noppen-Angriff auf halbhohe Unterschnittbälle',
+    kurz: 'Halbhohe Unterschnittbälle schlägt A mit der Noppe flach nach vorn. Der Ball kommt schnell und schnittlos, für den Gegner eine Überraschung.',
+    technik: ['Lange Noppen', 'Schuss'],
+    seite: ['Rückhand'],
+    ziel: ['Angriff', 'Technik'],
+    niveau: 'Fortgeschritten',
+    form: 'Balleimer',
+    dauer: 10,
+    material: 'Balleimer, Schläger mit langen Noppen',
+    schluesselwoerter: ['noppen', 'langnoppe', 'noppenschlag', 'attacke', 'flatter', 'multiball'],
+    ablauf: [
+      'Trainer spielt halbhohe, halblange Unterschnittbälle in die Rückhand von A.',
+      'A schlägt flach mit der Noppe nach vorn in die Ecken.',
+      'Serien von 10 Bällen, danach mit Partner im Spiel: Nach 2–3 Schupfbällen greift A überraschend an.'
+    ],
+    achten: [
+      'Schläger senkrecht bis leicht geschlossen, Bewegung gerade nach vorn.',
+      'Treffpunkt im höchsten Punkt oder kurz davor.',
+      'Nicht zu fest: Der Ball soll platziert und flach sein, nicht hart.'
+    ],
+    fehler: [
+      'Von unten nach oben ziehen wie beim Topspin: Die Noppe greift nicht.'
+    ],
+    varianten: [
+      'Auch gegen Leerbälle und hohe Bälle üben.'
+    ],
+    skizze: {
+      rollen: { B: 'Trainer' },
+      wege: [['B:mi>A:rh:h', 'Halbhoher Unterschnittball'], ['A:rh>B:wrh|wvh:l', 'Noppen-Schlag in die Ecken']]
+    }
+  },
+  {
+    id: 'noppen-rh-stoeren-vh-punkten',
+    titel: 'RH stören, VH punkten: das Noppen-System',
+    kurz: 'Mit dem Noppen-Block zwingt A den Gegner zu einem schwächeren Ball, umläuft und macht den Punkt mit der Vorhand (glatter Belag).',
+    technik: ['Lange Noppen', 'Topspin'],
+    seite: ['Rückhand', 'Vorhand'],
+    ziel: ['Taktik', 'Angriff'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 15,
+    material: 'Schläger mit langen Noppen auf der Rückhand',
+    schluesselwoerter: ['noppen', 'langnoppe', 'stoeren', 'umlaufen', 'system', 'spielzug', 'materialspieler'],
+    ablauf: [
+      'B spielt Topspin in die Rückhand von A.',
+      'A blockt mit der Noppe, der Ball kommt mit Unterschnitt zurück.',
+      'B muss anheben, der nächste Topspin wird langsamer und höher.',
+      'Auf diesen Ball umläuft A und spielt Vorhand-Topspin oder Schuss auf Punkt.'
+    ],
+    achten: [
+      'Den richtigen Ball zum Umlaufen erkennen: langsam, halbhoch, nicht zu weit in der Rückhand.',
+      'Nach dem Noppen-Block sofort Gewicht aufs rechte Bein (Rechtshänder) für den Umlaufschritt.',
+      'Die Vorhand ist die Waffe. Auf langsame Bälle entschlossen angreifen.'
+    ],
+    fehler: [
+      'Immer umlaufen, auch wenn der Ball schnell ist: Die Vorhandseite bleibt offen.'
+    ],
+    varianten: [
+      'B darf auch in die Vorhand von A spielen. A greift dort direkt an.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['B:rh>A:rh:l', 'Topspin'],
+        ['A:rh>B:rh:l', 'Noppen-Block (Unterschnitt)'],
+        ['B:rh>A:rh|mi:h', 'Schwächerer Topspin'],
+        ['A:wrh>B:*:l', 'VH-Topspin (umlaufen)']
+      ],
+      lauf: ['rh>wrh']
+    }
+  },
+  {
+    id: 'noppen-twiddeln',
+    titel: 'Twiddeln: Schläger drehen, Belag wechseln',
+    kurz: 'A dreht den Schläger in der Hand und spielt die Rückhand mal mit der Noppe, mal mit dem glatten Belag. Der Gegner bekommt völlig unterschiedliche Bälle.',
+    technik: ['Lange Noppen', 'Block', 'Topspin'],
+    seite: ['Rückhand'],
+    ziel: ['Taktik', 'Technik'],
+    niveau: 'Leistung',
+    form: 'Partner',
+    dauer: 10,
+    material: 'Schläger mit langen Noppen und glattem Belag',
+    schluesselwoerter: ['noppen', 'langnoppe', 'twiddeln', 'drehen', 'belagwechsel', 'materialspieler'],
+    ablauf: [
+      'B spielt ruhigen Topspin in die Rückhand von A.',
+      'A wechselt im festen Rhythmus: 2 Blocks mit der Noppe, dann Schläger drehen und 1 Rückhand-Topspin mit dem glatten Belag.',
+      'Danach auf Zuruf des Trainers oder frei wechseln.'
+    ],
+    achten: [
+      'Gedreht wird zwischen den Schlägen, am besten in der Rückholbewegung, mit lockerem Griff aus Daumen und Zeigefinger.',
+      'Der Gegner sieht die Belagfarbe. Der Wechsel wirkt durch Tempo und Überraschung, nicht durch Verstecken.',
+      'Regel: Die beiden Beläge müssen unterschiedliche Farben haben.'
+    ],
+    fehler: [
+      'Zu spät gedreht: Der Schlag kommt aus einem verkrampften Griff.'
+    ],
+    varianten: [
+      'Mit der Noppe auch auf der Vorhand blocken (gedreht).',
+      'Beim Rückschlag drehen: kurzen Aufschlag je nach Schnitt mit Noppe oder glattem Belag annehmen.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['B:rh>A:rh:l', 'Topspin in die RH'], ['A:rh>B:rh:l', 'Noppe (2×) / glatt (1×) im Wechsel']]
+    }
+  },
+  {
+    id: 'noppen-rueckschlag',
+    titel: 'Rückschlag mit langen Noppen',
+    kurz: 'Kurze und lange Aufschläge mit der Noppe annehmen: kurz ablegen, schnell lang schieben oder blocken, je nach Schnitt.',
+    technik: ['Lange Noppen', 'Rückschlag'],
+    seite: ['Rückhand'],
+    ziel: ['Taktik', 'Platzierung'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 15,
+    material: 'Schläger mit langen Noppen',
+    schluesselwoerter: ['noppen', 'langnoppe', 'aufschlagannahme', 'return', 'kurz', 'materialspieler'],
+    ablauf: [
+      'B schlägt mit wechselndem Schnitt in Rückhand und Mitte von A auf: kurz mit Unterschnitt, kurz mit Seitenschnitt, lang mit Oberschnitt.',
+      'A nimmt jeden Aufschlag mit der Noppe an und entscheidet: kurz ablegen, schnell lang auf den Ellbogen schieben oder blocken.',
+      'Danach wird frei gespielt; 10 Aufschläge, dann Wechsel.'
+    ],
+    achten: [
+      'Unterschnitt-Aufschlag: Mit der Noppe kommt er eher als Leerball zurück, Schläger nicht zu weit öffnen.',
+      'Seitenschnitt wird ebenfalls umgekehrt: Der Ball springt anders weg als bei glattem Belag.',
+      'Kurz ablegen mit der Noppe gelingt am besten mit sehr lockerem Griff und frühem Treffpunkt.'
+    ],
+    fehler: [
+      'Jeden Aufschlag gleich annehmen: Der Gegner gewöhnt sich schnell an die Noppe.'
+    ],
+    varianten: [
+      'Mit Twiddeln: Kurze Aufschläge je nach Schnitt mit Noppe oder glattem Belag annehmen.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['B:rh>A:rh|mi:k', 'Aufschlag (kurz/lang, versch. Schnitt)'], ['A:rh>B:*:k', 'Noppen-Rückschlag: kurz, lang oder Block']]
+    }
+  },
+  {
+    id: 'noppen-abwehr-distanz',
+    titel: 'Abwehr mit langen Noppen aus der Distanz',
+    kurz: 'Für Abwehrspieler: Rückhand-Abwehr mit der Noppe, Vorhand-Abwehr mit glattem Belag. So entsteht ein ständiger Wechsel von viel und wenig Unterschnitt.',
+    technik: ['Lange Noppen', 'Abwehr'],
+    seite: ['Rückhand', 'Vorhand'],
+    ziel: ['Verteidigung', 'Konstanz'],
+    niveau: 'Leistung',
+    form: 'Partner',
+    dauer: 15,
+    material: 'Schläger mit langen Noppen auf der Rückhand',
+    schluesselwoerter: ['noppen', 'langnoppe', 'abwehrspieler', 'schnittabwehr', 'unterschnitt', 'distanz', 'materialspieler'],
+    ablauf: [
+      'B spielt Topspin abwechselnd in Rückhand und Vorhand von A.',
+      'A steht 2–3 m hinter dem Tisch: Rückhand-Abwehr mit der Noppe, Vorhand-Abwehr mit glattem Belag.',
+      'Nach 2 Minuten spielt B unregelmäßig.'
+    ],
+    achten: [
+      'Gegen Topspin liefert die Noppe viel Unterschnitt mit wenig eigenem Aufwand: ruhige Bewegung von oben nach unten.',
+      'Mit dem glatten Belag Schnitt bewusst variieren (viel/wenig), dann wird der Unterschied für B noch größer.',
+      'Nach jedem Schlag mit Seitwärtsschritten zur Mitte.'
+    ],
+    fehler: [
+      'Noppen-Abwehr zu früh getroffen: Der Ball wird lang und hoch.'
+    ],
+    varianten: [
+      'Bei halbhohen Bällen selbst angreifen (Vorhand-Topspin).'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['B:mi>A:rh|vh:l', 'Topspin'], ['A:mi>B:mi:l', 'RH-Noppen- / VH-Abwehr']],
+      lauf: ['rh>vh', 'vh>rh']
+    }
+  },
+  {
+    id: 'gegen-lange-noppen',
+    titel: 'Gegen lange Noppen spielen (für Trainingspartner)',
+    kurz: 'Für die Gegner von Noppenspielern: Der eigene Schnitt kommt umgekehrt zurück. Wer das versteht, macht gegen Noppen viel weniger Fehler.',
+    technik: ['Lange Noppen', 'Topspin'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Taktik', 'Angriff'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 15,
+    material: 'Partner mit langen Noppen',
+    schluesselwoerter: ['gegen noppen', 'kontranoppe', 'noppen', 'langnoppe', 'materialspieler', 'stoerspiel', 'schnittumkehr'],
+    ablauf: [
+      'Hier ist A der Angreifer und B der Noppenspieler.',
+      'A spielt Topspin in die Noppen-Rückhand von B. B blockt, der Ball kommt mit Unterschnitt zurück.',
+      'A zieht den nächsten Ball wieder mit Topspin, diesmal mehr nach oben (wie gegen Unterschnitt).',
+      'Zweiter Teil: A schupft in die Noppe und bekommt einen Leerball zurück, den er sofort angreift.'
+    ],
+    achten: [
+      'Merksatz: Eigener Topspin kommt als Unterschnitt zurück, eigener Unterschnitt als Leerball oder leichter Oberschnitt.',
+      'Gegen den Noppen-Block nicht schupfen, sondern geduldig mit Topspin weiterspielen; nicht zu viel Tempo.',
+      'Gut ist die Vorhandseite des Noppenspielers (meist glatter Belag) und sein Ellbogen.'
+    ],
+    fehler: [
+      'Den zweiten Topspin genauso spielen wie den ersten: Der Ball geht ins Netz.',
+      'Einen Leerball von der Noppe wie Unterschnitt behandeln: Der Ball fliegt zu hoch.'
+    ],
+    varianten: [
+      'B twiddelt: A muss vor jedem Ball auf die Belagfarbe achten.'
+    ],
+    skizze: {
+      rollen: { B: 'Noppenspieler' },
+      wege: [
+        ['A:vh>B:rh:l', 'Topspin in die Noppe'],
+        ['B:rh>A:vh:l', 'Noppen-Block (Unterschnitt)'],
+        ['A:vh>B:rh|vh:l', 'Topspin, mehr nach oben']
+      ]
+    }
+  },
+
+  // ───────────────────────────── Taktik ─────────────────────────────
+  // Ideen dieses und der folgenden Abschnitte nach der myTischtennis-Übungsdatenbank,
+  // Beschreibungen und Skizzen selbst verfasst.
+  {
+    id: 'taktik-wechselpunkt',
+    titel: 'Auf den Wechselpunkt spielen',
+    kurz: 'Die Eröffnung genau auf den Ellbogen des Gegners setzen, wo er zwischen Vorhand und Rückhand entscheiden muss. Danach wird frei gespielt.',
+    technik: ['Eröffnung', 'Topspin'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Taktik', 'Platzierung'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 15,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['wechselpunkt', 'ellbogen', 'mitte', 'spielzug', 'taktisch'],
+    ablauf: [
+      'A schlägt kurz in die Mitte von B auf.',
+      'B spielt den Rückschlag lang, wahlweise in Vorhand oder Rückhand von A.',
+      'A eröffnet auf den Wechselpunkt von B, also dorthin, wo B gerade unschlüssig ist.',
+      'Ab dem nächsten Ball frei ausspielen. A versucht, aus der guten Platzierung den Punkt zu machen. B versucht, sich mit schneller Fußarbeit zu befreien.'
+    ],
+    achten: [
+      'Der Wechselpunkt liegt nicht immer in der Tischmitte. Er hängt davon ab, wo der Gegner gerade steht, meist etwa auf Höhe seines Schlagarm-Ellbogens.',
+      'Getroffen ist er, wenn der Gegner sichtbar zögert oder mit dem Körper ausweichen muss.',
+      'Nach der Eröffnung auf den nächsten Ball vorbereitet sein: Der Rückball kommt oft schwach und in die Mitte.'
+    ],
+    fehler: [
+      'Ziel immer stur auf die Tischmitte, obwohl der Gegner seitlich steht.',
+      'Eröffnung zu langsam: Der Gegner hat Zeit, sich umzustellen.'
+    ],
+    varianten: [
+      'B darf ab und zu kurz zurücklegen, das ist wettkampfnäher.',
+      'Wertung: Punkt nach maximal 3 eigenen Schlägen zählt doppelt.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['A:rh>B:mi:k', 'Aufschlag kurz'],
+        ['B:mi>A:rh|vh:l', 'Rückschlag lang'],
+        ['A:mi>B:mi:l', 'Eröffnung auf den Wechselpunkt'],
+        ['B:mi>A:*:h', 'Notlösung von B, danach frei']
+      ]
+    }
+  },
+  {
+    id: 'taktik-gewinnkombination',
+    titel: 'Gewinnkombination: Eröffnung platzieren, nächsten Ball abschließen',
+    kurz: 'Spielzug mit zwei Bällen: Die Eröffnung wird so platziert, dass die Antwort vorhersehbar ist. Diesen Ball schließt A mit der Vorhand ab.',
+    technik: ['Eröffnung', 'Topspin'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Taktik', 'Angriff'],
+    niveau: 'Leistung',
+    form: 'Partner',
+    dauer: 15,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['spielzug', 'winning combination', 'abschluss', 'punkt machen', 'umlaufen', 'taktisch'],
+    ablauf: [
+      'A schlägt kurz auf, B spielt lang in die Rückhand von A.',
+      'Variante 1: A eröffnet auf den Wechselpunkt von B. B kann meist nur in die Vorhand von A blocken. A erwartet das und schließt mit Vorhand-Topspin ab.',
+      'Variante 2: A eröffnet sehr weit über die Seite in die Rückhand von B. Von dort kommt kaum ein Ball in die weite Vorhand von A. A erwartet Mitte oder Rückhand, umläuft und schließt mit der Vorhand ab.',
+      'Beide Varianten abwechselnd üben, später frei wählen.'
+    ],
+    achten: [
+      'Die Qualität der Eröffnung entscheidet: Nur eine gut platzierte Eröffnung macht die Antwort vorhersehbar.',
+      'Nach der Eröffnung früh in die erwartete Position gehen, nicht erst reagieren.',
+      'Abschluss mit Tempo in die offene Seite des Gegners.'
+    ],
+    fehler: [
+      'Zu früh festlegen: Kommt der Ball doch woanders hin, ist man zu weit gelaufen.',
+      'Eröffnung zu zentral, dann bleibt dem Gegner jede Richtung offen.'
+    ],
+    varianten: [
+      'B blockt nach seiner Einschätzung frei; A muss die Wahrscheinlichkeiten nutzen, nicht raten.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['A:rh>B:mi:k', 'Aufschlag kurz'],
+        ['B:mi>A:rh:l', 'Rückschlag lang in die RH'],
+        ['A:rh>B:mi|wrh:l', 'Eröffnung: Wechselpunkt oder weit über die Seite'],
+        ['B:mi>A:vh|mi:l', 'Erwartete Antwort'],
+        ['A:vh>B:*:l', 'VH-Abschluss auf Punkt']
+      ]
+    }
+  },
+  {
+    id: 'taktik-kickblock',
+    titel: 'Kickblock: aus dem Block ins Angriffsspiel',
+    kurz: 'Nach einigen passiven Blocks spielt A einen aktiven Kickblock, nimmt dem Gegner die Initiative ab und schließt mit Vorhand-Topspin ab.',
+    technik: ['Block', 'Topspin'],
+    seite: ['Rückhand', 'Vorhand'],
+    ziel: ['Taktik', 'Angriff'],
+    niveau: 'Leistung',
+    form: 'Partner',
+    dauer: 10,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['kickblock', 'uebernahme', 'passiv aktiv', 'blocken', 'initiative'],
+    ablauf: [
+      'B spielt Topspin in die Rückhand von A, A blockt 2–3 Bälle ruhig zurück.',
+      'Dann spielt A einen Kickblock: einen kurzen, schnellen Handgelenk-Topspin direkt über dem Tisch, bevorzugt in die weite Vorhand von B.',
+      'B kommt unter Druck und kann nur noch halbhoch zurückspielen.',
+      'A schließt den nächsten Ball mit Vorhand-Topspin ab.'
+    ],
+    achten: [
+      'Der Kickblock ist kein Block mehr, sondern ein kleiner Topspin: Ball über dem Tisch im aufsteigenden Ast, Schläger geschlossen, Handgelenk aktiv.',
+      'Der Moment ist wichtig: Kickblock auf einen etwas schwächeren oder höheren Topspin spielen.',
+      'Direkt nach dem Kickblock auf die Vorhand vorbereiten.'
+    ],
+    fehler: [
+      'Kickblock mit großer Ausholbewegung: zu spät, Ball geht ins Netz.',
+      'Nach dem Kickblock stehen bleiben statt auf den Abschluss zu gehen.'
+    ],
+    varianten: [
+      'Mit Vorhand-Kickblock aus der Vorhandseite.',
+      'B entscheidet frei, ob er gegen den Kickblock blockt oder gegenzieht.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['B:mi>A:rh:l', 'Topspin'],
+        ['A:rh>B:rh:l', 'Block (2–3×)'],
+        ['B:rh>A:rh:l', 'Topspin'],
+        ['A:rh>B:wvh:l', 'Kickblock in die weite VH'],
+        ['B:vh>A:vh:l', 'Ball unter Druck'],
+        ['A:vh>B:*:l', 'VH-Topspin Abschluss']
+      ]
+    }
+  },
+
+  // ───────────────────────────── Rückschlag (Ergänzung) ─────────────────────────────
+  {
+    id: 'rueckschlag-kurz-kurz-angriff',
+    titel: 'Kurz-kurz mit Überraschungsangriff auf den Ellbogen',
+    kurz: 'Beide legen mehrmals kurz ab, bis der Aufschläger plötzlich lang auf den Wechselpunkt spielt. A muss den Fuß rechtzeitig zurückgenommen haben.',
+    technik: ['Rückschlag', 'Schupf'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Reaktion', 'Beinarbeit'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 10,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['kurz', 'kurz-kurz', 'ablegen', 'ausfallschritt', 'wechselpunkt', 'aufschlagannahme'],
+    ablauf: [
+      'B schlägt kurz in die Mitte von A auf.',
+      'A und B legen 2–4 Mal kurz ab.',
+      'Dann spielt B plötzlich lang und schnell auf den Ellbogen von A, mit schnellem Schupf oder Flip.',
+      'A eröffnet diesen Ball, danach frei. Ab und zu beginnt B mit einem langen Aufschlag.'
+    ],
+    achten: [
+      'Ausfallschritt mit dem rechten Fuß unter den Tisch, nach jedem Ball sofort zurück.',
+      'Kurze Bälle im aufsteigenden Ast treffen, lange im höchsten Punkt.',
+      'Schläger locker halten, beim Ablegen darf der Griff etwas wandern.'
+    ],
+    fehler: [
+      'Fuß bleibt unter dem Tisch: Der lange Ball auf den Ellbogen kann nicht mehr angegriffen werden.'
+    ],
+    varianten: [
+      'B darf auch in die weite Vorhand lang spielen.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['B:mi>A:mi:k', 'Aufschlag kurz'],
+        ['A:mi>B:mi:k', 'Kurz ablegen (2–4×)'],
+        ['B:mi>A:mi:l', 'Plötzlich lang auf den Ellbogen'],
+        ['A:mi>B:*:l', 'Eröffnung']
+      ]
+    }
+  },
+  {
+    id: 'rueckschlag-nur-rh-feld',
+    titel: 'Rückschlag nur ins Rückhand-Feld',
+    kurz: 'Der Rückschläger darf nur in die Rückhandhälfte des Aufschlägers spielen und muss dort mit Länge, Schnitt und Tempo variieren. Der Aufschläger übt das Umlaufen.',
+    technik: ['Rückschlag', 'Eröffnung'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Platzierung', 'Taktik'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 15,
+    material: 'Kreppband für die Mittellinie (optional)',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['rueckhandfeld', 'umlaufen', 'aufschlagannahme', 'praezision', 'laenge'],
+    ablauf: [
+      'B schlägt meist kurz, ab und zu lang auf.',
+      'A muss jeden Rückschlag in die Rückhandhälfte von B spielen: kurz, halblang oder lang, mit unterschiedlichem Schnitt und Tempo.',
+      'B versucht, möglichst oft mit der Vorhand aus der Rückhandecke zu eröffnen.',
+      'Ballwechsel ausspielen; nach 10 Aufschlägen Rollen tauschen.'
+    ],
+    achten: [
+      'A: Auch im kleinen Feld gibt es viele Möglichkeiten. Sehr weit außen ist das Umlaufen riskant, kurz ist es kaum möglich.',
+      'B: Nicht um jeden Preis umlaufen. Ein Ball weit in der Rückhandecke öffnet sonst die weite Vorhand.',
+      'Rückschlag mit gutem Schnitt, damit die Eröffnung nicht direkt den Punkt bringt.'
+    ],
+    fehler: [
+      'A spielt immer gleich lang in die Mitte der Rückhandhälfte.'
+    ],
+    varianten: [
+      'Rückschlag nur in die Mitte erlaubt, dann müssen Länge, Schnitt und Tempo entscheiden.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['B:rh>A:*:k', 'Aufschlag'],
+        ['A:mi>B:rh|wrh:h', 'Rückschlag nur ins RH-Feld'],
+        ['B:wrh>A:*:l', 'VH-Eröffnung aus der RH-Ecke']
+      ]
+    }
+  },
+  {
+    id: 'aufschlag-biathlon',
+    titel: 'Aufschlag-Biathlon: Zielzone unter Belastung',
+    kurz: 'Aufschläge in eine Zielzone, dazwischen jeweils eine Runde Sidesteps um den Tisch. Das trainiert präzise Aufschläge mit hohem Puls wie im Wettkampf.',
+    technik: ['Aufschlag'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Platzierung', 'Kondition'],
+    niveau: 'Fortgeschritten',
+    form: 'Solo',
+    dauer: 10,
+    material: 'Handtuch oder Kreppband als Zielzone, Stoppuhr, Balleimer',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['biathlon', 'zielzone', 'stress', 'puls', 'sidesteps', 'halblang', 'aufschlagtraining'],
+    ablauf: [
+      'Zielzone auf der Gegenseite markieren (kurz hinter dem Netz oder lang an der Grundlinie).',
+      'Aufschlag spielen, dann sofort eine Runde Sidesteps um den Tisch, dann der nächste Aufschlag.',
+      '3 Minuten lang: Treffer zählen. Pause, dann zweiter Durchgang mit anderer Zielzone.',
+      'Zu zweit als Wettkampf: Wer hat nach 3 Minuten mehr Treffer?'
+    ],
+    achten: [
+      'Vor jedem Aufschlag kurz zur Ruhe kommen: Atmen, Ball in die Hand, gleicher Ablauf wie im Spiel.',
+      'Regelgerechter Aufschlag auch unter Zeitdruck.'
+    ],
+    fehler: [
+      'Aus der Bewegung heraus hektisch aufschlagen.'
+    ],
+    varianten: [
+      'Halblange Aufschläge: Eine Bande ca. 20 cm hinter die Grundlinie stellen. Der Ball soll nach dem zweiten Aufsprung zwischen Tisch und Bande fallen.',
+      'Statt Sidesteps: 5 Hampelmänner oder Ausfallschritte.'
+    ],
+    skizze: {
+      wege: [['A:rh>B:*:k', 'Aufschlag in die Zielzone']],
+      lauf: ['rh>vh', 'vh>rh']
+    }
+  },
+
+  // ───────────────────────────── Kontrolle, Beinarbeit, Reaktion (Ergänzung) ─────────────────────────────
+  {
+    id: 'kontrolle-schublade',
+    titel: 'Schublade: vom Tisch in die Halbdistanz und zurück',
+    kurz: 'Im Vorhand-Diagonalspiel arbeitet sich A in 4–6 Bällen vom Kontern am Tisch zum Topspin aus der Halbdistanz und wieder nach vorn.',
+    technik: ['Konter', 'Topspin'],
+    seite: ['Vorhand'],
+    ziel: ['Beinarbeit', 'Konstanz'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 10,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['schublade', 'distanz', 'halbdistanz', 'vor zurueck', 'diagonal', 'vh-vh'],
+    ablauf: [
+      'A und B spielen Vorhand diagonal.',
+      'A beginnt mit Konter am Tisch und geht mit jedem Ball etwas zurück, bis er nach 4–6 Bällen aus der Halbdistanz Topspin spielt.',
+      'Dann arbeitet sich A genauso wieder nach vorn bis zum Konter am Tisch.',
+      'B hält das Tempo gleichmäßig. Danach wechseln die Rollen, später wechseln beide im selben Ballwechsel.'
+    ],
+    achten: [
+      'Am Tisch kurz ausholen, in der Distanz länger und mit mehr Körpereinsatz.',
+      'Übergänge fließend, keine großen Sprünge.',
+      'B muss sich auf den wechselnden Spin einstellen: Konter flach, Topspin mit mehr Drall.'
+    ],
+    fehler: [
+      'In der Distanz nur mit dem Arm spielen: Der Ball wird kurz.'
+    ],
+    varianten: [
+      'Über die Rückhand-Diagonale (schwerer).',
+      'Über die Parallele.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['A:vh>B:vh:l', 'Konter am Tisch → Topspin aus der Distanz'], ['B:vh>A:vh:l', 'Gleichmäßiger Konter/Block']]
+    }
+  },
+  {
+    id: 'kontrolle-perlenkette',
+    titel: 'Perlenkette: Blockbälle Stück für Stück versetzen',
+    kurz: 'Der Blockspieler setzt jeden Ball etwa 10–15 cm neben den vorigen, wie Perlen auf einer Kette. Höchste Block-Präzision.',
+    technik: ['Block'],
+    seite: ['Vorhand'],
+    ziel: ['Platzierung', 'Konstanz'],
+    niveau: 'Leistung',
+    form: 'Partner',
+    dauer: 10,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['perlenkette', 'blocken', 'praezision', 'streuung', 'zuspieler'],
+    ablauf: [
+      'B spielt Vorhand-Topspin diagonal, A blockt mit der Vorhand.',
+      'A setzt den ersten Block an den äußeren Rand des Vorhandbereichs von B.',
+      'Jeder weitere Block landet 10–15 cm weiter Richtung Tischmitte, bis die Mitte erreicht ist, dann zurück.',
+      'Ziel ist, möglichst viele Bälle sauber in einer Reihe zu setzen.'
+    ],
+    achten: [
+      'Richtung nur über den Schlägerwinkel steuern, die Bewegung bleibt klein.',
+      'Gleichmäßiges Tempo im Block, damit B Topspin spielen kann.'
+    ],
+    fehler: [
+      'Die Abstände werden zu groß, die Kette ist nach drei Bällen in der Mitte.'
+    ],
+    varianten: [
+      'In unregelmäßigen Übungen anwenden: Kommt ein Block zum zweiten Mal in denselben Bereich, soll er bewusst weiter außen oder innen landen als der erste.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['B:vh>A:vh:l', 'VH-Topspin'], ['A:vh>B:wvh|vh|mi:l', 'Block: Ball für Ball etwas weiter innen']]
+    }
+  },
+  {
+    id: 'kontrolle-aus-dem-stand',
+    titel: 'Spielen aus dem Stand: Hüfte, Arm und Handgelenk',
+    kurz: 'A darf die Füße nicht bewegen und muss Bälle in alle Richtungen erreichen. Schult Beweglichkeit und Ballgefühl.',
+    technik: ['Konter', 'Ballgefühl'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Technik', 'Reaktion'],
+    niveau: 'Fortgeschritten',
+    form: 'Balleimer',
+    dauer: 5,
+    material: 'Balleimer',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['aus dem stand', 'handgelenk', 'beweglichkeit', 'koerper', 'ballgefuehl', 'multiball'],
+    ablauf: [
+      'A stellt sich stabil in Grundstellung und darf die Füße während der Serie nicht versetzen.',
+      'Trainer spielt Bälle in alle Richtungen: weite Ecken, Mitte, direkt auf den Körper.',
+      'A spielt jeden Ball kontrolliert zurück. Für Bälle in die weiten Ecken ist ein Ausfallschritt erlaubt, der Fuß kommt danach zurück.',
+      'Serien von 20 Bällen.'
+    ],
+    achten: [
+      'Bälle auf den Körper: Hüfte drehen, Platz schaffen, nicht nur ausweichen.',
+      'Das Handgelenk ist bei allen Schlägen das wichtigste Werkzeug.'
+    ],
+    fehler: [
+      'Doch ein Schritt „aus Versehen“: Füße markieren hilft.'
+    ],
+    varianten: [
+      'Mit Partner statt Balleimer: B blockt frei in alle Richtungen.'
+    ],
+    skizze: {
+      rollen: { B: 'Trainer' },
+      wege: [['B:mi>A:*:l', 'Bälle überall hin, auch auf den Körper'], ['A:mi>B:mi:l', 'Rückschlag aus dem Stand']]
+    }
+  },
+  {
+    id: 'kontrolle-topspin-block-abwehr',
+    titel: 'Rhythmus-Übung: Topspin, Block, Abwehr',
+    kurz: 'Beide spielen im festen Wechsel Topspin, Block und Unterschnitt-Abwehr. Das schult Ballgefühl, Rhythmus und die Abwehr als Notlösung.',
+    technik: ['Topspin', 'Block', 'Abwehr'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Technik', 'Konstanz'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 5,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['rhythmus', 'abwehr', 'notloesung', 'ballgefuehl', 'zaehlen', 'einspielen'],
+    ablauf: [
+      'Nach dem Aufschlag spielt A Topspin, B blockt.',
+      'A antwortet auf den Block mit einem Unterschnitt-Abwehrball, B zieht darauf Topspin.',
+      'A blockt, B spielt Abwehr, A zieht Topspin – und immer so weiter.',
+      'Beide spielen also abwechselnd alle drei Schläge. Laut mitzählen hilft: „Topspin – Block – Abwehr“.'
+    ],
+    achten: [
+      'Abwehrball mit offenem Schläger von oben nach unten, nicht zu hoch.',
+      'Gegen Unterschnitt beim Topspin mehr nach oben ziehen.'
+    ],
+    fehler: [
+      'Die Reihenfolge geht verloren, deshalb laut mitzählen.'
+    ],
+    varianten: [
+      'Nur mit der Rückhand.',
+      'Tempo langsam steigern.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [
+        ['A:vh>B:vh:l', 'Topspin'],
+        ['B:vh>A:vh:l', 'Block'],
+        ['A:vh>B:vh:l', 'Abwehr (Unterschnitt)'],
+        ['B:vh>A:vh:l', 'Topspin']
+      ]
+    }
+  },
+  {
+    id: 'reaktion-zwei-farben',
+    titel: 'Zwei Farben: nur den orangen Ball spielen',
+    kurz: 'Der Trainer spielt zwei Bälle gleichzeitig ein, einen orangen und einen weißen. A spielt nur den orangen. Das trainiert Wahrnehmung und das Warten auf den Ball.',
+    technik: ['Topspin'],
+    seite: ['Vorhand'],
+    ziel: ['Reaktion', 'Technik'],
+    niveau: 'Fortgeschritten',
+    form: 'Balleimer',
+    dauer: 5,
+    material: 'Balleimer mit orangen und weißen Bällen',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['farbe', 'wahrnehmung', 'orange', 'weiss', 'multiball', 'fallende phase'],
+    ablauf: [
+      'Trainer nimmt einen orangen und einen weißen Ball in eine Hand und spielt beide gleichzeitig in die Vorhand von A.',
+      'A lässt den weißen Ball passieren und spielt nur den orangen mit Vorhand-Topspin.',
+      'Serien von 10 Doppelbällen, dann Farben tauschen (nur weiß spielen).'
+    ],
+    achten: [
+      'Die Bälle fliegen oft dicht nebeneinander: Warten, bis sie sich trennen. Dabei darf der Ball tiefer fallen.',
+      'Geübte Spieler versuchen, trotzdem früh zu treffen.'
+    ],
+    fehler: [
+      'Beide Bälle treffen, weil zu früh geschlagen wurde.'
+    ],
+    varianten: [
+      'Trainer ruft die Farbe erst während des Flugs.'
+    ],
+    skizze: {
+      rollen: { B: 'Trainer' },
+      wege: [['B:mi>A:vh|mi:l', 'Zwei Bälle gleichzeitig'], ['A:vh>B:*:l', 'Nur den orangen spielen']]
+    }
+  },
+
+  // ───────────────────────────── Wettkampfformen (Ergänzung) ─────────────────────────────
+  {
+    id: 'spiel-schwimmen',
+    titel: 'Wettkampfform „Schwimmen“: ein Satz, ein Aufschläger',
+    kurz: 'Einen ganzen Satz lang schlägt nur A auf. Er startet bei 8 Punkten: Punkt gewonnen +1, verloren −1. Bei 11 gewinnt A, bei 5 gewinnt B.',
+    technik: ['Aufschlag', 'Rückschlag'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Wettkampf', 'Taktik'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 15,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['schwimmen', 'punktspiel', 'match', 'aufschlagspiel', 'wettkampfnah'],
+    ablauf: [
+      'A hat den ganzen Satz Aufschlag. Es zählt nur ein Punktestand, der bei 8 beginnt.',
+      'Gewinnt A den Ballwechsel: +1. Verliert er: −1.',
+      'Erreicht A 11, gewinnt er den Satz. Fällt er auf 5, gewinnt B.',
+      'Nächster Satz: B schlägt auf. Gespielt wird auf 4 oder 5 Gewinnsätze.'
+    ],
+    achten: [
+      'Aufschläge bewusst variieren. Der Rückschläger stellt sich sonst schnell darauf ein.',
+      'Den dritten Ball planen: Welcher Aufschlag bringt welchen Rückschlag?'
+    ],
+    fehler: [
+      'Unter Druck nur noch den sichersten Aufschlag spielen.'
+    ],
+    varianten: [
+      'Für starke Aufschläger: B gewinnt schon, wenn A auf 6 oder 7 fällt.'
+    ],
+    skizze: {
+      rollen: { B: 'Partner' },
+      wege: [['A:rh>B:*:k', 'Nur A schlägt auf (ganzer Satz)'], ['B:mi>A:*:h', 'Rückschlag, dann frei']]
+    }
+  },
+  {
+    id: 'spiel-enge-spielstaende',
+    titel: 'Enge Spielstände üben: Sätze ab 6:8',
+    kurz: 'Jeder Satz beginnt bei 6:8 mit eigenem Aufschlag. So entstehen ständig die engen Situationen, die im Wettkampf entscheiden.',
+    technik: ['Aufschlag', 'Rückschlag'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Wettkampf', 'Taktik'],
+    niveau: 'Fortgeschritten',
+    form: 'Partner',
+    dauer: 15,
+    material: '–',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['spielstand', 'satzende', 'druck', 'nerven', 'konzentration', 'punktspiel', 'tennis'],
+    ablauf: [
+      'Satz beginnt bei 6:8 aus Sicht von A, A hat Aufschlag.',
+      'Bringen beide ihr Aufschlagspiel durch, steht es 10:10.',
+      'Weil die Sätze kurz sind, nach Tennis-Art zählen: Wer zuerst 6 Sätze mit 2 Vorsprung hat, gewinnt. Bei 6:6 Tiebreak bis 7.'
+    ],
+    achten: [
+      'Vor jedem Punkt eine feste Routine: Ball holen, atmen, Plan für den Aufschlag.',
+      'Ehrlich auswerten: Bringe ich mein Aufschlagspiel in engen Phasen durch?'
+    ],
+    fehler: [
+      'Hektik: zu schnell zum nächsten Punkt.'
+    ],
+    varianten: [
+      'Andere Startstände: 5:7, 7:7, 4:6.'
+    ],
+    skizze: null
+  },
+  {
+    id: 'spiel-china-wettkampf',
+    titel: 'China-Wettkampf: Wer gewinnt, bleibt am Tisch',
+    kurz: 'Zwei Teams an einem Tisch. Gespielt wird je ein Satz ab 9:9. Der Sieger bleibt, der Verlierer wird ausgewechselt. Sehr hohe Konzentration.',
+    technik: ['Spielform'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Wettkampf'],
+    niveau: 'Anfänger',
+    form: 'Gruppe',
+    dauer: 15,
+    material: '1 Tisch, 2 Teams',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['china', 'team', 'mannschaft', 'konzentration', 'satzende', 'gruppenspiel'],
+    ablauf: [
+      'Zwei Teams stehen an den Tischenden. Je ein Spieler beginnt.',
+      'Gespielt wird ein Satz ab 9:9 (also bis 11, mit 2 Punkten Vorsprung).',
+      'Der Gewinner bleibt am Tisch, der Verlierer wird durch den nächsten Spieler seines Teams ersetzt.',
+      'Jeder gewonnene Satz bringt dem Team einen Punkt. Nach Zeit oder Punktzahl beenden.'
+    ],
+    achten: [
+      'Wer lange am Tisch bleiben will, darf keine leichten Fehler machen.',
+      'Wartende Spieler beobachten den Gegner und geben Tipps.'
+    ],
+    fehler: [
+      'Zu viel Risiko beim ersten Ball.'
+    ],
+    varianten: [
+      'Bei großen Gruppen an mehreren Tischen parallel.'
+    ],
+    skizze: null
+  },
+  {
+    id: 'spiel-kaisertisch',
+    titel: 'Kaisertisch: auf- und absteigen',
+    kurz: 'Mehrere Tische in einer Reihe, einer ist der Kaisertisch. Nach jedem Satz steigt der Sieger einen Tisch auf, der Verlierer einen ab.',
+    technik: ['Spielform'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Wettkampf'],
+    niveau: 'Anfänger',
+    form: 'Gruppe',
+    dauer: 15,
+    material: 'Mehrere Tische',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['kaisertisch', 'auf und ab', 'rangliste', 'gruppenspiel', 'match'],
+    ablauf: [
+      'Tische in einer Reihe, am einen Ende der Kaisertisch.',
+      'An jedem Tisch wird ein Satz bis 11 gespielt.',
+      'Der Sieger geht einen Tisch Richtung Kaisertisch, der Verlierer einen Tisch in die andere Richtung.',
+      'Nach z. B. 15 Minuten oder einer festen Zahl an Runden endet das Spiel. Wer am Kaisertisch steht, hat gewonnen.'
+    ],
+    achten: [
+      'Kurze Wege zwischen den Tischen, damit viel gespielt wird.',
+      'Bei ungerader Spielerzahl pausiert der Sieger am Kaisertisch oder der Verlierer am letzten Tisch eine Runde.'
+    ],
+    fehler: [
+      'Zu lange Sätze bei großen Leistungsunterschieden: Dann auf Zeit spielen.'
+    ],
+    varianten: [
+      'Runde endet auf Pfiff des Trainers, der aktuell Führende gewinnt.',
+      'Trainer gibt Startstände vor, z. B. 5:5.'
+    ],
+    skizze: null
+  },
+
   // ───────────────────────────── Aufwärmen & Abwärmen ─────────────────────────────
   // Standard-Aufwärmprogramm (15 min): Einlaufen, Lauf-ABC, Mobilisation, Einspielen.
   {
@@ -1443,6 +2402,69 @@ window.TT_UEBUNGEN = [
       rollen: { B: 'Partner' },
       wege: [['A:vh>B:vh:l', 'VH-Konter (Minute 1)'], ['A:rh>B:rh:l', 'RH-Konter / Schupf (Minute 2–3)']]
     }
+  },
+  {
+    id: 'aufwaermen-riesen-rundlauf',
+    titel: 'Riesen-Rundlauf um alle Tische',
+    kurz: 'Rundlauf als Aufwärmspiel: Nach jedem Schlag läuft man einmal um alle Tische. Bringt die ganze Gruppe schnell auf Temperatur.',
+    technik: ['Aufwärmen', 'Spielform'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Kondition'],
+    niveau: 'Anfänger',
+    form: 'Gruppe',
+    dauer: 8,
+    material: 'Mehrere Tische nebeneinander',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['rundlauf', 'gruppenspiel', 'laufen', 'kinder', 'warmup', 'spass'],
+    ablauf: [
+      'Trainer steht am äußeren Tisch und spielt den Spielern die Bälle zu.',
+      'Die Spieler stehen in einer Reihe. Jeder spielt einen Ball zurück und läuft dann einmal um alle Tische.',
+      'Je nach Tischzahl wird das Lauftempo höher oder niedriger.',
+      'Zum Schluss als Wettkampf: Wer zuerst drei direkte Punkte gegen den Trainer macht, gewinnt.'
+    ],
+    achten: [
+      'Möglichst keine Fehler, damit der Spielfluss für alle gleich bleibt.',
+      'Rücksicht beim Laufen um die Tische.'
+    ],
+    fehler: [
+      'Zu wenige Tische: Die Spieler stehen mehr, als sie laufen.'
+    ],
+    varianten: [
+      'Bestimmte Schläge vorgeben: nur Rückhand, nur Schupf.'
+    ],
+    skizze: null
+  },
+  {
+    id: 'aufwaermen-ballwanderung',
+    titel: 'Ballwanderung von Tisch zu Tisch',
+    kurz: 'Paarweise spielt man sich von Tisch zu Tisch die ganze Reihe entlang. Ideal, wenn die Tische schon stehen und kein Platz für ein Laufspiel ist.',
+    technik: ['Aufwärmen', 'Konter'],
+    seite: ['Vorhand', 'Rückhand'],
+    ziel: ['Technik', 'Kondition'],
+    niveau: 'Anfänger',
+    form: 'Gruppe',
+    dauer: 5,
+    material: 'Tische in einer Reihe',
+    quelle: 'myTischtennis',
+    schluesselwoerter: ['ballwanderung', 'gruppenspiel', 'einspielen', 'koordination', 'warmup'],
+    ablauf: [
+      'Die Paare beginnen am ersten Tisch.',
+      'Ein Spieler spielt den Ball immer auf denselben Tisch zurück, der andere spielt ihn auf den nächsten Tisch weiter. Beide wandern mit.',
+      'Am letzten Tisch angekommen, außen herum zurück zum ersten Tisch und die Aufgaben tauschen.'
+    ],
+    achten: [
+      'Kontrolliert spielen, das Tempo ist zweitrangig.',
+      'Genug Abstand zum Paar davor halten.'
+    ],
+    fehler: [
+      'Zu fest spielen: Der Ball fliegt über den nächsten Tisch hinaus.'
+    ],
+    varianten: [
+      'Schlagtechnik vorgeben (nur Rückhand, nur Schupf).',
+      'Immer auf den übernächsten Tisch spielen.',
+      'Tischwechsel unregelmäßig: beim 2., 3. oder 4. Schlag.'
+    ],
+    skizze: null
   },
   {
     id: 'abwaermen-auslaufen-dehnen',

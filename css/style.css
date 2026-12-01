@@ -455,6 +455,8 @@ main {
 .knopf.zweit { background: var(--flaeche-2); color: var(--text); }
 .knopf:disabled { opacity: .6; cursor: default; }
 
+.quelle { font-size: .82rem; color: var(--text-2); margin: 0 0 16px; }
+
 .schlagworte .chip { font-size: .82rem; min-height: 28px; padding: 3px 10px; }
 
 /* ───────── Einheit ───────── */
