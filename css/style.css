@@ -416,6 +416,65 @@ main {
 }
 .legende .wer { color: var(--text-2); }
 .legende-hinweis { font-size: .8rem; color: var(--text-2); margin-top: 6px; }
+.legende li { border-radius: 8px; transition: background .2s; }
+.legende li.aktiv { background: var(--akzent-weich); }
+
+/* Umschalter Animation / Skizze */
+.skizze-wahl {
+    display: flex;
+    gap: 4px;
+    max-width: 300px;
+    margin: 0 auto 8px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--flaeche-2);
+}
+.skizze-wahl button {
+    flex: 1;
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+}
+.skizze-wahl button[aria-selected="true"] { background: var(--akzent); color: var(--akzent-text); }
+
+.anim-leiste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 300px;
+    margin: 8px auto 0;
+}
+.anim-leiste [data-a="spiel"] { min-width: 112px; }
+.anim-tempo { font-size: .82rem; color: var(--text-2); display: inline-flex; align-items: center; gap: 4px; }
+.anim-tempo select { font: inherit; padding: 3px 4px; border-radius: 6px; }
+.anim-text {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    max-width: 300px;
+    min-height: 2.7em;
+    margin: 8px auto 0;
+    font-size: .88rem;
+}
+.anim-text .nr {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #1b1f24;
+}
 
 .abschnitt { margin-bottom: 18px; }
 .abschnitt h2 {
@@ -621,4 +680,6 @@ main {
     .kopf, .fuss, .knopfzeile, .aktionen, .zurueck { display: none !important; }
     body { background: #fff; color: #000; }
     .detail { border: 0; }
+    .skizze-wahl, .anim-box { display: none !important; }
+    .skizze-box[hidden] { display: block !important; }
 }

@@ -27,3 +27,10 @@ Die **erste** Technik und das **erste** Ziel sind der Schwerpunkt und zählen be
 Skizze: `wege` ist eine Liste von `[Weg, Beschriftung]`. Ein Weg `"A:rh>B:vh:l"` heißt: A schlägt aus seiner Rückhandseite
 in die Vorhandseite von B, der Ball landet lang. Bahnen: `wrh`, `rh`, `mi`, `vh`, `wvh`; Länge: `k`, `h`, `l`;
 `*` = frei, `rh|vh` = wahlweise. `lauf` zeigt die Laufwege von A, z. B. `"rh>vh"`.
+
+Animation (`js/animation.js`): `animation.ablauf` beschreibt den Ballwechsel Schlag für Schlag, z. B.
+`'1VH!:rh 2RH 3VH'`. Die Zahl verweist auf den Eintrag in `wege`, dann folgt die Schlagseite (`VH`/`RH`)
+und wahlweise das gewählte Ziel (`:rh`). Zeichen: `!` Aufschlag, `+` neuer Ball (Balleimer, Neustart),
+`^` hoher Ball. Schläge, die nicht in der Skizze stehen: `B.VH>vh:l`. Weiter hinten stehen:
+`distanz: { A: 30 }`. Ohne Ball: `schatten: 'RH:rh VH:wrh'`. Der Ablauf läuft in Schleife; nach dem
+letzten Schlag muss der erste wieder passen (oder mit `!`/`+` neu beginnen).

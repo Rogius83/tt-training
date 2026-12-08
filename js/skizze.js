@@ -153,5 +153,13 @@
       '</svg>';
   }
 
-  window.TTSkizze = { svg: svg, farbe: FARBE };
+  window.TTSkizze = {
+    svg: svg,
+    farbe: FARBE,
+    // Geometrie für die Animation, damit sie genau zur Skizze passt
+    geo: {
+      X0: X0, Y0: Y0, BREITE: BREITE, LAENGE: LAENGE, NETZ: NETZ, HOEHE: HOEHE,
+      bahnX: bahnX, zielY: zielY, parseWeg: parseWeg, tisch: tisch
+    }
+  };
 })();

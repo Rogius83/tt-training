@@ -352,6 +352,46 @@
       (u.skizze.lauf && u.skizze.lauf.length ? ', gelb gepunktet = Laufweg' : '') + '.</p>';
   }
 
+  function hatAnimation(u) {
+    return !!(u.animation && u.skizze && window.TTAnimation);
+  }
+
+  function skizzeMitAnimation(u) {
+    if (!hatAnimation(u)) return skizzeHtml(u, false);
+    return '<div class="skizze-wahl" role="tablist" aria-label="Darstellung">' +
+      '<button type="button" role="tab" aria-selected="true" data-wahl="anim">▶ Animation</button>' +
+      '<button type="button" role="tab" aria-selected="false" data-wahl="skizze">Skizze</button>' +
+      '</div>' +
+      '<div class="anim-box"></div>' +
+      '<div class="skizze-box" hidden>' + skizzeHtml(u, false) + '</div>';
+  }
+
+  function animationEinrichten(el, u) {
+    var box = el.querySelector('.anim-box');
+    var skizzeBox = el.querySelector('.skizze-box');
+    var punkte = el.querySelectorAll('.legende li');
+    var anim = TTAnimation.starte(box, u, {
+      onSchlag: function (k) {
+        punkte.forEach(function (li, i) { li.classList.toggle('aktiv', i === k); });
+      }
+    });
+    el.querySelector('.skizze-wahl').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-wahl]');
+      if (!b) return;
+      var animAn = b.dataset.wahl === 'anim';
+      box.hidden = !animAn;
+      skizzeBox.hidden = animAn;
+      el.querySelectorAll('[data-wahl]').forEach(function (k) {
+        k.setAttribute('aria-selected', String(k === b));
+      });
+      if (animAn) anim.spiele();
+      else {
+        anim.pause();
+        punkte.forEach(function (li) { li.classList.remove('aktiv'); });
+      }
+    });
+  }
+
   function abschnitt(titel, klasse, eintraege, geordnet) {
     if (!eintraege || !eintraege.length) return '';
     var tag = geordnet ? 'ol' : 'ul';
@@ -377,7 +417,7 @@
       '<p class="einleitung">' + esc(u.kurz) + '</p>' +
       '<div class="knopfzeile oben">' + detailKnopf(u, 'oben') + '</div>' +
       '<div class="detail-raster">' +
-      '<div class="detail-skizze">' + skizzeHtml(u, false) + legende(u) + '</div>' +
+      '<div class="detail-skizze">' + skizzeMitAnimation(u) + legende(u) + '</div>' +
       '<div>' +
       '<div class="infozeile">' +
       '<div class="info"><b>Niveau</b>' + esc(u.niveau) + '</div>' +
@@ -401,6 +441,8 @@
       '<button type="button" class="knopf zweit" onclick="window.print()">Drucken</button>' +
       '</div>' +
       '</div></div></article>';
+
+    if (hatAnimation(u)) animationEinrichten(el, u);
 
     el.querySelector('.schlagworte').addEventListener('click', function (e) {
       var b = e.target.closest('[data-suche]');

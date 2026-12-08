@@ -50,7 +50,8 @@ window.TT_UEBUNGEN = [
     ],
     skizze: {
       wege: [['A:rh>B:*:k', 'VH-Aufschlag kurz mit Unterschnitt']]
-    }
+    },
+    animation: { ablauf: '1VH!:rh 1VH!:mi 1VH!:vh' }
   },
   {
     id: 'aufschlag-lang-schnell',
@@ -85,7 +86,8 @@ window.TT_UEBUNGEN = [
     ],
     skizze: {
       wege: [['A:rh>B:wrh|wvh:l', 'Aufschlag lang in eine Ecke']]
-    }
+    },
+    animation: { ablauf: '1VH!:wrh 1VH!:wvh' }
   },
   {
     id: 'aufschlag-schnittvarianten',
@@ -121,7 +123,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:rh>B:rh:k', 'VH-Seitschnitt-Aufschlag'], ['B:rh>A:rh:h', 'Rückschlag ruhig (Schupf/Schieben)']]
-    }
+    },
+    animation: { ablauf: '1VH! 2RH' }
   },
   {
     id: 'aufschlag-dritter-ball',
@@ -162,7 +165,8 @@ window.TT_UEBUNGEN = [
         ['A:rh>B:rh:l', 'VH-Topspin (Eröffnung)']
       ],
       lauf: ['mi>rh']
-    }
+    },
+    animation: { ablauf: '1VH! 2RH 3VH' }
   },
 
   // ───────────────────────────── Rückschlag ─────────────────────────────
@@ -200,7 +204,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:rh|vh:k', 'Aufschlag kurz'], ['A:mi>B:*:k', 'Rückschlag kurz abgelegt']]
-    }
+    },
+    animation: { ablauf: '1VH!:rh 2RH:mi 1VH!:vh 2VH:rh' }
   },
   {
     id: 'rueckschlag-rh-flip',
@@ -236,7 +241,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:mi|rh:k', 'Aufschlag kurz'], ['A:rh>B:rh|vh:l', 'RH-Flip'], ['B:rh>A:rh:l', 'Block']]
-    }
+    },
+    animation: { ablauf: '1VH!:mi 2RH:rh 3RH 1VH!:rh 2RH:vh 3VH' }
   },
   {
     id: 'rueckschlag-vh-flip',
@@ -270,7 +276,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:vh:k', 'Aufschlag kurz in die VH'], ['A:vh>B:rh|vh:l', 'VH-Flip']]
-    }
+    },
+    animation: { ablauf: '1VH! 2VH:rh 1VH! 2VH:vh' }
   },
   {
     id: 'rueckschlag-lange-aufschlaege',
@@ -304,7 +311,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:wrh|wvh:l', 'Aufschlag lang'], ['A:mi>B:rh|vh:l', 'Topspin-Rückschlag']]
-    }
+    },
+    animation: { ablauf: '1VH!:wrh 2RH:rh 1VH!:wvh 2VH:vh' }
   },
 
   // ───────────────────────────── Konter & Grundschläge ─────────────────────────────
@@ -341,7 +349,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:vh>B:vh:l', 'VH-Konter'], ['B:vh>A:vh:l', 'VH-Konter']]
-    }
+    },
+    animation: { ablauf: '1VH 2VH' }
   },
   {
     id: 'konter-rh-diagonal',
@@ -375,7 +384,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:rh>B:rh:l', 'RH-Konter'], ['B:rh>A:rh:l', 'RH-Konter']]
-    }
+    },
+    animation: { ablauf: '1RH 2RH' }
   },
   {
     id: 'konter-vh-rh-wechsel',
@@ -415,7 +425,8 @@ window.TT_UEBUNGEN = [
         ['A:vh>B:rh:l', 'VH-Konter']
       ],
       lauf: ['rh>vh', 'vh>rh']
-    }
+    },
+    animation: { ablauf: '1RH 2RH 3RH 4VH' }
   },
   {
     id: 'ballgefuehl-prellen',
@@ -483,7 +494,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:rh>B:rh:l', 'RH-Schupf'], ['B:rh>A:rh:l', 'RH-Schupf']]
-    }
+    },
+    animation: { ablauf: '1RH 2RH' }
   },
   {
     id: 'schupf-eroeffnung-vh',
@@ -523,7 +535,8 @@ window.TT_UEBUNGEN = [
         ['A:vh>B:*:l', 'VH-Topspin (Eröffnung)']
       ],
       lauf: ['rh>vh']
-    }
+    },
+    animation: { ablauf: '1RH+ 2RH 3VH:rh 1RH+ 2RH 3VH:vh' }
   },
 
   // ───────────────────────────── Topspin ─────────────────────────────
@@ -566,7 +579,8 @@ window.TT_UEBUNGEN = [
         ['B:rh>A:rh:l', 'Block'],
         ['A:rh>B:rh:l', 'RH-Topspin']
       ]
-    }
+    },
+    animation: { ablauf: '1RH+ 2RH 3RH 4RH' }
   },
   {
     id: 'topspin-vh-diagonal-block',
@@ -601,7 +615,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:vh>B:vh:l', 'VH-Topspin'], ['B:vh>A:vh:l', 'Block']]
-    }
+    },
+    animation: { ablauf: '1VH 2VH', distanz: { A: 12 } }
   },
   {
     id: 'topspin-rh-diagonal-block',
@@ -636,7 +651,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:rh>B:rh:l', 'RH-Topspin'], ['B:rh>A:rh:l', 'Block']]
-    }
+    },
+    animation: { ablauf: '1RH 2RH' }
   },
   {
     id: 'topspin-rh-diagonal-parallel',
@@ -670,7 +686,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:rh>B:rh|wvh:l', 'RH-Topspin diagonal / parallel'], ['B:mi>A:rh:l', 'Block']]
-    }
+    },
+    animation: { ablauf: '1RH:rh 2RH 1RH:wvh 2VH' }
   },
   {
     id: 'topspin-gegen-topspin',
@@ -705,7 +722,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:vh>B:vh:l', 'VH-Topspin'], ['B:vh>A:vh:l', 'VH-Gegentopspin']]
-    }
+    },
+    animation: { ablauf: '1VH 2VH', distanz: { A: 28, B: 28 } }
   },
 
   // ───────────────────────────── Block & Abwehr ─────────────────────────────
@@ -742,7 +760,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:rh:l', 'Topspin'], ['A:rh>B:rh:l', 'RH-Block']]
-    }
+    },
+    animation: { ablauf: '1RH 2RH' }
   },
   {
     id: 'block-platzieren',
@@ -775,7 +794,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:mi>A:rh:l', 'Topspin'], ['A:rh>B:wrh|wvh:l', 'Block in die Ecken']]
-    }
+    },
+    animation: { ablauf: '1VH 2RH:wrh 1RH 2RH:wvh' }
   },
   {
     id: 'abwehr-unterschnitt',
@@ -811,7 +831,8 @@ window.TT_UEBUNGEN = [
       rollen: { B: 'Partner' },
       wege: [['B:mi>A:rh|vh:l', 'Topspin'], ['A:mi>B:mi:l', 'Unterschnitt-Abwehr']],
       lauf: ['rh>vh', 'vh>rh']
-    }
+    },
+    animation: { ablauf: '1VH:rh 2RH 1VH:vh 2VH', distanz: { A: 34 } }
   },
   {
     id: 'ballonabwehr',
@@ -846,7 +867,8 @@ window.TT_UEBUNGEN = [
       rollen: { B: 'Partner' },
       wege: [['B:mi>A:rh|vh:l', 'Schuss'], ['A:mi>B:*:l', 'Ballon']],
       lauf: ['rh>vh', 'vh>rh']
-    }
+    },
+    animation: { ablauf: '1VH:rh 2RH:mi^ 1VH:vh 2VH:rh^', distanz: { A: 40 } }
   },
 
   // ───────────────────────────── Beinarbeit ─────────────────────────────
@@ -892,7 +914,8 @@ window.TT_UEBUNGEN = [
         ['B:rh>A:rh:l', 'Block in die RH (von vorn)']
       ],
       lauf: ['rh>wrh', 'wrh>vh', 'vh>rh']
-    }
+    },
+    animation: { ablauf: '1RH 2RH 3VH 4RH 5VH 6RH' }
   },
   {
     id: 'beinarbeit-vh-mitte-vhseite',
@@ -933,7 +956,8 @@ window.TT_UEBUNGEN = [
         ['A:vh>B:rh:l', 'VH aus der VH-Seite']
       ],
       lauf: ['mi>vh', 'vh>mi']
-    }
+    },
+    animation: { ablauf: '1RH 2VH 3RH 4VH' }
   },
   {
     id: 'beinarbeit-unregelmaessig',
@@ -968,7 +992,8 @@ window.TT_UEBUNGEN = [
       rollen: { B: 'Partner' },
       wege: [['A:mi>B:rh:l', 'Topspin/Konter in die RH'], ['B:rh>A:*:l', 'Block frei']],
       lauf: ['rh>vh', 'vh>rh']
-    }
+    },
+    animation: { ablauf: '1VH 2RH:rh 1RH 2RH:vh 1VH 2RH:mi' }
   },
 
   // ───────────────────────────── Balleimer ─────────────────────────────
@@ -1004,7 +1029,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Trainer' },
       wege: [['B:mi>A:vh:l', 'Unterschnitt (Balleimer)'], ['A:vh>B:vh:l', 'VH-Topspin']]
-    }
+    },
+    animation: { ablauf: '1VH+ 2VH' }
   },
   {
     id: 'balleimer-rh-vh-tempo',
@@ -1038,7 +1064,8 @@ window.TT_UEBUNGEN = [
       rollen: { B: 'Trainer' },
       wege: [['B:mi>A:rh|vh:l', 'Abwechselnd RH / VH'], ['A:mi>B:*:l', 'Rückschlag']],
       lauf: ['rh>vh', 'vh>rh']
-    }
+    },
+    animation: { ablauf: '1VH+:rh 2RH:rh 1VH+:vh 2VH:vh' }
   },
   {
     id: 'balleimer-schuss',
@@ -1073,7 +1100,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Trainer' },
       wege: [['B:mi>A:vh|mi:h', 'Hoher Ball'], ['A:vh>B:wrh|wvh:l', 'Schuss in die Ecken']]
-    }
+    },
+    animation: { ablauf: '1VH+:vh^ 2VH:wrh 1VH+:mi^ 2VH:wvh' }
   },
 
   // ───────────────────────────── Solo / Roboter ─────────────────────────────
@@ -1110,7 +1138,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       wege: [],
       lauf: ['rh>wrh', 'wrh>vh', 'vh>rh']
-    }
+    },
+    animation: { schatten: 'RH:rh VH:wrh VH:vh' }
   },
   {
     id: 'roboter-topspin-serie',
@@ -1144,7 +1173,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Roboter' },
       wege: [['B:mi>A:rh|vh:l', 'Roboter-Ball'], ['A:mi>B:vh:l', 'Topspin']]
-    }
+    },
+    animation: { ablauf: '1VH+:rh 2RH 1VH+:vh 2VH' }
   },
 
   // ───────────────────────────── Wettkampfspiele ─────────────────────────────
@@ -1179,7 +1209,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:rh>B:*:k', 'Aufschlag'], ['B:mi>A:*:h', 'Rückschlag']]
-    }
+    },
+    animation: { ablauf: '1VH!:mi 2RH:rh 1VH!:vh 2VH:mi' }
   },
   {
     id: 'spiel-eroeffnung',
@@ -1212,7 +1243,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:rh:l', 'Schupf'], ['A:rh>B:*:l', 'Schupf oder Eröffnung']]
-    }
+    },
+    animation: { ablauf: '1RH+ 2RH:rh 1RH 2RH:vh' }
   },
 
   // ───────────────────────────── Lange Noppen ─────────────────────────────
@@ -1253,7 +1285,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Trainer' },
       wege: [['B:mi>A:rh:l', 'Topspin / Unterschnitt / Leer / Seite'], ['A:rh>B:mi:l', 'Noppen-Block, immer gleich']]
-    }
+    },
+    animation: { ablauf: '1VH+ 2RH' }
   },
   {
     id: 'noppen-block-topspin',
@@ -1289,7 +1322,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:rh:l', 'Topspin'], ['A:rh>B:rh|vh:l', 'Noppen-Block (kommt mit Unterschnitt)']]
-    }
+    },
+    animation: { ablauf: '1VH 2RH:rh 1RH 2RH:vh' }
   },
   {
     id: 'noppen-kurz-lang',
@@ -1329,7 +1363,8 @@ window.TT_UEBUNGEN = [
         ['B:mi>A:rh:h', 'Kurzer Rückball'],
         ['A:rh>B:mi|wrh:l', 'Langer, schneller Schub']
       ]
-    }
+    },
+    animation: { ablauf: '1RH 2RH 3VH 4RH:mi 1VH 2RH 3VH 4RH:wrh' }
   },
   {
     id: 'noppen-aktiver-schub',
@@ -1363,7 +1398,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:rh:l', 'Topspin'], ['A:rh>B:rh:l', 'Passiver Block (2–3×)'], ['A:rh>B:mi|wvh:l', 'Aktiver Schub']]
-    }
+    },
+    animation: { ablauf: '1VH 2RH 1RH 2RH 1RH 3RH:mi 1VH 2RH 1RH 2RH 1RH 3RH:wvh' }
   },
   {
     id: 'noppen-gegen-unterschnitt',
@@ -1402,7 +1438,8 @@ window.TT_UEBUNGEN = [
         ['B:rh>A:rh:l', 'Topspin-Eröffnung'],
         ['A:rh>B:*:l', 'Noppen-Block']
       ]
-    }
+    },
+    animation: { ablauf: '1RH+ 2RH 3RH 4RH:mi' }
   },
   {
     id: 'noppen-angriff',
@@ -1435,7 +1472,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Trainer' },
       wege: [['B:mi>A:rh:h', 'Halbhoher Unterschnittball'], ['A:rh>B:wrh|wvh:l', 'Noppen-Schlag in die Ecken']]
-    }
+    },
+    animation: { ablauf: '1VH+ 2RH:wrh 1VH+ 2RH:wvh' }
   },
   {
     id: 'noppen-rh-stoeren-vh-punkten',
@@ -1475,7 +1513,8 @@ window.TT_UEBUNGEN = [
         ['A:wrh>B:*:l', 'VH-Topspin (umlaufen)']
       ],
       lauf: ['rh>wrh']
-    }
+    },
+    animation: { ablauf: '1RH+ 2RH 3RH:rh 4VH:vh' }
   },
   {
     id: 'noppen-twiddeln',
@@ -1509,7 +1548,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:rh:l', 'Topspin in die RH'], ['A:rh>B:rh:l', 'Noppe (2×) / glatt (1×) im Wechsel']]
-    }
+    },
+    animation: { ablauf: '1RH 2RH' }
   },
   {
     id: 'noppen-rueckschlag',
@@ -1542,7 +1582,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:rh>A:rh|mi:k', 'Aufschlag (kurz/lang, versch. Schnitt)'], ['A:rh>B:*:k', 'Noppen-Rückschlag: kurz, lang oder Block']]
-    }
+    },
+    animation: { ablauf: '1VH!:rh 2RH:mi 1VH!:mi 2RH:vh' }
   },
   {
     id: 'noppen-abwehr-distanz',
@@ -1576,7 +1617,8 @@ window.TT_UEBUNGEN = [
       rollen: { B: 'Partner' },
       wege: [['B:mi>A:rh|vh:l', 'Topspin'], ['A:mi>B:mi:l', 'RH-Noppen- / VH-Abwehr']],
       lauf: ['rh>vh', 'vh>rh']
-    }
+    },
+    animation: { ablauf: '1VH:rh 2RH 1VH:vh 2VH', distanz: { A: 30 } }
   },
   {
     id: 'gegen-lange-noppen',
@@ -1615,7 +1657,8 @@ window.TT_UEBUNGEN = [
         ['B:rh>A:vh:l', 'Noppen-Block (Unterschnitt)'],
         ['A:vh>B:rh|vh:l', 'Topspin, mehr nach oben']
       ]
-    }
+    },
+    animation: { ablauf: '1VH 2RH 3VH:rh 2RH' }
   },
 
   // ───────────────────────────── Taktik ─────────────────────────────
@@ -1661,7 +1704,8 @@ window.TT_UEBUNGEN = [
         ['A:mi>B:mi:l', 'Eröffnung auf den Wechselpunkt'],
         ['B:mi>A:*:h', 'Notlösung von B, danach frei']
       ]
-    }
+    },
+    animation: { ablauf: '1VH! 2RH:rh 3RH 4RH:vh 1VH! 2RH:vh 3VH 4RH:rh' }
   },
   {
     id: 'taktik-gewinnkombination',
@@ -1703,7 +1747,8 @@ window.TT_UEBUNGEN = [
         ['B:mi>A:vh|mi:l', 'Erwartete Antwort'],
         ['A:vh>B:*:l', 'VH-Abschluss auf Punkt']
       ]
-    }
+    },
+    animation: { ablauf: '1VH! 2RH 3RH:mi 4RH:vh 5VH:vh' }
   },
   {
     id: 'taktik-kickblock',
@@ -1747,7 +1792,8 @@ window.TT_UEBUNGEN = [
         ['B:vh>A:vh:l', 'Ball unter Druck'],
         ['A:vh>B:*:l', 'VH-Topspin Abschluss']
       ]
-    }
+    },
+    animation: { ablauf: '1VH+ 2RH 3RH 2RH 3RH 4RH 5VH 6VH:rh' }
   },
 
   // ───────────────────────────── Rückschlag (Ergänzung) ─────────────────────────────
@@ -1789,7 +1835,8 @@ window.TT_UEBUNGEN = [
         ['B:mi>A:mi:l', 'Plötzlich lang auf den Ellbogen'],
         ['A:mi>B:*:l', 'Eröffnung']
       ]
-    }
+    },
+    animation: { ablauf: '1VH! 2RH 1RH 2RH 3RH 4VH:vh' }
   },
   {
     id: 'rueckschlag-nur-rh-feld',
@@ -1828,7 +1875,8 @@ window.TT_UEBUNGEN = [
         ['A:mi>B:rh|wrh:h', 'Rückschlag nur ins RH-Feld'],
         ['B:wrh>A:*:l', 'VH-Eröffnung aus der RH-Ecke']
       ]
-    }
+    },
+    animation: { ablauf: '1VH!:vh 2VH:rh 3VH:mi 1VH!:mi 2RH:rh 3VH:vh' }
   },
   {
     id: 'aufschlag-biathlon',
@@ -1863,7 +1911,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       wege: [['A:rh>B:*:k', 'Aufschlag in die Zielzone']],
       lauf: ['rh>vh', 'vh>rh']
-    }
+    },
+    animation: { ablauf: '1VH!:rh 1VH!:mi 1VH!:vh' }
   },
 
   // ───────────────────────────── Kontrolle, Beinarbeit, Reaktion (Ergänzung) ─────────────────────────────
@@ -1901,7 +1950,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:vh>B:vh:l', 'Konter am Tisch → Topspin aus der Distanz'], ['B:vh>A:vh:l', 'Gleichmäßiger Konter/Block']]
-    }
+    },
+    animation: { ablauf: '1VH 2VH', distanz: { A: 20 } }
   },
   {
     id: 'kontrolle-perlenkette',
@@ -1935,7 +1985,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['B:vh>A:vh:l', 'VH-Topspin'], ['A:vh>B:wvh|vh|mi:l', 'Block: Ball für Ball etwas weiter innen']]
-    }
+    },
+    animation: { ablauf: '1VH 2VH:wvh 1VH 2VH:vh 1VH 2VH:mi' }
   },
   {
     id: 'kontrolle-aus-dem-stand',
@@ -1969,7 +2020,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Trainer' },
       wege: [['B:mi>A:*:l', 'Bälle überall hin, auch auf den Körper'], ['A:mi>B:mi:l', 'Rückschlag aus dem Stand']]
-    }
+    },
+    animation: { ablauf: '1VH+:rh 2RH 1VH+:mi 2VH 1VH+:vh 2VH' }
   },
   {
     id: 'kontrolle-topspin-block-abwehr',
@@ -2009,7 +2061,8 @@ window.TT_UEBUNGEN = [
         ['A:vh>B:vh:l', 'Abwehr (Unterschnitt)'],
         ['B:vh>A:vh:l', 'Topspin']
       ]
-    }
+    },
+    animation: { ablauf: '1VH 2VH 3VH 4VH' }
   },
   {
     id: 'reaktion-zwei-farben',
@@ -2042,7 +2095,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Trainer' },
       wege: [['B:mi>A:vh|mi:l', 'Zwei Bälle gleichzeitig'], ['A:vh>B:*:l', 'Nur den orangen spielen']]
-    }
+    },
+    animation: { ablauf: '1VH+:vh 2VH:mi 1VH+:mi 2VH:rh' }
   },
 
   // ───────────────────────────── Wettkampfformen (Ergänzung) ─────────────────────────────
@@ -2078,7 +2132,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:rh>B:*:k', 'Nur A schlägt auf (ganzer Satz)'], ['B:mi>A:*:h', 'Rückschlag, dann frei']]
-    }
+    },
+    animation: { ablauf: '1VH!:mi 2RH:vh 1VH!:rh 2RH:rh' }
   },
   {
     id: 'spiel-enge-spielstaende',
@@ -2401,7 +2456,8 @@ window.TT_UEBUNGEN = [
     skizze: {
       rollen: { B: 'Partner' },
       wege: [['A:vh>B:vh:l', 'VH-Konter (Minute 1)'], ['A:rh>B:rh:l', 'RH-Konter / Schupf (Minute 2–3)']]
-    }
+    },
+    animation: { ablauf: '1VH B.VH>vh:l 1VH B.VH>rh:l 2RH B.RH>rh:l 2RH B.RH>vh:l' }
   },
   {
     id: 'aufwaermen-riesen-rundlauf',
