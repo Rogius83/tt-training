@@ -2261,7 +2261,8 @@ window.TT_UEBUNGEN = [
       'In der Gruppe: Wer vorn läuft, gibt die Laufart vor (rückwärts, seitlich, Hopserlauf).',
       'Kinder: als Fangspiel gestalten.'
     ],
-    skizze: null
+    skizze: null,
+    animation: { bewegung: [['joggen', 0], ['rueckwaerts', 1], ['nachstell', 2], ['joggenArme', 3]] }
   },
   {
     id: 'aufwaermen-lauf-abc',
@@ -2297,7 +2298,8 @@ window.TT_UEBUNGEN = [
       'Hopserlauf (Skipping) mit Armeinsatz.',
       'Seitgalopp mit TT-Grundstellung und Schläger in der Hand.'
     ],
-    skizze: null
+    skizze: null,
+    animation: { bewegung: [['gehen', 0, 3], ['fussgelenk', 1], ['kniehebe', 2], ['anfersen', 3], ['seitgalopp', 4], ['ueberkreuz', 5], ['sprint', 6]] }
   },
   {
     id: 'aufwaermen-mobilisation',
@@ -2330,7 +2332,8 @@ window.TT_UEBUNGEN = [
     varianten: [
       'Mit Schläger: Schlagbewegungen langsam und groß ausführen (Vorhand, Rückhand).'
     ],
-    skizze: null
+    skizze: null,
+    animation: { bewegung: [['kopf', 0], ['schultern', 1], ['armkreise', 2, 6.6], ['rumpf', 3], ['huefte', 4], ['knie', 5], ['handgelenke', 6]] }
   },
   {
     id: 'aufwaermen-dynamisch-dehnen',
@@ -2362,7 +2365,8 @@ window.TT_UEBUNGEN = [
     varianten: [
       'Ausfallschritt seitlich (Seitausfall) für die Innenseite der Oberschenkel.'
     ],
-    skizze: null
+    skizze: null,
+    animation: { bewegung: [['ausfall', 0, 6.4], ['beinschwung', 1], ['beinschwungSeit', 2], ['hocke', 3, 4.4], ['arme', 4]] }
   },
   {
     id: 'aufwaermen-seilspringen',
@@ -2392,7 +2396,8 @@ window.TT_UEBUNGEN = [
       'Ohne Seil: Hampelmann oder Skippings auf der Stelle.',
       'Für Fortgeschrittene: Doppelsprünge.'
     ],
-    skizze: null
+    skizze: null,
+    animation: { bewegung: [['seil', 0], ['seilLauf', 1], ['seilSeit', 2]] }
   },
   {
     id: 'aufwaermen-reaktion-sidesteps',
@@ -2422,7 +2427,8 @@ window.TT_UEBUNGEN = [
       'B zeigt zusätzlich nach vorn (Ausfallschritt zum Netz) oder hinten.',
       'Mit Schläger: am Hütchen eine Vorhand oder Rückhand imitieren.'
     ],
-    skizze: null
+    skizze: null,
+    animation: { bewegung: [['grundstellung', 0, 3], ['sidesteps', 1, 8], ['sidesteps', 2, 4]] }
   },
   {
     id: 'aufwaermen-einspielen',
@@ -2488,7 +2494,8 @@ window.TT_UEBUNGEN = [
     varianten: [
       'Bestimmte Schläge vorgeben: nur Rückhand, nur Schupf.'
     ],
-    skizze: null
+    skizze: null,
+    animation: { szene: 'rundlauf' }
   },
   {
     id: 'aufwaermen-ballwanderung',
@@ -2520,7 +2527,8 @@ window.TT_UEBUNGEN = [
       'Immer auf den übernächsten Tisch spielen.',
       'Tischwechsel unregelmäßig: beim 2., 3. oder 4. Schlag.'
     ],
-    skizze: null
+    skizze: null,
+    animation: { szene: 'wanderung' }
   },
   {
     id: 'abwaermen-auslaufen-dehnen',
@@ -2555,6 +2563,7 @@ window.TT_UEBUNGEN = [
     varianten: [
       'Mit Faszienrolle Waden und Oberschenkel ausrollen.'
     ],
-    skizze: null
+    skizze: null,
+    animation: { bewegung: [['gehen', 0], ['wade', 1, 3], ['oberschenkelVorn', 2, 3], ['oberschenkelHinten', 3, 3], ['hueftbeuger', 4, 3], ['schulter', 5, 3], ['unterarm', 6, 3]] }
   }
 ];

@@ -248,7 +248,124 @@
     return best;
   }
 
-  // ───────── Darstellung ─────────
+  // ───────── Abspieler (gemeinsam für Ballwechsel und Bewegungen) ─────────
+
+  /**
+   * Bedienleiste und Zeitschleife.
+   * @param {object} o { ziel, svg, gesamt, starts: [Zeitpunkte der Schritte], zeichne(zm), autostart }
+   * @returns {{ pause, spiele, text: HTMLElement }}
+   */
+  function abspieler(o) {
+    var L = window.TTI18n;
+    var t = L ? L.t : function (k) { return k; };
+    var T = o.gesamt;
+    var starts = o.starts;
+
+    var leiste = document.createElement('div');
+    leiste.className = 'anim-leiste';
+    leiste.innerHTML =
+      '<button type="button" class="knopf klein zweit" data-a="zurueck" title="' + escHtml(t('schlagZurueck')) + '" aria-label="' + escHtml(t('schlagZurueck')) + '">⏮</button>' +
+      '<button type="button" class="knopf klein" data-a="spiel" aria-label="' + escHtml(t('abspielenAria')) + '">' + escHtml(t('abspielen')) + '</button>' +
+      '<button type="button" class="knopf klein zweit" data-a="vor" title="' + escHtml(t('naechster')) + '" aria-label="' + escHtml(t('naechster')) + '">⏭</button>' +
+      '<label class="anim-tempo">' + escHtml(t('tempo')) + ' <select data-a="tempo">' +
+      '<option value="langsam">' + escHtml(t('langsam')) + '</option><option value="normal" selected>' + escHtml(t('normal')) + '</option>' +
+      '<option value="schnell">' + escHtml(t('spieltempo')) + '</option></select></label>';
+    o.ziel.appendChild(leiste);
+    var text = document.createElement('p');
+    text.className = 'anim-text';
+    o.ziel.appendChild(text);
+
+    var spielKnopf = leiste.querySelector('[data-a="spiel"]');
+    var tempo = TEMPO.normal;
+    var z = 0;               // Zeit in Einheiten
+    var laeuft = false;
+    var stoppBei = null;     // Schrittmodus: bis zu dieser Zeit spielen
+    var letzteZeit = null;
+    var rafId = null;
+
+    function zeichne() { o.zeichne(mod(z, T)); }
+
+    function schleife(jetzt) {
+      rafId = null;
+      // Ansicht verlassen oder ausgeblendet: anhalten statt im Hintergrund weiterzurechnen
+      if (!o.svg.isConnected || !o.svg.getClientRects().length) { pause(); return; }
+      if (!laeuft) return;
+      var dt = letzteZeit === null ? 0 : Math.min(0.1, (jetzt - letzteZeit) / 1000);
+      letzteZeit = jetzt;
+      z += dt / tempo;
+      if (stoppBei !== null && z >= stoppBei) {
+        z = stoppBei;
+        zeichne();
+        pause();
+        return;
+      }
+      zeichne();
+      rafId = requestAnimationFrame(schleife);
+    }
+
+    function spiele() {
+      if (laeuft) return;
+      laeuft = true;
+      letzteZeit = null;
+      spielKnopf.textContent = t('pause');
+      spielKnopf.setAttribute('aria-label', t('pauseAria'));
+      if (!rafId) rafId = requestAnimationFrame(schleife);
+    }
+
+    function pause() {
+      laeuft = false;
+      stoppBei = null;
+      spielKnopf.textContent = t('abspielen');
+      spielKnopf.setAttribute('aria-label', t('abspielenAria'));
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+
+    function naechsterStart() {
+      var basis = z - mod(z, T), zm = mod(z, T);
+      for (var i = 0; i < starts.length; i++) if (starts[i] > zm + 1e-6) return basis + starts[i];
+      return basis + T;
+    }
+    function vorigerStart() {
+      var basis = z - mod(z, T), zm = mod(z, T);
+      for (var i = starts.length - 1; i >= 0; i--) if (starts[i] < zm - 1e-6) return basis + starts[i];
+      return basis - T + starts[starts.length - 1];
+    }
+
+    leiste.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-a]');
+      if (!k || k.tagName === 'SELECT') return;
+      var a = k.dataset.a;
+      if (a === 'spiel') {
+        if (laeuft) pause(); else spiele();
+      } else if (a === 'vor') {
+        // Bis zum nächsten Schritt abspielen und dann anhalten
+        var ziel2 = naechsterStart();
+        pause();
+        stoppBei = ziel2;
+        spiele();
+      } else if (a === 'zurueck') {
+        pause();
+        z = vorigerStart();
+        if (z < 0) z = mod(z, T);
+        if (o.zurueckgesetzt) o.zurueckgesetzt();
+        zeichne();
+      }
+    });
+    leiste.querySelector('[data-a="tempo"]').addEventListener('change', function (e) {
+      tempo = TEMPO[e.target.value] || TEMPO.normal;
+    });
+
+    // Erst nach dem Aufbau zeichnen (der Aufrufer braucht `text`)
+    setTimeout(function () {
+      zeichne();
+      var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!ruhig && o.autostart !== false) spiele();
+    }, 0);
+
+    return { pause: pause, spiele: spiele, text: text };
+  }
+
+  // ───────── Darstellung Ballwechsel ─────────
 
   /**
    * Baut die Animation in `ziel` auf.
@@ -258,11 +375,20 @@
    */
   function starte(ziel, u, opt) {
     opt = opt || {};
+    var L = window.TTI18n;
+    var t = L ? L.t : function (k) { return k; };
     var plan = berechne(u);
     var schlaege = plan.schlaege;
     var T = plan.gesamt;
-    var rolleB = (u.skizze && u.skizze.rollen && u.skizze.rollen.B) || 'Partner';
-    var roboter = rolleB === 'Roboter';
+    var rolleB = L ? L.rolleB(u) : ((u.skizze && u.skizze.rollen && u.skizze.rollen.B) || 'Partner');
+    var roboter = ((u.skizze && u.skizze.rollen && u.skizze.rollen.B) || '') === 'Roboter';
+    var titel = L ? L.feld(u, 'titel') : u.titel;
+
+    function schlagText(s) {
+      if (s.schatten) return t('schatten') + ' ' + t('lage_' + s.vonBahn);
+      if (s.legende < 0) return t('spieltZurueck');
+      return L ? L.weg(u, s.legende) : s.text;
+    }
 
     // Platz für Spieler, die weiter hinten stehen
     var oben = -26, unten = G.HOEHE;
@@ -273,7 +399,7 @@
 
     ziel.innerHTML = '';
     var svg = el('svg', { 'class': 'skizze anim', viewBox: '0 ' + oben + ' 200 ' + (unten - oben), role: 'img',
-      'aria-label': 'Animation des Ballwechsels: ' + u.titel });
+      'aria-label': t('animAria', { t: titel }) });
     svg.innerHTML = '<rect y="' + oben + '" width="200" height="' + (unten - oben) + '" rx="10" fill="#2a3138"/>' + G.tisch();
 
     // Ruhige Hintergrundlinien aller Schläge
@@ -321,36 +447,19 @@
 
     ziel.appendChild(svg);
 
-    // Bedienung
-    var leiste = document.createElement('div');
-    leiste.className = 'anim-leiste';
-    leiste.innerHTML =
-      '<button type="button" class="knopf klein zweit" data-a="zurueck" title="Schlag zurück" aria-label="Schlag zurück">⏮</button>' +
-      '<button type="button" class="knopf klein" data-a="spiel" aria-label="Abspielen">▶ Abspielen</button>' +
-      '<button type="button" class="knopf klein zweit" data-a="vor" title="Nächster Schlag" aria-label="Nächster Schlag">⏭</button>' +
-      '<label class="anim-tempo">Tempo <select data-a="tempo">' +
-      '<option value="langsam">langsam</option><option value="normal" selected>normal</option><option value="schnell">Spieltempo</option>' +
-      '</select></label>';
-    ziel.appendChild(leiste);
-    var text = document.createElement('p');
-    text.className = 'anim-text';
-    ziel.appendChild(text);
-
-    var spielKnopf = leiste.querySelector('[data-a="spiel"]');
-    var tempo = TEMPO.normal;
-    var z = 0;               // Zeit in Einheiten (ein normaler Schlag ≈ 1)
-    var laeuft = false;
-    var stoppBei = null;     // Schrittmodus: bis zu dieser Zeit spielen
-    var letzteZeit = null;
     var letzterSchlag = -1;
-    var rafId = null;
+    var spieler = abspieler({
+      ziel: ziel, svg: svg, gesamt: T, autostart: opt.autostart,
+      starts: schlaege.map(function (s) { return s.start; }),
+      zurueckgesetzt: function () { letzterSchlag = -1; },
+      zeichne: zeichne
+    });
+    var text = spieler.text;
 
-    function zeichne() {
-      var zm = mod(z, T);
+    function zeichne(zm) {
       var k = schlagBei(plan, zm);
       var akt = schlaege[k];
       var lokal = zm - akt.start;
-
 
       Object.keys(figuren).forEach(function (sp) {
         var pos = spielerPos(plan, sp, zm);
@@ -380,7 +489,7 @@
         var zeigeBlase = schlaegtJetzt && !f.ohneSchlaeger;
         f.blase.setAttribute('opacity', zeigeBlase ? 1 : 0);
         f.blase.setAttribute('transform', 'translate(' + r(pos.x) + ' ' + r(pos.y + RICHTUNG[sp] * 21) + ')');
-        if (zeigeBlase) f.blaseText.textContent = akt.seite;
+        if (zeigeBlase) f.blaseText.textContent = t(akt.seite);
         if (sp === 'A') {
           laufweg.setAttribute('opacity', pos.laeuft ? 0.9 : 0);
           laufweg.setAttribute('x1', r(pos.x));
@@ -419,93 +528,17 @@
 
       if (k !== letzterSchlag) {
         letzterSchlag = k;
-        var wer = akt.spieler === 'A' ? 'Du' : rolleB;
-        var art = roboter && akt.spieler === 'B' ? '' : ' (' + (akt.aufschlag ? 'Aufschlag, ' : '') + akt.seite + ')';
+        var wer = akt.spieler === 'A' ? t('du') : rolleB;
+        var art = roboter && akt.spieler === 'B' ? '' : ' (' + (akt.aufschlag ? t('aufschlag') + ', ' : '') + t(akt.seite) + ')';
         var nr = akt.legende >= 0 ? akt.legende + 1 : '·';
         text.innerHTML = '<span class="nr" style="background:' + FARBE[akt.spieler] + '">' + nr + '</span>' +
-          '<span><b>' + escHtml(wer) + art + ':</b> ' + escHtml(akt.text) + '</span>';
+          '<span><b>' + escHtml(wer) + escHtml(art) + ':</b> ' + escHtml(schlagText(akt)) + '</span>';
         if (opt.onSchlag) opt.onSchlag(akt.legende);
       }
-
     }
 
-    function schleife(jetzt) {
-      rafId = null;
-      // Ansicht verlassen oder ausgeblendet: anhalten statt im Hintergrund weiterzurechnen
-      if (!svg.isConnected || !svg.getClientRects().length) { pause(); return; }
-      if (!laeuft) return;
-      var dt = letzteZeit === null ? 0 : Math.min(0.1, (jetzt - letzteZeit) / 1000);
-      letzteZeit = jetzt;
-      z += dt / tempo;
-      if (stoppBei !== null && z >= stoppBei) {
-        z = stoppBei;
-        zeichne();
-        pause();
-        return;
-      }
-      zeichne();
-      rafId = requestAnimationFrame(schleife);
-    }
-
-    function spiele() {
-      if (laeuft) return;
-      laeuft = true;
-      letzteZeit = null;
-      spielKnopf.textContent = '❚❚ Pause';
-      spielKnopf.setAttribute('aria-label', 'Pause');
-      if (!rafId) rafId = requestAnimationFrame(schleife);
-    }
-
-    function pause() {
-      laeuft = false;
-      stoppBei = null;
-      spielKnopf.textContent = '▶ Abspielen';
-      spielKnopf.setAttribute('aria-label', 'Abspielen');
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    }
-
-    // Zeitpunkte, an denen ein Schlag beginnt (für Vor/Zurück)
-    function naechsterStart() {
-      var basis = z - mod(z, T), zm = mod(z, T);
-      for (var i = 0; i < schlaege.length; i++) if (schlaege[i].start > zm + 1e-6) return basis + schlaege[i].start;
-      return basis + T;
-    }
-    function vorigerStart() {
-      var basis = z - mod(z, T), zm = mod(z, T);
-      for (var i = schlaege.length - 1; i >= 0; i--) if (schlaege[i].start < zm - 1e-6) return basis + schlaege[i].start;
-      return basis - T + schlaege[schlaege.length - 1].start;
-    }
-
-    leiste.addEventListener('click', function (e) {
-      var k = e.target.closest('[data-a]');
-      if (!k || k.tagName === 'SELECT') return;
-      var a = k.dataset.a;
-      if (a === 'spiel') {
-        if (laeuft) pause(); else spiele();
-      } else if (a === 'vor') {
-        // Bis zum nächsten Schlag abspielen und dann anhalten
-        var ziel2 = naechsterStart();
-        pause();
-        stoppBei = ziel2;
-        spiele();
-      } else if (a === 'zurueck') {
-        pause();
-        z = vorigerStart();
-        if (z < 0) z = mod(z, T);
-        letzterSchlag = -1;
-        zeichne();
-      }
-    });
-    leiste.querySelector('[data-a="tempo"]').addEventListener('change', function (e) {
-      tempo = TEMPO[e.target.value] || TEMPO.normal;
-    });
-
-    zeichne();
-    var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!ruhig && opt.autostart !== false) spiele();
-
-    return { pause: pause, spiele: spiele };
+    return { pause: spieler.pause, spiele: spieler.spiele };
   }
 
-  window.TTAnimation = { starte: starte, berechne: berechne };
+  window.TTAnimation = { starte: starte, berechne: berechne, abspieler: abspieler, el: el, r: r, mod: mod, escHtml: escHtml };
 })();

@@ -10,40 +10,54 @@
 </head>
 <body>
     <header class="kopf">
-        <a class="marke" href="#/" aria-label="Zur Übersicht">
+        <a class="marke" href="#/" aria-label="Zur Übersicht" data-i18n-attr="aria-label:marke">
             <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="currentColor"/><rect x="19" y="19" width="5" height="12" rx="2" transform="rotate(-45 21 25)" fill="currentColor" opacity=".6"/><circle cx="26" cy="7" r="4" fill="#ffd43b"/></svg>
             <span>TT-Training</span>
         </a>
-        <a class="einheit-knopf" href="#/einheit" id="einheitKnopf">
-            Meine Einheit <span class="zahl" id="einheitZahl">0</span>
-        </a>
+        <div class="kopf-rechts">
+            <div class="sprache" id="sprache"></div>
+            <a class="einheit-knopf" href="#/einheit" id="einheitKnopf">
+                <span data-i18n="meineEinheit">Meine Einheit</span> <span class="zahl" id="einheitZahl">0</span>
+            </a>
+            <svg class="verein" viewBox="0 0 100 100" role="img" aria-label="SV Vörden 1923">
+                <title>SV Vörden 1923</title>
+                <path d="M30 9.5 Q42 12.5 55 9.5 Q64 17 78 18.5 Q80 27 84.5 35.5 Q74 50 82 65 Q70 84 41 87 Q16 76 10 51 Q24 38 18.5 23 Q26 18 30 9.5 Z"
+                      fill="#1a1af0" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+                <g transform="rotate(-30 48 45.4)" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
+                    <rect x="12" y="38.3" width="72" height="14.2" fill="#fff"/>
+                    <text x="48" y="50.3" font-size="13" fill="#1a1af0" textLength="62" lengthAdjust="spacingAndGlyphs">VÖRDEN</text>
+                    <text x="44" y="33" font-size="15" fill="#fff" letter-spacing="3">SV</text>
+                    <text x="50" y="67.5" font-size="14" fill="#fff" letter-spacing="1">1923</text>
+                </g>
+            </svg>
+        </div>
     </header>
 
     <main>
         <!-- Übersicht -->
         <section id="ansichtListe">
             <div class="suche">
-                <label for="suchfeld" class="suche-label">Was möchtest du trainieren?</label>
+                <label for="suchfeld" class="suche-label" data-i18n="frage">Was möchtest du trainieren?</label>
                 <div class="suchzeile">
-                    <input id="suchfeld" type="search" autocomplete="off"
+                    <input id="suchfeld" type="search" autocomplete="off" data-i18n-attr="placeholder:platzhalter"
                            placeholder="z. B. „Angriff mit der Rückhand“ oder „Aufschlag“">
-                    <button type="button" id="sucheLeeren" class="leeren" aria-label="Suche leeren" hidden>×</button>
+                    <button type="button" id="sucheLeeren" class="leeren" aria-label="Suche leeren" data-i18n-attr="aria-label:sucheLeeren" hidden>×</button>
                 </div>
-                <div class="beispiele" id="beispiele" aria-label="Beispielsuchen"></div>
+                <div class="beispiele" id="beispiele" aria-label="Beispielsuchen" data-i18n-attr="aria-label:beispieleAria"></div>
                 <div class="erkannt" id="erkannt" aria-live="polite"></div>
             </div>
 
             <div class="layout">
                 <details class="filter" id="filter">
-                    <summary>Filter <span id="filterZahl" class="filter-zahl" hidden></span></summary>
+                    <summary><span data-i18n="filter">Filter</span> <span id="filterZahl" class="filter-zahl" hidden></span></summary>
                     <div id="filterGruppen"></div>
-                    <button type="button" class="link" id="filterLeeren" hidden>Alle Filter zurücksetzen</button>
+                    <button type="button" class="link" id="filterLeeren" data-i18n="filterLeeren" hidden>Alle Filter zurücksetzen</button>
                 </details>
 
                 <div class="ergebnisse">
                     <div class="ergebnis-kopf">
                         <p class="anzahl" id="anzahl"></p>
-                        <button type="button" class="knopf klein" id="stundePlanen"
+                        <button type="button" class="knopf klein" id="stundePlanen" data-i18n="stundePlanen" data-i18n-attr="title:stundeTitel"
                                 title="Aufwärmen + die besten 2–3 Treffer + Abwärmen = 60 Minuten">⏱ Stunde daraus planen</button>
                     </div>
                     <div id="liste" class="liste"></div>
@@ -61,13 +75,17 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
     <footer class="fuss">
-        Testversion · Übungen nach gängigen Trainingsformen zusammengestellt, einige nach Ideen der
-        <a href="https://www.mytischtennis.de/training-service/ubungsdatenbank" target="_blank" rel="noopener">myTischtennis-Übungsdatenbank</a> · Skizzen: A = du, B = Partner/Trainer (Rechtshänder)
+        <span data-i18n="fuss1">Testversion · Übungen nach gängigen Trainingsformen zusammengestellt, einige nach Ideen der</span>
+        <a href="https://www.mytischtennis.de/training-service/ubungsdatenbank" target="_blank" rel="noopener" data-i18n="quelleName">myTischtennis-Übungsdatenbank</a> · <span data-i18n="fuss2">Skizzen: A = du, B = Partner/Trainer (Rechtshänder)</span>
     </footer>
 
     <script src="js/uebungen.js"></script>
+    <script src="js/uebungen.en.js"></script>
+    <script src="js/uebungen.ru.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/skizze.js"></script>
     <script src="js/animation.js"></script>
+    <script src="js/bewegung.js"></script>
     <script src="js/suche.js"></script>
     <script src="js/app.js"></script>
 </body>
