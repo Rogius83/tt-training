@@ -10,6 +10,14 @@ python -m http.server 8090 --directory Tischtennis/TT_Training
 
 Danach im Browser `http://localhost:8090` öffnen.
 
+## Veröffentlichen
+
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Damit nach einer Änderung niemand alte Skripte bekommt, vor jedem Commit die Versionsnummer an den CSS- und JS-Links erneuern:
+
+```powershell
+node Tischtennis/TT_Training/werkzeuge/version.js
+```
+
 ## Aufbau
 
 | Datei | Inhalt |
