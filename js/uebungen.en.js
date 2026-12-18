@@ -1755,17 +1755,21 @@ window.TT_UEBERSETZUNG.en = {
     },
     "spass-grippeabend": {
       "titel": "Flu evening (backup programme)",
-      "kurz": "Fun programme for everyone who had to cancel because of the flu wave: lie in bed, drink lots of water, take tablets and call for your wife so she rings Mum. With times.",
-      "material": "Bed, duvet, pillow, water and a glass, tablets from the pharmacy, thermometer, telephone (for Mum)",
+      "kurz": "Fun programme for everyone who had to cancel because of the flu wave: lie in bed, drink water, take tablets, get helped to the toilet, call for your wife so she rings Mum, and dream of playing at number 1 for the first team. With times.",
+      "material": "Bed, duvet, pillow, water and a glass, tablets from the pharmacy, thermometer, bucket, telephone (for Mum), a partner to lean on",
       "ablauf": [
         "6:00 pm – Into bed: lying drill under the duvet, thermometer in the mouth, sneeze now and then.",
         "6:15 pm – Drink lots of water: sit up, glass to the mouth, drink up. Then a fresh glass every 15 minutes.",
         "6:30 pm – Take your tablets: tablet in the mouth, wash it down with a big gulp of water.",
+        "6:45 pm – Walk to the toilet very slowly, supported by your partner. Small steps, arm over the shoulder.",
         "7:00 pm – Call for your wife so she rings Mum. Mum brings chicken soup.",
-        "7:30 pm – Lie back down and rest up, so you are fit again for the second half of the season."
+        "7:20 pm – Throw up into the bucket: lean forward, hold the bucket tight, aim.",
+        "7:30 pm – Lie back down and rest up, so you are fit again for the second half of the season.",
+        "8:00 pm – Dream that you play at number 1 for the first team in the second half of the season."
       ],
       "achten": [
         "Only take tablets as the leaflet says or as your doctor or pharmacist advises.",
+        "The bucket is already next to the bed before things get urgent.",
         "Drinking lots means water or tea here. Beer is back for the second half of the season.",
         "With a high fever or shortness of breath, don't wait for Mum: call your doctor or the out-of-hours service."
       ],
@@ -1790,7 +1794,11 @@ window.TT_UEBERSETZUNG.en = {
         "tablets",
         "wife",
         "mum",
-        "get well"
+        "get well",
+        "toilet",
+        "bucket",
+        "dream",
+        "first team"
       ]
     }
   }

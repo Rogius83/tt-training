@@ -400,6 +400,25 @@
       return mit(SITZEN, { a1: 30 + 70 * h, e1: 50 + 50 * h, kopf: -16 * hB, rumpf: -8 - 3 * hB });
     }
   };
+  // ganz langsam zur Toilette, Arm über der Schulter des Partners
+  var tippelLauf = lauf({ schritt: 11, knie: 22, kmin: 6, arm: 0, ellbogen: 0, sprung: 0, rumpf: 14 });
+  var stuetzLauf = lauf({ schritt: 12, knie: 24, kmin: 5, arm: 0, ellbogen: 0, sprung: 0, rumpf: 3 });
+  BEWEGUNGEN.toiletteGestuetzt = {
+    ansicht: 'seite', zyklus: 1.5, wandern: 12, deko: 'stuetzen', pose: function (p) {
+      return mit(tippelLauf(p), { x: -20, a1: 18, e1: 40, a2: 88, e2: 22, kopf: 12 });
+    }
+  };
+  // über den Eimer gebeugt, würgen
+  BEWEGUNGEN.erbrechen = {
+    ansicht: 'seite', zyklus: 2.4, deko: 'eimer', pose: function (p) {
+      var w = Math.sin(Math.PI * stueck(p, 0.35, 0.6));
+      return mit(STEHEN, { x: -26, t1: 34, k1: 50, t2: 26, k2: 48, rumpf: 52 + 12 * w, kopf: 18 - 12 * w,
+        a1: 30, e1: -20, a2: 24, e2: -20, y: -2 * w });
+    }
+  };
+  BEWEGUNGEN.traum = {
+    ansicht: 'seite', zyklus: 3, deko: 'traum', pose: function () { return mit(LIEGEN, {}); }
+  };
   // Hände als Trichter vor dem Mund, dreimal rufen; danach Hände runter, bis die Ehefrau telefoniert hat
   BEWEGUNGEN.ehefrauRufen = {
     ansicht: 'seite', zyklus: 3.2, deko: 'krankRufen', pose: function (p) {
@@ -488,7 +507,77 @@
     el('circle', { cx: r(f.kopf.x + 7 * cos(k) - 1.5 * sin(k)), cy: r(f.kopf.y + 7 * sin(k) + 1.5 * cos(k)), r: 2.6, fill: '#ff6b6b' }, D.vorn);
   }
 
+  // zweite Figur (Partner), hinter der Hauptfigur
+  function nebenFigur(g, t, farbe, fern) {
+    var stil = function (c, b) { return { d: '', fill: 'none', stroke: c, 'stroke-width': b, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }; };
+    [['arm2', fern, 5], ['bein2', fern, 6], ['rumpf', farbe, 8], ['bein1', farbe, 6], ['arm1', farbe, 5]].forEach(function (s) {
+      var o = stil(s[1], s[2]);
+      o.d = pfad(t[s[0]]);
+      el('path', o, g);
+    });
+    el('circle', { cx: r(t.kopf.x), cy: r(t.kopf.y), r: LAENGE.kopf, fill: farbe }, g);
+    el('circle', { cx: r(t.kopf.x + 4.5), cy: r(t.kopf.y - 1), r: 2, fill: '#1b1f24' }, g);
+  }
+
+  function eimer(g, x) {
+    el('path', { d: 'M' + (x + 3) + ' ' + (BODEN - 22) + ' Q' + (x + 13) + ' ' + (BODEN - 36) + ' ' + (x + 23) + ' ' + (BODEN - 22),
+      fill: 'none', stroke: '#868e96', 'stroke-width': 1.5 }, g);
+    el('path', { d: 'M' + x + ' ' + (BODEN - 22) + ' L' + (x + 26) + ' ' + (BODEN - 22) + ' L' + (x + 22) + ' ' + BODEN + ' L' + (x + 4) + ' ' + BODEN + ' Z',
+      fill: '#adb5bd', stroke: '#868e96', 'stroke-width': 1 }, g);
+    el('ellipse', { cx: x + 13, cy: BODEN - 22, rx: 13, ry: 2.5, fill: '#495057' }, g);
+  }
+
   var DEKO = {
+    stuetzen: function (D, f, p, n, lokal) {
+      // WC-Tür kommt langsam näher
+      var tx = Math.max(150, 214 - lokal * 13), g = D.hinten;
+      el('rect', { x: r(tx), y: 62, width: 34, height: BODEN - 62, rx: 2, fill: '#6b4f3a', stroke: '#3d2c1f', 'stroke-width': 2 }, g);
+      el('rect', { x: r(tx + 6), y: 70, width: 22, height: 14, rx: 3, fill: '#f8f9fa' }, g);
+      schrift(g, tx + 17, 81, D.t('feierWC'), { farbe: '#1b1f24', groesse: 10 });
+      el('circle', { cx: r(tx + 7), cy: 110, r: 2.2, fill: '#ced4da' }, g);
+      // Partner läuft mit und hält von hinten
+      var pt = seitPunkte(mit(stuetzLauf(A.mod(p + 0.5, 1)), { x: 14, a1: -50, e1: -30, a2: -20, e2: -30 }), 92);
+      nebenFigur(g, pt, FARBE.partner, '#3fae86');
+      nase(D, f);
+      if (A.mod(lokal, 3) < 1.8) blase(D.vorn, 118, 40, D.t('grippeLangsam'), { groesse: 9, spitze: -14 });
+    },
+    eimer: function (D, f, p) {
+      eimer(D.hinten, 98);
+      nase(D, f);
+      if (p > 0.42 && p < 0.68) {
+        var q = stueck(p, 0.42, 0.68), k = f.kopf, mx = k.x + 4, my = k.y + 6;
+        el('path', { d: 'M' + r(mx) + ' ' + r(my) + ' Q' + r(mx + 4) + ' ' + r(my + 14) + ' 111 ' + (BODEN - 22),
+          fill: 'none', stroke: '#94d82d', 'stroke-width': r(3.5 - 2 * q), 'stroke-linecap': 'round', opacity: r(1 - 0.5 * q) }, D.vorn);
+        schrift(D.vorn, 150, 72, D.t('grippeWuerg'), { groesse: 12, farbe: '#94d82d' });
+      }
+    },
+    traum: function (D, f, p, n, lokal) {
+      bett(D, false);
+      decke(D, 64, 106, 136, welle(p));
+      nase(D, f);
+      var k = f.kopf, g = D.vorn;
+      // Zz steigt auf
+      for (var i = 0; i < 2; i++) {
+        var q = A.mod(lokal / 2 + i / 2, 1);
+        schrift(g, k.x - 6 - 4 * q, k.y - 12 - 22 * q, 'z', { groesse: 8 + 6 * q, farbe: '#a5d8ff', opacity: r(1 - q) });
+      }
+      // Gedankenblasen zur Traumwolke
+      [[60, 96, 2.5], [68, 88, 3.5], [78, 79, 4.5]].forEach(function (c) { el('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#f8f9fa' }, g); });
+      var w = el('g', { opacity: 0.96 }, g);
+      [[98, 60, 16], [122, 48, 18], [150, 48, 18], [174, 60, 15], [118, 70, 15], [148, 72, 16], [170, 74, 11], [96, 72, 10]].forEach(function (c) {
+        el('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#f8f9fa' }, w);
+      });
+      schrift(w, 136, 48, D.t('grippeErste'), { farbe: '#495057', groesse: 9 });
+      el('line', { x1: 104, y1: 52, x2: 168, y2: 52, stroke: '#ced4da', 'stroke-width': 1 }, w);
+      var z = stueck(p, 0.1, 0.4), name = D.t('grippeIch');
+      schrift(w, 108, 68, '1.', { farbe: '#1b1f24', groesse: 12 });
+      schrift(w, 120, 68, name.slice(0, Math.ceil(name.length * z)), { anker: 'start', farbe: '#c92a2a', groesse: 13 });
+      if (p > 0.45) {
+        var s = 1 + 0.15 * welle(lokal * 1.5);
+        el('path', { d: 'M0 -6 L1.8 -1.9 L6 -1.9 L2.6 0.8 L3.8 5 L0 2.4 L-3.8 5 L-2.6 0.8 L-6 -1.9 L-1.8 -1.9 Z', fill: '#fab005',
+          transform: 'translate(162 64) scale(' + r(s) + ')' }, w);
+      }
+    },
     krankLiegen: function (D, f, p, n) {
       bett(D, false);
       decke(D, 64, 106, 136, welle(p));

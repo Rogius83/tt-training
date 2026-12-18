@@ -2631,24 +2631,28 @@ window.TT_UEBUNGEN = [
   {
     id: 'spass-grippeabend',
     titel: 'Grippe-Abend (Ersatzprogramm)',
-    kurz: 'Spaßprogramm für alle, die wegen der Grippewelle absagen mussten: im Bett liegen, viel Wasser trinken, Tabletten nehmen und nach der Ehefrau rufen, damit sie Mutti anruft. Mit Uhrzeiten.',
+    kurz: 'Spaßprogramm für alle, die wegen der Grippewelle absagen mussten: im Bett liegen, Wasser trinken, Tabletten nehmen, gestützt zur Toilette, nach der Ehefrau rufen, damit sie Mutti anruft, und vom Einsatz an Position 1 in der Ersten träumen. Mit Uhrzeiten.',
     technik: ['Spaß'],
     seite: [],
     ziel: ['Spaß'],
     niveau: 'Anfänger',
     form: 'Solo',
-    dauer: 90,
-    material: 'Bett, Decke, Kissen, Wasser und Glas, Tabletten aus der Apotheke, Fieberthermometer, Telefon (für Mutti)',
-    schluesselwoerter: ['grippe', 'grippewelle', 'krank', 'erkältung', 'bett', 'wasser', 'tabletten', 'ehefrau', 'mutti', 'absage', 'gute besserung', 'spass'],
+    dauer: 120,
+    material: 'Bett, Decke, Kissen, Wasser und Glas, Tabletten aus der Apotheke, Fieberthermometer, Eimer, Telefon (für Mutti), ein Partner zum Stützen',
+    schluesselwoerter: ['grippe', 'grippewelle', 'krank', 'erkältung', 'bett', 'wasser', 'tabletten', 'ehefrau', 'mutti', 'absage', 'gute besserung', 'spass', 'toilette', 'eimer', 'traum', 'erste mannschaft'],
     ablauf: [
       '18:00 Uhr – Ab ins Bett: Liegeübung unter der Decke, Fieberthermometer im Mund, zwischendurch niesen.',
       '18:15 Uhr – Viel Wasser trinken: aufsetzen, Glas zum Mund, austrinken. Danach alle 15 Minuten ein neues Glas.',
       '18:30 Uhr – Tabletten nehmen: Tablette in den Mund, mit einem großen Schluck Wasser runter.',
+      '18:45 Uhr – Ganz langsam zur Toilette gehen, gestützt vom Partner. Kleine Schritte, Arm über die Schulter.',
       '19:00 Uhr – Nach der Ehefrau rufen, damit sie Mutti anruft. Mutti bringt Hühnersuppe.',
-      '19:30 Uhr – Wieder hinlegen und auskurieren, damit es zur Rückrunde wieder geht.'
+      '19:20 Uhr – In den Eimer erbrechen: vorbeugen, Eimer gut festhalten, zielen.',
+      '19:30 Uhr – Wieder hinlegen und auskurieren, damit es zur Rückrunde wieder geht.',
+      '20:00 Uhr – Träumen, dass man in der Rückrunde in der Ersten an Position 1 spielt.'
     ],
     achten: [
       'Tabletten nur nach Packungsbeilage oder nach Rat von Arztpraxis oder Apotheke nehmen.',
+      'Der Eimer steht schon neben dem Bett, bevor es pressiert.',
       'Viel trinken heißt hier: Wasser oder Tee. Bier gibt es erst wieder zur Rückrunde.',
       'Bei hohem Fieber oder Atemnot nicht auf Mutti warten, sondern die Arztpraxis oder den Bereitschaftsdienst (116 117) anrufen.'
     ],
@@ -2667,7 +2671,8 @@ window.TT_UEBUNGEN = [
       wasser: '18:15',
       bewegung: [
         ['bettLiegen', 0, 5, '18:00'], ['wasserTrinken', 1, 4.8, '18:15'], ['tablettenNehmen', 2, 6, '18:30'],
-        ['ehefrauRufen', 3, 6.4, '19:00'], ['bettLiegen', 4, 5, '19:30']
+        ['toiletteGestuetzt', 3, 6, '18:45'], ['ehefrauRufen', 4, 6.4, '19:00'], ['erbrechen', 5, 4.8, '19:20'],
+        ['bettLiegen', 6, 5, '19:30'], ['traum', 7, 6, '20:00']
       ]
     }
   }
