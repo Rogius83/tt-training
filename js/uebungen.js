@@ -2565,5 +2565,56 @@ window.TT_UEBUNGEN = [
     ],
     skizze: null,
     animation: { bewegung: [['gehen', 0], ['wade', 1, 3], ['oberschenkelVorn', 2, 3], ['oberschenkelHinten', 3, 3], ['hueftbeuger', 4, 3], ['schulter', 5, 3], ['unterarm', 6, 3]] }
+  },
+  {
+    id: 'spass-weihnachtsfeier',
+    titel: 'Weihnachtsfeier-Training',
+    kurz: 'Spaßprogramm für die Weihnachtsfeier ab 18 Uhr: vom Bier-Aufwärmen über die Aufstellung für die Rückrunde bis zu Dart und Bierpong. Mit Uhrzeiten.',
+    technik: ['Spaß'],
+    seite: [],
+    ziel: ['Spaß'],
+    niveau: 'Anfänger',
+    form: 'Gruppe',
+    dauer: 180,
+    material: 'Kasten Bier, Flaschenöffner, Pizza, Dartscheibe, Becher und Tischtennisbälle für Bierpong, ein Weihnachtsmann',
+    schluesselwoerter: ['weihnachtsfeier', 'weihnachten', 'feier', 'party', 'spass', 'bier', 'pizza', 'dart', 'bierpong', 'weihnachtsmann'],
+    ablauf: [
+      '18:00 Uhr – Aufwärmen: Armheben mit der Flasche (Bier-Curls), damit das erste Bier sicher am Mund ankommt.',
+      '18:05 Uhr – Flaschenöffner-Training: Kronkorken mit Öffner, Feuerzeug oder Tischkante lösen.',
+      '18:10 Uhr – Erste Trinkpause: Bier auf, anstoßen, Prost!',
+      'Ab 18:20 Uhr alle 10 Minuten: neue Flasche Bier holen.',
+      '18:30 Uhr – Konzentrationsübung: Mannschaftsaufstellungen für die Rückrunde besprechen.',
+      'Ab 18:40 Uhr alle 30 Minuten: Toilettengang einplanen (18:40, 19:10, 19:40, 20:10, 20:40).',
+      '19:00 Uhr – Der Weihnachtsmann kommt!',
+      '19:50 Uhr – Bauchübungen, damit die Pizza reinpasst.',
+      '20:00 Uhr – Pizza essen.',
+      '20:30 Uhr – Armübungen: Bierkasten stemmen als Vorbereitung auf Dart und Bierpong.',
+      '20:45 Uhr – Dart und Bierpong.'
+    ],
+    achten: [
+      'Wer fährt, nimmt Wasser oder Malzbier. Die Übungen funktionieren genauso.',
+      'Toilettengänge rechtzeitig einplanen, nicht erst kurz vor dem Dartwurf.',
+      'Beim Bierpong mit Tischtennisbällen ist Spin erlaubt. Topspin wird bewundert.'
+    ],
+    fehler: [
+      'Die Aufstellung nach dem fünften Bier festlegen: Am nächsten Morgen weiß es keiner mehr.',
+      'Die Pizza vor den Bauchübungen essen.',
+      'Bierpong vor Dart spielen: Die Wand leidet.'
+    ],
+    varianten: [
+      'Alkoholfrei: dieselben Übungen mit Apfelschorle.',
+      'Für Leistungsspieler: Bierpong nur mit der Rückhand.',
+      'Wichteln statt Weihnachtsmann.'
+    ],
+    skizze: null,
+    animation: {
+      bier: '18:10',
+      bewegung: [
+        ['bierCurls', 0, 4.2, '18:00'], ['flascheOeffnen', 1, 4.8, '18:05'], ['trinken', 2, 4.8, '18:10'],
+        ['bierHolen', 3, 4.5, '18:20'], ['konzentration', 4, 8, '18:30'], ['klo', 5, 4.2, '18:40'],
+        ['weihnachtsmann', 6, 5.6, '19:00'], ['bauch', 7, 4.8, '19:50'], ['pizza', 8, 6.6, '20:00'],
+        ['kastenHeben', 9, 3.6, '20:30'], ['dart', 10, 4.8, '20:45'], ['bierpong', 10, 6, '20:50']
+      ]
+    }
   }
 ];

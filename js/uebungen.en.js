@@ -1698,6 +1698,51 @@ window.TT_UEBERSETZUNG.en = {
         "Roll out the calves and thighs with a foam roller."
       ],
       schluesselwoerter: ["cool-down", "cool down", "cooldown", "jogging", "stretching", "stretch", "recovery", "regeneration", "end of session", "foam roller"]
+    },
+    "spass-weihnachtsfeier": {
+      "titel": "Christmas party training",
+      "kurz": "Fun programme for the Christmas party from 6 pm: from the beer warm-up and the line-up for the second half of the season to darts and beer pong. With times.",
+      "material": "Crate of beer, bottle opener, pizza, dartboard, cups and table tennis balls for beer pong, one Father Christmas",
+      "ablauf": [
+        "6:00 pm – Warm-up: arm raises with the bottle (beer curls), so the first beer safely reaches your mouth.",
+        "6:05 pm – Bottle-opener training: pop the cap with an opener, a lighter or the edge of the table.",
+        "6:10 pm – First drinks break: open the beer, clink bottles, cheers!",
+        "From 6:20 pm every 10 minutes: fetch a new bottle of beer.",
+        "6:30 pm – Concentration drill: discuss the team line-ups for the second half of the season.",
+        "From 6:40 pm every 30 minutes: plan a toilet break (6:40, 7:10, 7:40, 8:10, 8:40).",
+        "7:00 pm – Father Christmas arrives!",
+        "7:50 pm – Core exercises, so the pizza fits in.",
+        "8:00 pm – Eat pizza.",
+        "8:30 pm – Arm exercises: lift the beer crate to get ready for darts and beer pong.",
+        "8:45 pm – Darts and beer pong."
+      ],
+      "achten": [
+        "Whoever is driving drinks water or alcohol-free beer. The exercises work just as well.",
+        "Plan toilet breaks in good time, not just before your dart throw.",
+        "Spin is allowed in beer pong with table tennis balls. Topspin earns admiration."
+      ],
+      "fehler": [
+        "Fixing the line-up after the fifth beer: nobody remembers it the next morning.",
+        "Eating the pizza before the core exercises.",
+        "Playing beer pong before darts: the wall suffers."
+      ],
+      "varianten": [
+        "Alcohol-free: the same exercises with apple spritzer.",
+        "For advanced players: beer pong with the backhand only.",
+        "Secret Santa instead of Father Christmas."
+      ],
+      "schluesselwoerter": [
+        "christmas party",
+        "christmas",
+        "party",
+        "fun",
+        "beer",
+        "pizza",
+        "darts",
+        "beer pong",
+        "santa",
+        "father christmas"
+      ]
     }
   }
 };

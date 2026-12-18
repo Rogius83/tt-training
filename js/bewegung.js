@@ -252,6 +252,293 @@
     return 0;
   }
 
+  // ───────── Weihnachtsfeier: Bewegungen mit Requisiten ─────────
+  // deko: Name aus DEKO unten; wird in jedem Bild neu gezeichnet (D.hinten hinter, D.vorn vor der Figur).
+
+  function dreieck(p) { return weich(p < 0.5 ? p * 2 : 2 - p * 2); }
+  function heben(p, auf, ab) {
+    // 0 → 1 bis auf, halten bis ab, zurück bis 1
+    if (p < auf) return weich(p / auf);
+    if (p < ab) return 1;
+    return weich((1 - p) / (1 - ab));
+  }
+  function stueck(p, von, bis) { return Math.max(0, Math.min(1, (p - von) / (bis - von))); }
+
+  BEWEGUNGEN.bierCurls = {
+    ansicht: 'seite', zyklus: 1.4, deko: 'curls', pose: function (p) {
+      var s1 = dreieck(p), s2 = dreieck((p + 0.5) % 1);
+      return mit(STEHEN, { t1: 6, t2: -6, a1: 8 + 6 * s1, e1: 10 + 130 * s1, a2: -2 + 6 * s2, e2: 10 + 130 * s2 });
+    }
+  };
+  BEWEGUNGEN.flascheOeffnen = {
+    ansicht: 'seite', zyklus: 1.6, deko: 'oeffnen', pose: function (p) {
+      var hebel = Math.sin(Math.PI * stueck(p, 0.3, 0.6));
+      return mit(STEHEN, { a1: 30, e1: 75, a2: 46, e2: 62 + 30 * hebel, rumpf: 4 + 3 * hebel });
+    }
+  };
+  BEWEGUNGEN.trinken = {
+    ansicht: 'seite', zyklus: 2.4, deko: 'trinken', pose: function (p) {
+      var h = heben(p, 0.3, 0.72);
+      return mit(STEHEN, { a1: 20 + 80 * h, e1: 50 + 50 * h, a2: -4, e2: 20, kopf: -16 * h, rumpf: -3 * h });
+    }
+  };
+  BEWEGUNGEN.bierHolen = { ansicht: 'seite', zyklus: 0.9, wandern: 36, deko: 'holen', pose: lauf(GEHEN) };
+  BEWEGUNGEN.konzentration = {
+    ansicht: 'seite', zyklus: 2, deko: 'tafel', pose: function (p) {
+      return mit(STEHEN, { x: -34, a1: 25, e1: 160, a2: 14, e2: 70, rumpf: 3 + 2 * welle(p), kopf: 6 + 4 * welle(p) });
+    }
+  };
+  BEWEGUNGEN.klo = {
+    ansicht: 'vorn', zyklus: 0.6, deko: 'klo', pose: function (p) {
+      var s = welle(p);
+      return mit(VORN, { x: -22, bL: -2, bR: -2, kL: 3, kR: 3, beuge: 0.25, aL: 8, aR: 8, eL: -40, eR: -40,
+        huefte: 2.5 * s, rumpf: -3 * s, y: 3 * Math.abs(s) });
+    }
+  };
+  BEWEGUNGEN.weihnachtsmann = {
+    ansicht: 'vorn', zyklus: 0.7, deko: 'santa', pose: function (p) {
+      var s = Math.sin(Math.PI * p);
+      return mit(VORN, { x: -38, aL: 150 + 15 * s, aR: 150 + 15 * s, eL: 10, eR: 10, bL: 6 + 6 * s, bR: 6 + 6 * s, y: 7 * s });
+    }
+  };
+  BEWEGUNGEN.bauch = {
+    ansicht: 'seite', zyklus: 1.6, deko: 'bauch', pose: function (p) {
+      var s = welle(p);
+      return mit(STEHEN, { x: -6, a1: 30 + 4 * s, e1: 62, a2: 26 + 4 * s, e2: 66, rumpf: -3 * s });
+    }
+  };
+  BEWEGUNGEN.pizza = {
+    ansicht: 'seite', zyklus: 2.2, deko: 'pizza', pose: function (p) {
+      var h = heben(p, 0.3, 0.7);
+      return mit(STEHEN, { x: -26, a1: 22 + 58 * h, e1: 40 + 70 * h, a2: -4, e2: 20, rumpf: 4 + 6 * (1 - h) });
+    }
+  };
+  BEWEGUNGEN.kastenHeben = {
+    ansicht: 'vorn', zyklus: 1.8, deko: 'kasten', pose: function (p) {
+      var s = dreieck(p);
+      return mit(VORN, { aL: 18 + 150 * s, aR: 18 + 150 * s, eL: -28 * (1 - s), eR: -28 * (1 - s), bL: 10, bR: 10, beuge: 0.2 * (1 - s) });
+    }
+  };
+  BEWEGUNGEN.dart = {
+    ansicht: 'seite', zyklus: 1.6, deko: 'dart', pose: function (p) {
+      var wurf = weich(stueck(p, 0.4, 0.5));
+      return mit(STEHEN, { x: -44, t1: 14, k1: 6, t2: -10, k2: 4, a1: 95, e1: 105 - 90 * wurf, a2: 20, e2: 30, rumpf: 4 + 6 * wurf });
+    }
+  };
+  BEWEGUNGEN.bierpong = {
+    ansicht: 'seite', zyklus: 2, deko: 'pong', pose: function (p) {
+      var wurf = weich(stueck(p, 0.25, 0.42));
+      return mit(STEHEN, { x: -50, a1: 25 + 70 * wurf, e1: 70 - 40 * wurf, a2: 10, e2: 30, rumpf: 6 });
+    }
+  };
+
+  // Flasche, Hand in der Mitte; winkel 0 = Hals nach oben (Grad, im Uhrzeigersinn)
+  function flasche(g, pkt, winkel, o) {
+    o = o || {};
+    var f = el('g', { transform: 'translate(' + r(pkt.x) + ' ' + r(pkt.y) + ') rotate(' + r(winkel || 0) + ')' }, g);
+    el('path', { d: 'M-3.2 7 L-3.2 -4 Q-3.2 -7 -1.4 -9 L-1.4 -14 L1.4 -14 L1.4 -9 Q3.2 -7 3.2 -4 L3.2 7 Z',
+      fill: o.leer ? 'rgba(180,140,80,.35)' : '#8a5a19', stroke: '#c79a4a', 'stroke-width': 0.6 }, f);
+    el('rect', { x: -3.2, y: -2, width: 6.4, height: 4.5, fill: '#f1f3f5' }, f);
+    if (o.deckel !== false) el('rect', { x: -1.8, y: -15.6, width: 3.6, height: 1.8, rx: 0.5, fill: '#ffd43b' }, f);
+    return f;
+  }
+
+  function schrift(g, x, y, s, o) {
+    o = o || {};
+    var e = el('text', { x: r(x), y: r(y), 'text-anchor': o.anker || 'middle', 'font-size': o.groesse || 11, 'font-weight': 700,
+      fill: o.farbe || '#fff', opacity: o.opacity == null ? 1 : o.opacity }, g);
+    e.textContent = s;
+    return e;
+  }
+
+  function blase(g, x, y, s, o) {
+    o = o || {};
+    var b = s.length * (o.groesse || 10) * 0.55 + 12;
+    var gg = el('g', { opacity: o.opacity == null ? 1 : o.opacity }, g);
+    el('rect', { x: r(x - b / 2), y: r(y - 12), width: r(b), height: 17, rx: 8, fill: '#fff' }, gg);
+    el('path', { d: 'M' + r(x + (o.spitze || -8)) + ' ' + r(y + 5) + ' l-4 7 l9 -7 Z', fill: '#fff' }, gg);
+    schrift(gg, x, y + 1, s, { farbe: '#1b1f24', groesse: o.groesse || 10 });
+  }
+
+  function bierkasten(g, x, y, b) {
+    b = b || 30;
+    for (var i = 0; i < 5; i++) el('rect', { x: r(x + 3 + i * (b - 6) / 4 - 1.2), y: y - 5, width: 2.4, height: 6, fill: '#8a5a19' }, g);
+    el('rect', { x: x, y: y, width: b, height: 16, rx: 2, fill: '#c92a2a' }, g);
+    el('rect', { x: x + b / 2 - 5, y: y + 3, width: 10, height: 3.5, rx: 1.7, fill: '#7a1c1c' }, g);
+  }
+
+  function tischSeite(g, x1, x2, y) {
+    el('rect', { x: x1, y: y, width: x2 - x1, height: 4, fill: '#1f5fa8' }, g);
+    el('line', { x1: x1 + 6, y1: y + 4, x2: x1 + 6, y2: BODEN, stroke: '#46505c', 'stroke-width': 3 }, g);
+    el('line', { x1: x2 - 6, y1: y + 4, x2: x2 - 6, y2: BODEN, stroke: '#46505c', 'stroke-width': 3 }, g);
+  }
+
+  var DEKO = {
+    curls: function (D, f) {
+      flasche(D.hinten, f.arm2[2], 0);
+      flasche(D.vorn, f.arm1[2], 0);
+    },
+    oeffnen: function (D, f, p) {
+      var h = f.arm1[2];
+      var auf = p > 0.6;
+      flasche(D.vorn, h, 0, { deckel: !auf });
+      var hebel = Math.sin(Math.PI * stueck(p, 0.3, 0.6));
+      el('rect', { x: r(h.x - 1), y: r(h.y - 17), width: 12, height: 3, rx: 1.5, fill: '#adb5bd',
+        transform: 'rotate(' + r(-25 * hebel) + ' ' + r(h.x) + ' ' + r(h.y - 15.5) + ')' }, D.vorn);
+      if (auf) {
+        var q = stueck(p, 0.6, 0.95);
+        el('rect', { x: r(h.x - 1.8 + 30 * q), y: r(h.y - 16 - 50 * q + 55 * q * q), width: 3.6, height: 1.8, fill: '#ffd43b',
+          transform: 'rotate(' + r(720 * q) + ' ' + r(h.x + 30 * q) + ' ' + r(h.y - 15 - 50 * q + 55 * q * q) + ')' }, D.vorn);
+        schrift(D.vorn, h.x + 26, h.y - 34, D.t('feierPlopp'), { groesse: 12, farbe: '#ffd43b', opacity: 1 - q * 0.6 });
+      }
+    },
+    trinken: function (D, f, p) {
+      var h = heben(p, 0.3, 0.72);
+      flasche(D.vorn, f.arm1[2], -130 * h, { deckel: false });
+      if (p < 0.3) blase(D.vorn, f.kopf.x + 30, f.kopf.y - 16, D.t('feierProst'), { opacity: 1 - p / 0.3 * 0.3 });
+    },
+    holen: function (D, f, p, n, lokal, st) {
+      var kx = 214 - lokal * 44;
+      var neu = kx < f.arm1[2].x - 10;
+      flasche(D.vorn, f.arm1[2], 0, { leer: !neu, deckel: neu });
+      bierkasten(D.hinten, kx, BODEN - 16, 30);
+      if (neu && kx > -40) blase(D.vorn, f.kopf.x + 22, f.kopf.y - 18, D.t('feierNachschub'));
+    },
+    tafel: function (D, f, p, n) {
+      var g = D.hinten;
+      el('line', { x1: 120, y1: 100, x2: 112, y2: BODEN, stroke: '#868e96', 'stroke-width': 2.5 }, g);
+      el('line', { x1: 170, y1: 100, x2: 178, y2: BODEN, stroke: '#868e96', 'stroke-width': 2.5 }, g);
+      el('rect', { x: 104, y: 26, width: 82, height: 78, rx: 3, fill: '#f8f9fa', stroke: '#868e96', 'stroke-width': 2 }, g);
+      schrift(g, 145, 40, D.t('feierAufstellung'), { farbe: '#1b1f24', groesse: 10 });
+      var folgen = [['A', 'B', 'C', 'D'], ['B', 'A', 'C', 'D'], ['C', 'A', 'B', 'D'], ['B', 'C', 'A', 'D']];
+      var reihe = folgen[n % folgen.length];
+      var farben = { A: '#e8590c', B: '#1c7ed6', C: '#2f9e44', D: '#ae3ec9' };
+      reihe.forEach(function (name, i) {
+        var y = 54 + i * 13;
+        schrift(g, 116, y, (i + 1) + '.', { farbe: '#495057', groesse: 9 });
+        el('circle', { cx: 130, cy: y - 3, r: 4, fill: farben[name] }, g);
+        el('line', { x1: 138, y1: y - 3, x2: 138 + 30 + 8 * ((name.charCodeAt(0) * 7) % 3), y2: y - 3, stroke: '#adb5bd', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g);
+      });
+      var zeichen = n % folgen.length === folgen.length - 1 && p > 0.5 ? '!' : '?';
+      el('circle', { cx: r(f.kopf.x + 14), cy: r(f.kopf.y - 22), r: 9, fill: '#fff', opacity: 0.9 }, D.vorn);
+      el('circle', { cx: r(f.kopf.x + 7), cy: r(f.kopf.y - 11), r: 2.5, fill: '#fff', opacity: 0.9 }, D.vorn);
+      schrift(D.vorn, f.kopf.x + 14, f.kopf.y - 18, zeichen, { farbe: '#1b1f24', groesse: 12 });
+    },
+    klo: function (D, f, p, n, lokal, st) {
+      var g = D.hinten, frei = lokal > st.dauer - 1.3;
+      el('rect', { x: 134, y: 50, width: 46, height: BODEN - 50, rx: 2, fill: '#6b4f3a', stroke: '#3d2c1f', 'stroke-width': 2 }, g);
+      el('circle', { cx: 141, cy: 104, r: 2.4, fill: '#ced4da' }, g);
+      el('rect', { x: 145, y: 60, width: 24, height: 16, rx: 3, fill: '#f8f9fa' }, g);
+      schrift(g, 157, 72, D.t('feierWC'), { farbe: '#1b1f24', groesse: 11 });
+      el('rect', { x: 140, y: 84, width: 34, height: 11, rx: 5.5, fill: frei ? '#2f9e44' : '#e03131' }, g);
+      schrift(g, 157, 92.5, D.t(frei ? 'feierFrei' : 'feierBesetzt'), { groesse: 7 });
+    },
+    santa: function (D, f, p, n, lokal) {
+      var ein = Math.min(1, lokal / 1.6);
+      var sx = 236 - 86 * weich(ein);
+      var geht = ein < 1;
+      var bob = geht ? Math.abs(Math.sin(lokal * 7)) * 2 : 0;
+      var g = el('g', { transform: 'translate(' + r(sx) + ' ' + r(-bob) + ')' }, D.hinten);
+      el('circle', { cx: 15, cy: BODEN - 46, r: 15, fill: '#8d6e63' }, g);                   // Sack
+      el('rect', { x: -10, y: BODEN - 14, width: 8, height: 14, rx: 2, fill: '#212529' }, g); // Stiefel
+      el('rect', { x: 2, y: BODEN - 14, width: 8, height: 14, rx: 2, fill: '#212529' }, g);
+      el('ellipse', { cx: 0, cy: BODEN - 34, rx: 15, ry: 22, fill: '#e03131' }, g);           // Mantel
+      el('rect', { x: -15, y: BODEN - 32, width: 30, height: 4, fill: '#212529' }, g);         // Gürtel
+      el('rect', { x: -3, y: BODEN - 33, width: 6, height: 6, fill: '#ffd43b' }, g);
+      el('circle', { cx: 0, cy: BODEN - 64, r: 8, fill: '#f1c27d' }, g);                       // Gesicht
+      el('path', { d: 'M-9 ' + (BODEN - 62) + ' Q0 ' + (BODEN - 38) + ' 9 ' + (BODEN - 62) + ' Q0 ' + (BODEN - 55) + ' -9 ' + (BODEN - 62) + ' Z', fill: '#f8f9fa' }, g); // Bart
+      el('circle', { cx: -3, cy: BODEN - 66, r: 1.2, fill: '#212529' }, g);
+      el('circle', { cx: 3, cy: BODEN - 66, r: 1.2, fill: '#212529' }, g);
+      el('path', { d: 'M-9 ' + (BODEN - 70) + ' L12 ' + (BODEN - 86) + ' L9 ' + (BODEN - 70) + ' Z', fill: '#e03131' }, g); // Mütze
+      el('rect', { x: -10, y: BODEN - 72, width: 20, height: 4, rx: 2, fill: '#f8f9fa' }, g);
+      el('circle', { cx: 12, cy: BODEN - 86, r: 3, fill: '#f8f9fa' }, g);
+      if (!geht) blase(D.vorn, sx - 6, BODEN - 98, D.t('feierHoho'), { opacity: p < 0.6 ? 1 : 0.55, spitze: 6 });
+    },
+    bauch: function (D, f, p, n, lokal, st) {
+      var huefte = f.rumpf[0], schulter = f.rumpf[1];
+      var mx = huefte.x + 0.38 * (schulter.x - huefte.x), my = huefte.y + 0.38 * (schulter.y - huefte.y);
+      var wachs = Math.min(1, lokal / st.dauer);
+      var rb = 4 + 5 * wachs + 1.2 * welle(p);
+      el('ellipse', { cx: r(mx + rb * 0.7), cy: r(my), rx: r(rb), ry: r(rb * 1.25), fill: FARBE.nah }, D.hinten);
+      var g = D.vorn;
+      schrift(g, 100, 36, D.t('feierPizzaPlatz'), { groesse: 9 });
+      el('rect', { x: 50, y: 40, width: 100, height: 7, rx: 3.5, fill: '#46505c' }, g);
+      el('rect', { x: 50, y: 40, width: r(100 * wachs), height: 7, rx: 3.5, fill: '#ffd43b' }, g);
+      schrift(g, 155, 46.5, Math.round(100 * wachs) + '%', { anker: 'start', groesse: 9 });
+    },
+    pizza: function (D, f, p, n) {
+      var g = D.hinten;
+      tischSeite(g, 112, 190, 104);
+      var cx = 152, cy = 100, rx = 26, ry = 6.5;
+      var genommen = n % 8 + (p > 0.12 ? 1 : 0);
+      var rest = 8 - genommen;
+      el('ellipse', { cx: cx, cy: cy + 1.5, rx: rx + 3, ry: ry + 1.5, fill: '#dee2e6' }, g); // Teller
+      for (var k = 0; k < rest; k++) {
+        var a1 = rad(k * 45), a2 = rad((k + 1) * 45);
+        el('path', { d: 'M' + cx + ' ' + cy + ' L' + r(cx + rx * Math.cos(a1)) + ' ' + r(cy + ry * Math.sin(a1)) +
+          ' A' + rx + ' ' + ry + ' 0 0 1 ' + r(cx + rx * Math.cos(a2)) + ' ' + r(cy + ry * Math.sin(a2)) + ' Z',
+          fill: '#ffd166', stroke: '#e09f3e', 'stroke-width': 1 }, g);
+      }
+      if (p > 0.12 && p < 0.92) {
+        var h = f.arm1[2];
+        var s = el('g', { transform: 'translate(' + r(h.x) + ' ' + r(h.y) + ') rotate(' + r(-30 * heben(p, 0.3, 0.7)) + ')' }, D.vorn);
+        el('path', { d: 'M-2 -4 L-14 -1 L-2 4 Z', fill: '#ffd166', stroke: '#e09f3e', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, s);
+        el('circle', { cx: -6, cy: 0, r: 1.3, fill: '#c92a2a' }, s);
+      }
+      if (p > 0.45 && p < 0.75) blase(D.vorn, f.kopf.x + 4, f.kopf.y - 22, D.t('feierLecker'), { spitze: -6 });
+    },
+    kasten: function (D, f) {
+      var h1 = f.arm1[2], h2 = f.arm2[2];
+      var mx = (h1.x + h2.x) / 2, y = Math.min(h1.y, h2.y);
+      bierkasten(D.vorn, mx - 20, y - 6, 40);
+    },
+    dart: function (D, f, p, n) {
+      var g = D.hinten, bx = 176, by = 66;
+      el('rect', { x: 192, y: 10, width: 8, height: BODEN - 10, fill: '#46505c' }, g);
+      [[15, '#212529'], [12, '#f1f3f5'], [9, '#2f9e44'], [6, '#e03131'], [2.5, '#2f9e44']].forEach(function (k) {
+        el('ellipse', { cx: bx + 12, cy: by, rx: k[0] * 0.35, ry: k[0], fill: k[1] }, g);
+      });
+      var ziele = [[0, 0], [0, -6], [0, 5]];
+      function pfeil(x, y, w) {
+        var e = el('g', { transform: 'translate(' + r(x) + ' ' + r(y) + ') rotate(' + r(w) + ')' }, D.vorn);
+        el('line', { x1: -12, y1: 0, x2: 0, y2: 0, stroke: '#ced4da', 'stroke-width': 1.6 }, e);
+        el('path', { d: 'M-12 0 l-3 -3 l0 6 Z', fill: '#e8590c' }, e);
+      }
+      var anzahl = n % 3; // schon steckende Pfeile
+      for (var i = 0; i < anzahl; i++) pfeil(bx + 10, by + ziele[i][1], 0);
+      var h = f.arm1[2], z = ziele[anzahl];
+      if (p < 0.47) pfeil(h.x + 8, h.y - 2, -10);
+      else {
+        var q = stueck(p, 0.47, 0.62);
+        var x = h.x + 8 + (bx + 10 - h.x - 8) * q, y = (h.y - 2) + (by + z[1] - h.y + 2) * q - 14 * Math.sin(Math.PI * q);
+        pfeil(x, y, (q < 1 ? -10 + 20 * q : 0));
+      }
+      if (anzahl === 2 && p > 0.65) blase(D.vorn, 140, 22, '180!', { groesse: 12, spitze: 10 });
+    },
+    pong: function (D, f, p, n) {
+      var g = D.hinten, ty = 106;
+      tischSeite(g, 84, 192, ty);
+      el('line', { x1: 138, y1: ty - 8, x2: 138, y2: ty, stroke: '#e9eef5', 'stroke-width': 2 }, g);
+      var becher = [156, 168, 180];
+      var ziel = n % 3;
+      becher.forEach(function (x, i) {
+        var weg = i < ziel || (i === ziel && p > 0.85);
+        el('path', { d: 'M' + (x - 5) + ' ' + (ty - 13) + ' L' + (x + 5) + ' ' + (ty - 13) + ' L' + (x + 3.5) + ' ' + ty + ' L' + (x - 3.5) + ' ' + ty + ' Z',
+          fill: '#e03131', opacity: weg ? 0.25 : 1 }, g);
+        el('rect', { x: x - 5.5, y: ty - 14, width: 11, height: 2, fill: '#f8f9fa', opacity: weg ? 0.25 : 1 }, g);
+      });
+      var h = f.arm1[2], zx = becher[ziel], zy = ty - 15;
+      var ball;
+      if (p < 0.4) ball = { x: h.x + 2, y: h.y - 3 };
+      else if (p < 0.82) {
+        var q = stueck(p, 0.4, 0.82);
+        ball = { x: h.x + (zx - h.x) * q, y: h.y - 3 + (zy - h.y + 3) * q - 70 * Math.sin(Math.PI * q) * (1 - 0.15 * q) };
+      }
+      if (ball) el('circle', { cx: r(ball.x), cy: r(ball.y), r: 2.4, fill: '#fff' }, D.vorn);
+      if (p > 0.82) blase(D.vorn, zx - 10, zy - 20, D.t('feierTreffer'), { spitze: 6 });
+    }
+  };
+
   // ───────── Figur zeichnen ─────────
 
   function seitPunkte(pose, mitteX) {
@@ -407,7 +694,27 @@
     bText.textContent = 'B';
 
     var seil = el('path', { fill: 'none', stroke: '#e9ecef', 'stroke-width': 1.6, opacity: 0 }, svg);
+    var D = { hinten: el('g', {}, svg), vorn: null, t: t };
     var figur = baueFigur(svg);
+    D.vorn = el('g', {}, svg);
+
+    // Uhrzeit der Station (optional, 4. Element) und Bierzähler
+    var mitUhr = stationen.some(function (s) { return s[3]; });
+    var uhrText = null, bierText = null;
+    if (mitUhr) {
+      var uhr = el('g', {}, svg);
+      el('rect', { x: 6, y: 6, width: 56, height: 18, rx: 9, fill: '#1b1f24', opacity: 0.85 }, uhr);
+      el('circle', { cx: 16, cy: 15, r: 5.5, fill: 'none', stroke: '#ffd43b', 'stroke-width': 1.4 }, uhr);
+      el('path', { d: 'M16 11.5 L16 15 L18.5 16.5', fill: 'none', stroke: '#ffd43b', 'stroke-width': 1.3, 'stroke-linecap': 'round' }, uhr);
+      uhrText = schrift(uhr, 25, 19.5, '', { anker: 'start', groesse: 11 });
+      if (u.animation && u.animation.bier) {
+        var bz = el('g', {}, svg);
+        el('rect', { x: 150, y: 6, width: 44, height: 18, rx: 9, fill: '#1b1f24', opacity: 0.85 }, bz);
+        flasche(bz, { x: 161, y: 15 }, 0, { deckel: false }).setAttribute('transform', 'translate(161 15.5) scale(.62)');
+        bierText = schrift(bz, 169, 19.5, '', { anker: 'start', groesse: 11 });
+      }
+    }
+    function minuten(hhmm) { var m = /^(\d+):(\d+)$/.exec(hhmm || ''); return m ? +m[1] * 60 + +m[2] : null; }
     ziel.appendChild(svg);
 
     // Zeitplan
@@ -415,7 +722,7 @@
     var plan = stationen.map(function (s) {
       var b = BEWEGUNGEN[s[0]];
       if (!b) throw new Error(u.id + ': unbekannte Bewegung ' + s[0]);
-      var st = { bew: b, zeile: s[1], start: zeit, dauer: s[2] || 4 };
+      var st = { bew: b, zeile: s[1], start: zeit, dauer: s[2] || 4, uhr: s[3] || '' };
       zeit += st.dauer;
       return st;
     });
@@ -433,13 +740,17 @@
       var k = 0;
       for (var i = plan.length - 1; i >= 0; i--) if (plan[i].start <= zm + 1e-9) { k = i; break; }
       var st = plan[k], b = st.bew;
-      var lokal = zm - st.start;
+      var lokal = Math.max(0, zm - st.start);
       var n = Math.floor(lokal / b.zyklus);
       var p = lokal / b.zyklus - n;
       var pose = b.pose(p, n);
       if (b.x) pose.x = (pose.x || 0) + b.x(p, n);
       var teile = b.ansicht === 'vorn' ? vornPunkte(pose, 100) : seitPunkte(pose, 92);
       zeichneFigur(figur, teile, b.ansicht);
+
+      D.hinten.textContent = '';
+      D.vorn.textContent = '';
+      if (b.deko) DEKO[b.deko](D, teile, p, n, lokal, st);
 
       // Boden bewegt sich beim Laufen
       var versatz = b.wandern ? A.mod(-(lokal / b.zyklus) * b.wandern, 18) : 0;
@@ -479,6 +790,12 @@
 
       if (k !== letzte) {
         letzte = k;
+        if (uhrText) uhrText.textContent = st.uhr;
+        if (bierText) {
+          // erstes Bier um 18:10, danach alle 10 Minuten eins
+          var m = minuten(st.uhr), start = minuten(u.animation.bier);
+          bierText.textContent = '×' + (m == null || m < start ? 0 : Math.floor((m - start) / 10) + 1);
+        }
         text.innerHTML = '<span class="nr" style="background:' + FARBE.nah + '">' + (st.zeile + 1) + '</span>' +
           '<span>' + A.escHtml(ablauf[st.zeile] || '') + '</span>';
         if (opt.onZeile) opt.onZeile(st.zeile);

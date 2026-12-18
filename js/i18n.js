@@ -61,6 +61,7 @@
       tempo: 'Tempo', langsam: 'langsam', normal: 'normal', spieltempo: 'Spieltempo',
       animAria: 'Animation: {t}', spieltZurueck: 'spielt zurück', schatten: 'Schattenschlag', aufschlag: 'Aufschlag',
       lage_wrh: 'weit in der RH-Ecke', lage_rh: 'auf der RH-Seite', lage_mi: 'in der Mitte', lage_vh: 'auf der VH-Seite', lage_wvh: 'weit auf der VH-Seite',
+      feierPlopp: 'Plopp!', feierProst: 'Prost!', feierNachschub: 'Nachschub!', feierAufstellung: 'Rückrunde', feierWC: 'WC', feierBesetzt: 'besetzt', feierFrei: 'frei', feierHoho: 'Ho ho ho!', feierPizzaPlatz: 'Platz für Pizza', feierTreffer: 'Treffer!', feierLecker: 'Lecker!',
       VH: 'VH', RH: 'RH'
     },
     en: {
@@ -109,6 +110,7 @@
       tempo: 'Speed', langsam: 'slow', normal: 'normal', spieltempo: 'match speed',
       animAria: 'Animation: {t}', spieltZurueck: 'plays the ball back', schatten: 'Shadow stroke', aufschlag: 'serve',
       lage_wrh: 'wide in the BH corner', lage_rh: 'on the BH side', lage_mi: 'in the middle', lage_vh: 'on the FH side', lage_wvh: 'wide on the FH side',
+      feierPlopp: 'Pop!', feierProst: 'Cheers!', feierNachschub: 'Refill!', feierAufstellung: '2nd half', feierWC: 'WC', feierBesetzt: 'occupied', feierFrei: 'free', feierHoho: 'Ho ho ho!', feierPizzaPlatz: 'Room for pizza', feierTreffer: 'Hit!', feierLecker: 'Yummy!',
       VH: 'FH', RH: 'BH'
     },
     ru: {
@@ -157,6 +159,7 @@
       tempo: 'Темп', langsam: 'медленно', normal: 'обычно', spieltempo: 'игровой',
       animAria: 'Анимация: {t}', spieltZurueck: 'возвращает мяч', schatten: 'Имитация удара', aufschlag: 'подача',
       lage_wrh: 'далеко в левом углу', lage_rh: 'слева', lage_mi: 'в центре', lage_vh: 'справа', lage_wvh: 'далеко справа',
+      feierPlopp: 'Чпок!', feierProst: 'За нас!', feierNachschub: 'Ещё одну!', feierAufstellung: '2-й круг', feierWC: 'WC', feierBesetzt: 'занято', feierFrei: 'свободно', feierHoho: 'Хо-хо-хо!', feierPizzaPlatz: 'Место для пиццы', feierTreffer: 'Попал!', feierLecker: 'Вкусно!',
       VH: 'Сп', RH: 'Сл'
     }
   };
@@ -172,7 +175,7 @@
       'Konstanz': 'Consistency', 'Platzierung': 'Placement', 'Technik': 'Technique', 'Kondition': 'Fitness', 'Wettkampf': 'Match play',
       'Anfänger': 'Beginner', 'Fortgeschritten': 'Intermediate', 'Leistung': 'Advanced',
       'Partner': 'Partner', 'Balleimer': 'Multiball', 'Gruppe': 'Group', 'Solo': 'Solo', 'Roboter': 'Robot',
-      'Trainer': 'Coach', 'Noppenspieler': 'Long-pips player', 'Laufen': 'Running', 'Allein': 'Alone'
+      'Spaß': 'Fun', 'Trainer': 'Coach', 'Noppenspieler': 'Long-pips player', 'Laufen': 'Running', 'Allein': 'Alone'
     },
     ru: {
       'Aufwärmen': 'Разминка', 'Dehnen': 'Растяжка', 'Abwärmen': 'Заминка', 'Aufschlag': 'Подача', 'Rückschlag': 'Приём подачи',
@@ -183,7 +186,7 @@
       'Konstanz': 'Стабильность', 'Platzierung': 'Точность', 'Technik': 'Техника', 'Kondition': 'Физподготовка', 'Wettkampf': 'Соревнование',
       'Anfänger': 'Начинающие', 'Fortgeschritten': 'Средний уровень', 'Leistung': 'Продвинутые',
       'Partner': 'Партнёр', 'Balleimer': 'Многомячовка', 'Gruppe': 'Группа', 'Solo': 'Самостоятельно', 'Roboter': 'Робот',
-      'Trainer': 'Тренер', 'Noppenspieler': 'Игрок с длинными шипами', 'Laufen': 'Бег', 'Allein': 'В одиночку'
+      'Spaß': 'Веселье', 'Trainer': 'Тренер', 'Noppenspieler': 'Игрок с длинными шипами', 'Laufen': 'Бег', 'Allein': 'В одиночку'
     }
   };
 

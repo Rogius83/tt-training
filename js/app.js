@@ -10,7 +10,7 @@
   UEBUNGEN.forEach(function (u) { NACH_ID[u.id] = u; });
 
   var GRUPPEN = [
-    { dim: 'technik', titel: 'Schlag / Technik', werte: ['Aufwärmen', 'Dehnen', 'Abwärmen', 'Aufschlag', 'Rückschlag', 'Topspin', 'Eröffnung', 'Konter', 'Schupf', 'Block', 'Flip', 'Schuss', 'Abwehr', 'Ballonabwehr', 'Lange Noppen', 'Beinarbeit', 'Ballgefühl', 'Spielform'] },
+    { dim: 'technik', titel: 'Schlag / Technik', werte: ['Aufwärmen', 'Dehnen', 'Abwärmen', 'Aufschlag', 'Rückschlag', 'Topspin', 'Eröffnung', 'Konter', 'Schupf', 'Block', 'Flip', 'Schuss', 'Abwehr', 'Ballonabwehr', 'Lange Noppen', 'Beinarbeit', 'Ballgefühl', 'Spielform', 'Spaß'] },
     { dim: 'seite', titel: 'Seite', werte: ['Vorhand', 'Rückhand'] },
     { dim: 'ziel', titel: 'Ziel', werte: ['Angriff', 'Verteidigung', 'Spieleröffnung', 'Taktik', 'Beinarbeit', 'Reaktion', 'Konstanz', 'Platzierung', 'Technik', 'Kondition', 'Wettkampf'] },
     { dim: 'niveau', titel: 'Niveau', werte: ['Anfänger', 'Fortgeschritten', 'Leistung'] },
@@ -66,6 +66,13 @@
   }
 
   function ohneSkizze(u) {
+    if (alsListe(u.technik).indexOf('Spaß') !== -1) {
+      // Tannenbaum mit Stern für Spaß- und Feier-Übungen
+      return '<div class="ohne-skizze" role="img" aria-label="' + esc(W('Spaß')) + '"><svg viewBox="0 0 32 32" aria-hidden="true">' +
+        '<path d="M16 4 L24 14 H20 L26 22 H21 L28 29 H4 L11 22 H6 L12 14 H8 Z" fill="#2f9e44"/>' +
+        '<rect x="14" y="29" width="4" height="3" fill="#8d5524"/><circle cx="16" cy="4" r="2.6" fill="#ffd43b"/>' +
+        '<circle cx="13" cy="17" r="1.6" fill="#e03131"/><circle cx="19" cy="24" r="1.6" fill="#e03131"/><circle cx="11" cy="25" r="1.4" fill="#ffd43b"/></svg></div>';
+    }
     if (phase(u) !== 'haupt') {
       // Laufende Figur für Auf- und Abwärmen
       return '<div class="ohne-skizze" role="img" aria-label="' + esc(t('ohneTisch')) + '"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#74f0c1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
