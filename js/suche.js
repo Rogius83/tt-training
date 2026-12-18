@@ -59,7 +59,7 @@
   var KONZEPTE = [
     { name: 'Aufwärmen', staemme: ['warmup', 'разминк', 'размин', 'разогрев', 'aufwaerm', 'warm', 'einlauf', 'mobilis', 'einspielen'], tags: [t('technik', 'Aufwärmen')] },
     { name: 'Abwärmen', staemme: ['заминк', 'abwaerm', 'auslauf', 'cooldown', 'cool', 'regeneration'], tags: [t('technik', 'Abwärmen')] },
-    { name: 'Spaß', staemme: ['spass', 'fun', 'weihnacht', 'feier', 'party', 'christmas', 'xmas', 'bier', 'beer', 'pizza', 'dart', 'рождеств', 'новогод', 'праздн', 'вечеринк', 'весел', 'пиво', 'пива', 'пицц', 'дартс'], tags: [t('technik', 'Spaß')] },
+    { name: 'Spaß', staemme: ['spass', 'fun', 'weihnacht', 'feier', 'party', 'christmas', 'xmas', 'bier', 'beer', 'pizza', 'dart', 'рождеств', 'новогод', 'праздн', 'вечеринк', 'весел', 'пиво', 'пива', 'пицц', 'дартс', 'grippe', 'krank', 'erkält', 'flu', 'sick', 'грипп', 'болез', 'болен', 'простуд'], tags: [t('technik', 'Spaß')] },
     { name: 'Dehnen', staemme: ['растяж', 'растягив', 'dehn', 'stretch', 'beweglich'], tags: [t('technik', 'Dehnen')] },
     { name: 'Rückschlag', staemme: ['приема', 'aufschlagannahme', 'annahme', 'rueckschlag', 'return', 'receive'], tags: [t('technik', 'Rückschlag')] },
     { name: 'Aufschlag', staemme: ['serv', 'подач', 'aufschla', 'service', 'aufgabe'], tags: [t('technik', 'Aufschlag')] },

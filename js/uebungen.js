@@ -2627,5 +2627,48 @@ window.TT_UEBUNGEN = [
         ['mitternacht', 15, 4.8, '00:00'], ['linieGehen', 16, 6, '00:30'], ['tischeRollen', 17, 4.5, '01:00'], ['heimweg', 18, 5, '01:30']
       ]
     }
+  },
+  {
+    id: 'spass-grippeabend',
+    titel: 'Grippe-Abend (Ersatzprogramm)',
+    kurz: 'Spaßprogramm für alle, die wegen der Grippewelle absagen mussten: im Bett liegen, viel Wasser trinken, Tabletten nehmen und nach der Ehefrau rufen, damit sie Mutti anruft. Mit Uhrzeiten.',
+    technik: ['Spaß'],
+    seite: [],
+    ziel: ['Spaß'],
+    niveau: 'Anfänger',
+    form: 'Solo',
+    dauer: 90,
+    material: 'Bett, Decke, Kissen, Wasser und Glas, Tabletten aus der Apotheke, Fieberthermometer, Telefon (für Mutti)',
+    schluesselwoerter: ['grippe', 'grippewelle', 'krank', 'erkältung', 'bett', 'wasser', 'tabletten', 'ehefrau', 'mutti', 'absage', 'gute besserung', 'spass'],
+    ablauf: [
+      '18:00 Uhr – Ab ins Bett: Liegeübung unter der Decke, Fieberthermometer im Mund, zwischendurch niesen.',
+      '18:15 Uhr – Viel Wasser trinken: aufsetzen, Glas zum Mund, austrinken. Danach alle 15 Minuten ein neues Glas.',
+      '18:30 Uhr – Tabletten nehmen: Tablette in den Mund, mit einem großen Schluck Wasser runter.',
+      '19:00 Uhr – Nach der Ehefrau rufen, damit sie Mutti anruft. Mutti bringt Hühnersuppe.',
+      '19:30 Uhr – Wieder hinlegen und auskurieren, damit es zur Rückrunde wieder geht.'
+    ],
+    achten: [
+      'Tabletten nur nach Packungsbeilage oder nach Rat von Arztpraxis oder Apotheke nehmen.',
+      'Viel trinken heißt hier: Wasser oder Tee. Bier gibt es erst wieder zur Rückrunde.',
+      'Bei hohem Fieber oder Atemnot nicht auf Mutti warten, sondern die Arztpraxis oder den Bereitschaftsdienst (116 117) anrufen.'
+    ],
+    fehler: [
+      'Mit Fieber doch zur Weihnachtsfeier fahren und die halbe Mannschaft anstecken.',
+      'Selbst bei Mutti anrufen: Der Dienstweg läuft über die Ehefrau.',
+      'Die Tabletten mit Bier runterspülen.'
+    ],
+    varianten: [
+      'Mit Tee statt Wasser: Kamille oder Pfefferminz.',
+      'Für Ledige: direkt bei Mutti anrufen.',
+      'Die Weihnachtsfeier per Videoanruf vom Bett aus verfolgen.'
+    ],
+    skizze: null,
+    animation: {
+      wasser: '18:15',
+      bewegung: [
+        ['bettLiegen', 0, 5, '18:00'], ['wasserTrinken', 1, 4.8, '18:15'], ['tablettenNehmen', 2, 6, '18:30'],
+        ['ehefrauRufen', 3, 6.4, '19:00'], ['bettLiegen', 4, 5, '19:30']
+      ]
+    }
   }
 ];

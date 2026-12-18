@@ -376,6 +376,39 @@
   BEWEGUNGEN.heimweg = { ansicht: 'seite', zyklus: 0.9, wandern: 36, deko: 'nacht', pose: lauf(GEHEN) };
   BEWEGUNGEN.buchse = { ansicht: 'seite', zyklus: 2.5, deko: 'buchse', pose: BEWEGUNGEN.konzentration.pose };
 
+  // ───────── Grippe-Abend: alles im Bett ─────────
+  // kipp: ganze Figur um die Hüfte drehen (−90 = liegt, Kopf links); huefteY: Hüfthöhe statt Stand auf dem Boden
+  var LIEGEN = mit(STEHEN, { kipp: -90, huefteY: 112, x: 2, t1: 0, k1: 0, t2: 0, k2: 0, a1: 4, e1: 0, a2: 2, e2: 0 });
+  var SITZEN = mit(STEHEN, { huefteY: 114, x: -30, rumpf: -8, t1: 88, k1: 0, t2: 88, k2: 0, a1: 40, e1: 30, a2: 36, e2: 30 });
+  BEWEGUNGEN.bettLiegen = {
+    ansicht: 'seite', zyklus: 2.5, deko: 'krankLiegen', pose: function (p, n) {
+      var nies = n % 2 ? Math.sin(Math.PI * stueck(p, 0.6, 0.8)) : 0;
+      return mit(LIEGEN, { kopf: 28 * nies });
+    }
+  };
+  BEWEGUNGEN.wasserTrinken = {
+    ansicht: 'seite', zyklus: 2.4, deko: 'krankWasser', pose: function (p) {
+      var h = heben(p, 0.3, 0.72);
+      return mit(SITZEN, { a1: 30 + 70 * h, e1: 50 + 50 * h, kopf: -16 * h, rumpf: -8 - 3 * h });
+    }
+  };
+  // erst die Tablette zum Mund, dann das Glas hinterher
+  BEWEGUNGEN.tablettenNehmen = {
+    ansicht: 'seite', zyklus: 3, deko: 'krankTablette', pose: function (p) {
+      var hA = Math.sin(Math.PI * stueck(p, 0.05, 0.4)), hB = heben(stueck(p, 0.45, 1), 0.3, 0.7);
+      var h = Math.max(hA, hB);
+      return mit(SITZEN, { a1: 30 + 70 * h, e1: 50 + 50 * h, kopf: -16 * hB, rumpf: -8 - 3 * hB });
+    }
+  };
+  // Hände als Trichter vor dem Mund, dreimal rufen; danach Hände runter, bis die Ehefrau telefoniert hat
+  BEWEGUNGEN.ehefrauRufen = {
+    ansicht: 'seite', zyklus: 3.2, deko: 'krankRufen', pose: function (p) {
+      var m = Math.max(1 - weich(stueck(p, 0.45, 0.55)), weich(stueck(p, 0.9, 1)));
+      var ruf = p < 0.45 ? Math.abs(Math.sin(Math.PI * p / 0.15)) : 0;
+      return mit(SITZEN, { a1: 40 + 55 * m, e1: 30 + 80 * m, a2: 36 + 56 * m, e2: 30 + 82 * m, rumpf: -8 + 8 * ruf, kopf: -8 * ruf });
+    }
+  };
+
   // Flasche, Hand in der Mitte; winkel 0 = Hals nach oben (Grad, im Uhrzeigersinn)
   function flasche(g, pkt, winkel, o) {
     o = o || {};
@@ -417,7 +450,114 @@
     el('line', { x1: x2 - 6, y1: y + 4, x2: x2 - 6, y2: BODEN, stroke: '#46505c', 'stroke-width': 3 }, g);
   }
 
+  // Wasserglas, Hand in der Mitte; fuell 0…1
+  function glas(g, pkt, winkel, fuell) {
+    var f = el('g', { transform: 'translate(' + r(pkt.x) + ' ' + r(pkt.y) + ') rotate(' + r(winkel || 0) + ')' }, g);
+    var o = 6 - 12 * (fuell == null ? 0.8 : fuell);
+    if (o < 5.5) el('path', { d: 'M' + r(-3 + (o + 7) * 0.05) + ' ' + r(o) + ' L' + r(3 - (o + 7) * 0.05) + ' ' + r(o) + ' L2.7 6 L-2.7 6 Z', fill: '#74c0fc' }, f);
+    el('path', { d: 'M-3.6 -7 L3.6 -7 L2.8 6.5 L-2.8 6.5 Z', fill: 'rgba(255,255,255,.18)', stroke: '#e9ecef', 'stroke-width': 0.8 }, f);
+    return f;
+  }
+
+  function bett(D, sitzt) {
+    var g = D.hinten, holz = '#9c6b3f';
+    el('rect', { x: 20, y: 88, width: 8, height: BODEN - 88, rx: 2, fill: holz }, g);
+    el('rect', { x: 166, y: 108, width: 7, height: BODEN - 108, rx: 2, fill: holz }, g);
+    el('rect', { x: 26, y: 126, width: 142, height: 9, fill: holz }, g);
+    el('rect', { x: 26, y: 117, width: 142, height: 10, rx: 3, fill: '#e9ecef' }, g);
+    // Nachttisch mit Wasserflasche
+    el('rect', { x: 177, y: 120, width: 19, height: BODEN - 120, rx: 1, fill: '#7f5539' }, g);
+    el('rect', { x: 182, y: 100, width: 8, height: 20, rx: 2, fill: 'rgba(116,192,252,.55)', stroke: '#a5d8ff', 'stroke-width': 0.8 }, g);
+    el('rect', { x: 184, y: 96, width: 4, height: 4, rx: 1, fill: '#1c7ed6' }, g);
+    if (sitzt) el('ellipse', { cx: 46, cy: 98, rx: 7, ry: 16, fill: '#f8f9fa', transform: 'rotate(-14 46 98)' }, g);
+    else el('ellipse', { cx: 46, cy: 112, rx: 17, ry: 6, fill: '#f8f9fa' }, g);
+  }
+
+  // Bettdecke von x bis zum Fußende, Höcker über den Füßen
+  function decke(D, von, oben, fussX, atem) {
+    var o = oben - 3 * (atem || 0);
+    el('path', { d: 'M' + von + ' 124 L' + von + ' ' + r(o + 2) + ' Q' + r((von + fussX) / 2) + ' ' + r(o - 3) + ' ' + (fussX - 7) + ' ' + oben +
+      ' Q' + fussX + ' ' + (oben - 9) + ' ' + (fussX + 7) + ' ' + oben + ' L166 ' + (oben + 5) + ' L166 124 Z', fill: '#4c6ef5' }, D.vorn);
+    el('path', { d: 'M' + (von + 8) + ' ' + r(o + 8) + ' Q' + r((von + fussX) / 2) + ' ' + r(o + 4) + ' ' + (fussX - 4) + ' ' + (oben + 8),
+      fill: 'none', stroke: '#748ffc', 'stroke-width': 1.5, 'stroke-linecap': 'round' }, D.vorn);
+  }
+
+  // rote Schnupfnase vorn am Kopf (dreht beim Liegen mit)
+  function nase(D, f) {
+    var k = f.kipp || 0;
+    el('circle', { cx: r(f.kopf.x + 7 * cos(k) - 1.5 * sin(k)), cy: r(f.kopf.y + 7 * sin(k) + 1.5 * cos(k)), r: 2.6, fill: '#ff6b6b' }, D.vorn);
+  }
+
   var DEKO = {
+    krankLiegen: function (D, f, p, n) {
+      bett(D, false);
+      decke(D, 64, 106, 136, welle(p));
+      nase(D, f);
+      // Fieberthermometer im Mund
+      var k = f.kopf;
+      el('line', { x1: r(k.x + 2), y1: r(k.y - 6), x2: r(k.x + 11), y2: r(k.y - 17), stroke: '#f1f3f5', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, D.vorn);
+      el('circle', { cx: r(k.x + 11), cy: r(k.y - 17), r: 1.8, fill: '#ff6b6b' }, D.vorn);
+      schrift(D.vorn, k.x + 30, k.y - 20, '39,2°', { groesse: 9, farbe: '#ff8787' });
+      if (n % 2 && p > 0.6 && p < 0.98) blase(D.vorn, 112, 66, D.t('grippeHatschi'), { groesse: 10, spitze: -52 });
+    },
+    krankWasser: function (D, f, p) {
+      bett(D, true);
+      decke(D, 58, 108, 104, 0);
+      nase(D, f);
+      var h = heben(p, 0.3, 0.72);
+      glas(D.vorn, f.arm1[2], -100 * h, 1 - 0.9 * stueck(p, 0.35, 0.72));
+      if (p > 0.76) schrift(D.vorn, f.kopf.x + 26, f.kopf.y - 12, D.t('grippeAhh'), { groesse: 10, farbe: '#74c0fc' });
+    },
+    krankTablette: function (D, f, p) {
+      bett(D, true);
+      decke(D, 58, 108, 104, 0);
+      nase(D, f);
+      // Tablettenschachtel auf der Decke
+      el('rect', { x: 112, y: 99, width: 16, height: 9, rx: 1.5, fill: '#f8f9fa', stroke: '#ced4da', 'stroke-width': 0.8 }, D.vorn);
+      el('rect', { x: 118, y: 100.5, width: 4, height: 6, fill: '#ff6b6b' }, D.vorn);
+      el('rect', { x: 116, y: 102, width: 8, height: 3, fill: '#ff6b6b' }, D.vorn);
+      var h = f.arm1[2];
+      if (p < 0.22) el('circle', { cx: r(h.x + 1), cy: r(h.y - 3), r: 2.2, fill: '#fff' }, D.vorn);
+      if (p < 0.42) glas(D.hinten, { x: 186, y: 113 }, 0, 0.9);
+      else {
+        var hB = heben(stueck(p, 0.45, 1), 0.3, 0.7);
+        glas(D.vorn, h, -100 * hB, 0.9 - 0.6 * stueck(p, 0.6, 0.85));
+      }
+      if (p > 0.86) blase(D.vorn, 112, 50, D.t('grippeSchluck'), { groesse: 9, spitze: -40 });
+    },
+    krankRufen: function (D, f, p, n, lokal) {
+      // Tür an der Rückwand: geht auf, die Ehefrau ruft Mutti an
+      var g = D.hinten, auf = p > 0.45 || p < 0.02 && n > 0 ? 1 : 0;
+      el('rect', { x: 134, y: 52, width: 28, height: 66, fill: auf ? '#1b1f24' : '#8d5b3a', stroke: '#5c3b22', 'stroke-width': 1.5 }, g);
+      if (auf) {
+        el('path', { d: 'M134 52 L144 58 L144 118 L134 118 Z', fill: '#8d5b3a' }, g);
+        el('path', { d: 'M146 118 L162 118 L162 64 Z', fill: '#ffe066', opacity: 0.18 }, g);
+      } else el('circle', { cx: 157, cy: 88, r: 1.8, fill: '#ffd43b' }, g);
+      bett(D, true);
+      decke(D, 58, 108, 104, 0);
+      nase(D, f);
+      if (p < 0.45) {
+        var s = A.mod(p / 0.15, 1), h = f.arm1[2];
+        [0, 1, 2].forEach(function (i) {
+          var rr = 6 + i * 5 + 4 * s;
+          el('path', { d: 'M' + r(h.x + rr * 0.7) + ' ' + r(h.y - rr * 0.7) + ' Q' + r(h.x + rr * 1.05) + ' ' + r(h.y) + ' ' + r(h.x + rr * 0.7) + ' ' + r(h.y + rr * 0.7),
+            fill: 'none', stroke: '#ffd43b', 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: r(1 - (i + s) / 3.2) }, D.vorn);
+        });
+        blase(D.vorn, 96, 44, D.t('grippeSchatz'), { groesse: 11, spitze: -34 });
+      } else if (p < 0.72) {
+        blase(D.vorn, 140, 40, D.t('grippeAnruf'), { groesse: 9, spitze: 4 });
+      } else {
+        // Telefon klingelt bei Mutti
+        var w = 1.5 * welle(lokal * 3);
+        el('rect', { x: r(143 + w), y: 72, width: 10, height: 18, rx: 2.5, fill: '#343a40', stroke: '#adb5bd', 'stroke-width': 1 }, D.vorn);
+        el('rect', { x: r(145 + w), y: 75, width: 6, height: 9, fill: '#74c0fc' }, D.vorn);
+        [-1, 1].forEach(function (sd) {
+          el('path', { d: 'M' + (148 + sd * 9) + ' 74 Q' + (148 + sd * 12) + ' 81 ' + (148 + sd * 9) + ' 88', fill: 'none', stroke: '#ffd43b', 'stroke-width': 1.5, 'stroke-linecap': 'round' }, D.vorn);
+        });
+        schrift(D.vorn, 148, 102, D.t('grippeMutti'), { groesse: 9 });
+        blase(D.vorn, 120, 40, D.t('grippeSuppe'), { groesse: 9, spitze: -44 });
+      }
+    },
     curls: function (D, f) {
       flasche(D.hinten, f.arm2[2], 0);
       flasche(D.vorn, f.arm1[2], 0);
@@ -719,12 +859,14 @@
       return [h, knie, fuss, spitze];
     }
     var b1 = bein(pose.t1, pose.k1), b2 = bein(pose.t2, pose.k2);
-    // Tiefster Punkt (Fuß oder Knie) steht auf dem Boden
-    var tief = Math.max(b1[1].y, b1[2].y, b2[1].y, b2[2].y);
-    var dy = BODEN - 3 - tief - (pose.y || 0);
     var teile = { arm1: arm(pose.a1, pose.e1), arm2: arm(pose.a2, pose.e2), bein1: b1, bein2: b2,
       rumpf: [{ x: hx, y: hueftY }, sh], kopf: kopf };
+    if (pose.kipp) dreheTeile(teile, hx, hueftY, pose.kipp);
+    // Tiefster Punkt (Fuß oder Knie) steht auf dem Boden – oder die Hüfte liegt auf huefteY (Bett)
+    var tief = Math.max(b1[1].y, b1[2].y, b2[1].y, b2[2].y);
+    var dy = (pose.huefteY != null ? pose.huefteY - hueftY : BODEN - 3 - tief) - (pose.y || 0);
     verschiebe(teile, dy);
+    teile.kipp = pose.kipp || 0;
     return teile;
   }
 
@@ -759,6 +901,19 @@
     };
     verschiebe(teile, dy);
     return teile;
+  }
+
+  function dreheTeile(teile, cx, cy, grad) {
+    var c = cos(grad), s = sin(grad), erledigt = [];
+    Object.keys(teile).forEach(function (k) {
+      [].concat(teile[k]).forEach(function (p) {
+        if (!p || typeof p !== 'object' || erledigt.indexOf(p) >= 0) return;
+        erledigt.push(p);
+        var dx = p.x - cx, dy = p.y - cy;
+        p.x = cx + dx * c - dy * s;
+        p.y = cy + dx * s + dy * c;
+      });
+    });
   }
 
   // Gemeinsame Punkte (Schulter, Hüfte) stecken in mehreren Teilen – jeden Punkt nur einmal verschieben.
@@ -819,8 +974,9 @@
       f.arm2.setAttribute('stroke', FARBE.fern);
       f.schultern.setAttribute('d', '');
       f.huefte.setAttribute('d', '');
-      f.gesicht.setAttribute('cx', r(teile.kopf.x + 4.5));
-      f.gesicht.setAttribute('cy', r(teile.kopf.y - 1));
+      var kp = teile.kipp || 0;
+      f.gesicht.setAttribute('cx', r(teile.kopf.x + 4.5 * cos(kp) + sin(kp)));
+      f.gesicht.setAttribute('cy', r(teile.kopf.y + 4.5 * sin(kp) - cos(kp)));
       f.gesicht.setAttribute('opacity', 1);
     }
   }
@@ -860,6 +1016,8 @@
 
     // Uhrzeit der Station (optional, 4. Element) und Bierzähler
     var mitUhr = stationen.some(function (s) { return s[3]; });
+    var an = u.animation || {};
+    var zaehler = an.bier ? { start: an.bier, alle: 10, art: 'bier' } : (an.wasser ? { start: an.wasser, alle: 15, art: 'wasser' } : null);
     var uhrText = null, bierText = null;
     if (mitUhr) {
       var uhr = el('g', {}, svg);
@@ -867,10 +1025,11 @@
       el('circle', { cx: 16, cy: 15, r: 5.5, fill: 'none', stroke: '#ffd43b', 'stroke-width': 1.4 }, uhr);
       el('path', { d: 'M16 11.5 L16 15 L18.5 16.5', fill: 'none', stroke: '#ffd43b', 'stroke-width': 1.3, 'stroke-linecap': 'round' }, uhr);
       uhrText = schrift(uhr, 25, 19.5, '', { anker: 'start', groesse: 11 });
-      if (u.animation && u.animation.bier) {
+      if (zaehler) {
         var bz = el('g', {}, svg);
         el('rect', { x: 150, y: 6, width: 44, height: 18, rx: 9, fill: '#1b1f24', opacity: 0.85 }, bz);
-        flasche(bz, { x: 161, y: 15 }, 0, { deckel: false }).setAttribute('transform', 'translate(161 15.5) scale(.62)');
+        if (zaehler.art === 'wasser') glas(bz, { x: 161, y: 15 }, 0, 0.8).setAttribute('transform', 'translate(161 15) scale(.8)');
+        else flasche(bz, { x: 161, y: 15 }, 0, { deckel: false }).setAttribute('transform', 'translate(161 15.5) scale(.62)');
         bierText = schrift(bz, 169, 19.5, '', { anker: 'start', groesse: 11 });
       }
     }
@@ -952,10 +1111,10 @@
         letzte = k;
         if (uhrText) uhrText.textContent = st.uhr;
         if (bierText) {
-          // erstes Bier um 18:10, danach alle 10 Minuten eins
-          var m = minuten(st.uhr), start = minuten(u.animation.bier);
+          // erstes Bier/Glas zur Startzeit, danach alle 10 bzw. 15 Minuten eins
+          var m = minuten(st.uhr), start = minuten(zaehler.start);
           if (m != null && m < 12 * 60 && start >= 12 * 60) m += 24 * 60; // nach Mitternacht
-          bierText.textContent = '×' + (m == null || m < start ? 0 : Math.floor((m - start) / 10) + 1);
+          bierText.textContent = '×' + (m == null || m < start ? 0 : Math.floor((m - start) / zaehler.alle) + 1);
         }
         text.innerHTML = '<span class="nr" style="background:' + FARBE.nah + '">' + (st.zeile + 1) + '</span>' +
           '<span>' + A.escHtml(ablauf[st.zeile] || '') + '</span>';

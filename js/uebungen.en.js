@@ -1752,6 +1752,46 @@ window.TT_UEBERSETZUNG.en = {
         "santa",
         "father christmas"
       ]
+    },
+    "spass-grippeabend": {
+      "titel": "Flu evening (backup programme)",
+      "kurz": "Fun programme for everyone who had to cancel because of the flu wave: lie in bed, drink lots of water, take tablets and call for your wife so she rings Mum. With times.",
+      "material": "Bed, duvet, pillow, water and a glass, tablets from the pharmacy, thermometer, telephone (for Mum)",
+      "ablauf": [
+        "6:00 pm – Into bed: lying drill under the duvet, thermometer in the mouth, sneeze now and then.",
+        "6:15 pm – Drink lots of water: sit up, glass to the mouth, drink up. Then a fresh glass every 15 minutes.",
+        "6:30 pm – Take your tablets: tablet in the mouth, wash it down with a big gulp of water.",
+        "7:00 pm – Call for your wife so she rings Mum. Mum brings chicken soup.",
+        "7:30 pm – Lie back down and rest up, so you are fit again for the second half of the season."
+      ],
+      "achten": [
+        "Only take tablets as the leaflet says or as your doctor or pharmacist advises.",
+        "Drinking lots means water or tea here. Beer is back for the second half of the season.",
+        "With a high fever or shortness of breath, don't wait for Mum: call your doctor or the out-of-hours service."
+      ],
+      "fehler": [
+        "Going to the Christmas party with a fever anyway and infecting half the team.",
+        "Ringing Mum yourself: the official channel goes through your wife.",
+        "Washing the tablets down with beer."
+      ],
+      "varianten": [
+        "Tea instead of water: camomile or peppermint.",
+        "For singles: ring Mum directly.",
+        "Follow the Christmas party from bed by video call."
+      ],
+      "schluesselwoerter": [
+        "flu",
+        "flu wave",
+        "sick",
+        "ill",
+        "cold",
+        "bed",
+        "water",
+        "tablets",
+        "wife",
+        "mum",
+        "get well"
+      ]
     }
   }
 };
