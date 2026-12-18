@@ -477,6 +477,11 @@ main {
 .legende li.aktiv { background: var(--akzent-weich); }
 .abschnitt.ablauf li { border-radius: 6px; transition: background .2s; }
 .abschnitt.ablauf li.aktiv { background: var(--akzent-weich); }
+.ablauf-hinweis { margin: -4px 0 6px; font-size: .85rem; color: var(--text-2, #8a94a3); }
+.abschnitt.ablauf li.klickbar { cursor: pointer; border-radius: 6px; }
+.abschnitt.ablauf li.klickbar:hover { background: var(--flaeche-2); }
+.abschnitt.ablauf li.klickbar.aktiv:hover { background: var(--akzent-weich); }
+.abschnitt.ablauf li.klickbar:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
 
 /* Umschalter Animation / Skizze */
 .skizze-wahl {

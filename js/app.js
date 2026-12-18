@@ -394,9 +394,31 @@
     var box = el.querySelector('.anim-box');
     if (istBewegung(u)) {
       var zeilen = el.querySelectorAll('.abschnitt.ablauf li');
-      TTBewegung.starte(box, u, {
+      var anim = TTBewegung.starte(box, u, {
         onZeile: function (z) { zeilen.forEach(function (li, i) { li.classList.toggle('aktiv', i === z); }); }
       });
+      // Ablaufzeilen mit eigener Station anklickbar: Animation springt dorthin
+      if (anim && anim.zeigeZeile && zeilen.length) {
+        var hinweis = document.createElement('p');
+        hinweis.className = 'ablauf-hinweis';
+        hinweis.textContent = t('zeileZeigen');
+        zeilen[0].parentNode.parentNode.insertBefore(hinweis, zeilen[0].parentNode);
+        zeilen.forEach(function (li, i) {
+          if (anim.zeilen.indexOf(i) === -1) return;
+          li.classList.add('klickbar');
+          li.tabIndex = 0;
+          li.setAttribute('role', 'button');
+          var springe = function () {
+            anim.zeigeZeile(i);
+            var r = box.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > window.innerHeight - 80) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          };
+          li.addEventListener('click', springe);
+          li.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); springe(); }
+          });
+        });
+      }
       return;
     }
     var skizzeBox = el.querySelector('.skizze-box');

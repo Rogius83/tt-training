@@ -1701,7 +1701,7 @@ window.TT_UEBERSETZUNG.en = {
     },
     "spass-weihnachtsfeier": {
       "titel": "Christmas party training",
-      "kurz": "Fun programme for the Christmas party from 6 pm: from the beer warm-up and the line-up for the second half of the season to darts, beer pong and the late evening after 10 pm. With times.",
+      "kurz": "Fun programme for the Christmas party from 6 pm: from the beer warm-up and the line-up for the second half of the season to darts, beer pong and the way home after midnight. With times.",
       "material": "Crate of beer, bottle opener, pizza, dartboard, cups and table tennis balls for beer pong, one Father Christmas, the taxi number",
       "ablauf": [
         "6:00 pm – Warm-up: arm raises with the bottle (beer curls), so the first beer safely reaches your mouth.",
@@ -1718,7 +1718,11 @@ window.TT_UEBERSETZUNG.en = {
       "10:00 pm – Lifting drill: carry the first ones who have had too much to drink to the taxi, back-friendly. Lift with your legs and never alone.",
       "10:30 pm – Get worked up about the Lippe clubs: they serve no beer after the match.",
       "11:00 pm – Stack the empty beer crates: lift from a squat, crate close to the body.",
-      "11:30 pm – Plan ‘Buchse’ into the line-up for the second half of the season. After all, he has promised once again that he is coming back to training."
+      "11:30 pm – Plan ‘Buchse’ into the line-up for the second half of the season. After all, he has promised once again that he is coming back to training.",
+      "12:00 am – Midnight toast: everyone drinks to the second half of the season.",
+      "12:30 am – Balance drill: walk straight along the line. Anyone who sways gets water.",
+      "1:00 am – Fold up the tables and roll them away. Don't forget the nets!",
+      "1:30 am – Lights off, lock the hall and head home together: taxi or on foot, not by car."
       ],
       "achten": [
         "Whoever is driving drinks water or alcohol-free beer. The exercises work just as well.",

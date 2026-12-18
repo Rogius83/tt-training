@@ -362,7 +362,16 @@
       if (!ruhig && o.autostart !== false) spiele();
     }, 0);
 
-    return { pause: pause, spiele: spiele, text: text };
+    /** Springt an eine Zeit (Einheiten) und spielt von dort weiter. */
+    function gehe(zeit) {
+      pause();
+      z = mod(zeit, T);
+      if (o.zurueckgesetzt) o.zurueckgesetzt();
+      zeichne();
+      spiele();
+    }
+
+    return { pause: pause, spiele: spiele, gehe: gehe, text: text };
   }
 
   // ───────── Darstellung Ballwechsel ─────────
