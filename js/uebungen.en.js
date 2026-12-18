@@ -1701,25 +1701,30 @@ window.TT_UEBERSETZUNG.en = {
     },
     "spass-weihnachtsfeier": {
       "titel": "Christmas party training",
-      "kurz": "Fun programme for the Christmas party from 6 pm: from the beer warm-up and the line-up for the second half of the season to darts and beer pong. With times.",
-      "material": "Crate of beer, bottle opener, pizza, dartboard, cups and table tennis balls for beer pong, one Father Christmas",
+      "kurz": "Fun programme for the Christmas party from 6 pm: from the beer warm-up and the line-up for the second half of the season to darts, beer pong and the late evening after 10 pm. With times.",
+      "material": "Crate of beer, bottle opener, pizza, dartboard, cups and table tennis balls for beer pong, one Father Christmas, the taxi number",
       "ablauf": [
         "6:00 pm – Warm-up: arm raises with the bottle (beer curls), so the first beer safely reaches your mouth.",
         "6:05 pm – Bottle-opener training: pop the cap with an opener, a lighter or the edge of the table.",
         "6:10 pm – First drinks break: open the beer, clink bottles, cheers!",
         "From 6:20 pm every 10 minutes: fetch a new bottle of beer.",
         "6:30 pm – Concentration drill: discuss the team line-ups for the second half of the season.",
-        "From 6:40 pm every 30 minutes: plan a toilet break (6:40, 7:10, 7:40, 8:10, 8:40).",
+        "From 6:40 pm every 30 minutes: plan a toilet break (6:40, 7:10, 7:40 … until the end).",
         "7:00 pm – Father Christmas arrives!",
         "7:50 pm – Core exercises, so the pizza fits in.",
         "8:00 pm – Eat pizza.",
         "8:30 pm – Arm exercises: lift the beer crate to get ready for darts and beer pong.",
-        "8:45 pm – Darts and beer pong."
+        "8:45 pm – Darts and beer pong.",
+      "10:00 pm – Lifting drill: carry the first ones who have had too much to drink to the taxi, back-friendly. Lift with your legs and never alone.",
+      "10:30 pm – Get worked up about the Lippe clubs: they serve no beer after the match.",
+      "11:00 pm – Stack the empty beer crates: lift from a squat, crate close to the body.",
+      "11:30 pm – Plan ‘Buchse’ into the line-up for the second half of the season. After all, he has promised once again that he is coming back to training."
       ],
       "achten": [
         "Whoever is driving drinks water or alcohol-free beer. The exercises work just as well.",
         "Plan toilet breaks in good time, not just before your dart throw.",
-        "Spin is allowed in beer pong with table tennis balls. Topspin earns admiration."
+        "Spin is allowed in beer pong with table tennis balls. Topspin earns admiration.",
+      "Whoever gets carried gets water and a taxi, not one last beer."
       ],
       "fehler": [
         "Fixing the line-up after the fifth beer: nobody remembers it the next morning.",
